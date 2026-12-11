@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from didsemver.adapters.config import load_config, load_profiles
 from didsemver.application.generator.load_features_meta import _load_features_meta
@@ -10,12 +10,12 @@ from didsemver.domain.parser import parse_governance_markdown
 from didsemver.domain.topology import discover_feature_dirs
 
 
-def list_features(project_root: Path) -> List[Dict[str, Any]]:
+def list_features(project_root: Path) -> list[dict[str, Any]]:
     k3_dir = project_root / ".agent-gov" / Category.K3_DOMAIN.dir_name
     meta = _load_features_meta(project_root)
     cfg = load_config(project_root)
     prof = load_profiles().get(cfg.profile) or load_profiles()["generic"]
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     if not k3_dir.is_dir():
         return results
     for fkey, (fdir, md_files) in discover_feature_dirs(k3_dir).items():

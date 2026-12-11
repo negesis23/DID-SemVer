@@ -1,9 +1,10 @@
-"""Auto-generate CLI Reference Markdown pages directly from argparse parser."""
+"""Verify CLI Reference docs stay in sync with argparse (non-destructive by default)."""
 
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import sys
 
 from didsemver.entrypoints.cli.app import _build_parser
 
@@ -23,20 +24,31 @@ def _frontmatter(title: str, desc: str) -> str:
     )
 
 
-def main() -> None:
-    parser = _build_parser()
-    sub_action = next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction))
-    out_dir = Path("docs/03-reference/cli")
-    out_dir.mkdir(parents=True, exist_ok=True)
+def _check_sync(docs_dir: Path, cmds: list[str]) -> list[str]:
+    if not docs_dir.is_dir():
+        return [f"Missing directory: {docs_dir}"]
+    combined = "\n".join(p.read_text(encoding="utf-8") for p in sorted(docs_dir.glob("*.md")))
+    return [f"Undocumented CLI command: `didsemver {c}`" for c in cmds if f"didsemver {c}" not in combined]
 
+
+def _write_drafts(out_dir: Path, sub_action: argparse._SubParsersAction) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
     groups = {
-        "governance": ["init", "validate", "status", "compile", "promote", "demote", "diff", "blast-radius", "doctor", "export", "verify", "resolve", "learn", "index", "keys", "changelog", "docs"],
-        "lifecycle": ["add-feature", "list-features", "deprecate-feature", "remove-feature", "add-rule", "add-adr", "add-prd", "add-rfc", "add-sop"],
-        "adopt-swarm": ["adopt", "dispatch", "swarm", "hook", "lease", "watchdog", "memory", "telemetry"],
+        "governance": [
+            "init", "validate", "status", "compile", "promote", "demote", "diff",
+            "blast-radius", "doctor", "export", "verify", "resolve", "learn",
+            "index", "keys", "changelog", "docs",
+        ],
+        "lifecycle": [
+            "add-feature", "list-features", "deprecate-feature", "remove-feature",
+            "add-rule", "add-adr", "add-prd", "add-rfc", "add-sop",
+        ],
+        "adopt-swarm": [
+            "adopt", "dispatch", "swarm", "hook", "lease", "watchdog", "memory", "telemetry",
+        ],
         "git-and-system": ["git", "plugin", "mcp", "tui"],
     }
 
-    # Index page
     idx_lines = [
         _frontmatter("CLI Reference", "Complete auto-generated command reference for didsemver."),
         "# CLI Reference",
@@ -51,7 +63,6 @@ def main() -> None:
     idx_lines.append("")
     (out_dir / "index.md").write_text("\n".join(idx_lines), encoding="utf-8")
 
-    # Group pages
     for grp, cmds in groups.items():
         lines = [
             _frontmatter(f"CLI: {grp.title()}", f"Auto-generated CLI reference for {grp} commands."),
@@ -62,19 +73,40 @@ def main() -> None:
             sp = sub_action.choices.get(cmd)
             if sp is None:
                 continue
-            lines.append(f"## `didsemver {cmd}`")
-            lines.append("")
+            lines.extend([f"## `didsemver {cmd}`", ""])
             if sp.description:
-                lines.append(sp.description)
-                lines.append("")
-            lines.append("```text")
-            lines.append(sp.format_help().strip())
-            lines.append("```")
-            lines.append("")
+                lines.extend([sp.description, ""])
+            lines.extend(["```text", sp.format_help().strip(), "```", ""])
         (out_dir / f"{grp}.md").write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"Generated CLI docs in {out_dir}")
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify or draft CLI reference docs.")
+    ap.add_argument(
+        "--write-to",
+        type=Path,
+        default=None,
+        help="Optional directory to write draft markdown files (never overwrites curated docs by default).",
+    )
+    args = ap.parse_args()
+
+    parser = _build_parser()
+    sub_action = next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction))
+
+    if args.write_to is not None:
+        _write_drafts(args.write_to, sub_action)
+        print(f"Generated draft CLI docs in {args.write_to}")
+        return 0
+
+    docs_dir = Path("docs/03-reference/cli")
+    missing = _check_sync(docs_dir, sorted(sub_action.choices.keys()))
+    if missing:
+        for item in missing:
+            print(f"ERROR: {item}", file=sys.stderr)
+        return 1
+    print(f"Verified CLI docs sync in {docs_dir} ({len(sub_action.choices)} commands covered)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from didsemver.adapters.config import supported_profiles
 from didsemver.adapters.telemetry.ledger import record_telemetry
@@ -19,13 +19,16 @@ from didsemver.domain.models import Category
 
 def adopt_project(
     project_root: Path,
-    profile: Optional[str] = None,
+    profile: str | None = None,
     dry_run: bool = False,
     use_subagents: bool = False,
-    runner_cmd: Optional[str] = None,
+    runner_cmd: str | None = None,
     use_worktree: bool = False,
-) -> Dict[str, Any]:
-    """Execute full brownfield adoption: AST discovery, non-destructive scaffold, baseline reset, debt quarantine & optional subagents."""
+) -> dict[str, Any]:
+    """Execute full brownfield adoption:
+
+    AST discovery, non-destructive scaffold, baseline reset, debt quarantine & optional subagents.
+    """
     discovery = discover_codebase(project_root)
     chosen_profile = profile or discovery["detected_profile"]
     if chosen_profile not in supported_profiles():
@@ -44,7 +47,7 @@ def adopt_project(
     if not (project_root / ".agent-gov").is_dir():
         scaffold_governance(project_root, profile=chosen_profile)
 
-    adopted_features: List[str] = []
+    adopted_features: list[str] = []
     for dom in discovery["domains"]:
         feat = dom["feature"]
         add_feature(project_root, feat)
@@ -61,17 +64,28 @@ def adopt_project(
         adr_res = add_adr(
             project_root,
             f"Adopt DID-SemVer Retroactive Governance ({chosen_profile})",
-            context=f"Retrofitted {len(adopted_features)} existing domain(s) across {discovery['total_files']} source/test files.",
-            decision=f"Adopt profile `{chosen_profile}` at 0x00-DRF baseline with quarantined legacy debt in LEGACY_DEBT.md.",
-            consequences="Teams ratify specs and resolve quarantined debt incrementally before promoting to 0x02-ALP / 0x03-BET.",
+            context=(
+                f"Retrofitted {len(adopted_features)} existing domain(s) across "
+                f"{discovery['total_files']} source/test files."
+            ),
+            decision=(
+                f"Adopt profile `{chosen_profile}` at 0x00-DRF baseline with quarantined legacy "
+                f"debt in LEGACY_DEBT.md."
+            ),
+            consequences=(
+                "Teams ratify specs and resolve quarantined debt incrementally before promoting to "
+                "0x02-ALP / 0x03-BET."
+            ),
         )
 
-    receipts: List[Dict[str, Any]] = []
+    receipts: list[dict[str, Any]] = []
     if use_subagents and discovery["domains"]:
         roles = ["code-cartographer", "spec-synthesizer", "debt-auditor"]
         with ThreadPoolExecutor(max_workers=min(4, len(discovery["domains"]) * len(roles))) as pool:
             futs = [
-                pool.submit(_run_adopt_worker, project_root, dom, role, runner_cmd, use_worktree, project_root)
+                pool.submit(
+                    _run_adopt_worker, project_root, dom, role, runner_cmd, use_worktree, project_root,
+                )
                 for dom in discovery["domains"]
                 for role in roles
             ]
@@ -83,7 +97,10 @@ def adopt_project(
         project_root,
         "BROWNFIELD_ADOPTED",
         "didsemver-adopter",
-        {"profile": chosen_profile, "features": adopted_features, "legacy_debt": discovery["legacy_debt_count"]},
+        {
+            "profile": chosen_profile, "features": adopted_features,
+            "legacy_debt": discovery["legacy_debt_count"],
+        },
         semver=snap.version.format(),
     )
 

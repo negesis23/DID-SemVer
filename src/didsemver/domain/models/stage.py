@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from didsemver.domain.models.stage_code_mixin import StageCodeMixin
 from didsemver.domain.models.stage_from_code_mixin import StageFromCodeMixin
@@ -8,7 +8,7 @@ from didsemver.domain.models.stage_label_mixin import StageLabelMixin
 from didsemver.domain.models.stage_order_mixin import StageOrderMixin
 
 
-class Stage(StageOrderMixin, StageLabelMixin, StageCodeMixin, StageFromCodeMixin, str, Enum):
+class Stage(StageOrderMixin, StageLabelMixin, StageCodeMixin, StageFromCodeMixin, StrEnum):
     DRF = "0x00-DRF"
     PRT = "0x01-PRT"
     ALP = "0x02-ALP"

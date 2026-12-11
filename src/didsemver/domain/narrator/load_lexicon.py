@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from importlib.resources import files as _pkg_files
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 import yaml
 
 
-def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     out = dict(base)
     for k, v in override.items():
         if isinstance(v, dict) and isinstance(out.get(k), dict):
@@ -18,12 +18,12 @@ def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any
 
 
 def load_lexicon(
-    project_root: Optional[Path] = None,
+    project_root: Path | None = None,
     override_rel_path: str = ".agent-gov/lexicon.yaml",
-    inline_override: Optional[Dict[str, Any]] = None,
-) -> Dict[str, Any]:
+    inline_override: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     raw_builtin = _pkg_files("didsemver.resources").joinpath("lexicon.yaml").read_text(encoding="utf-8")
-    data: Dict[str, Any] = yaml.safe_load(raw_builtin) or {}
+    data: dict[str, Any] = yaml.safe_load(raw_builtin) or {}
 
     if project_root is not None and override_rel_path:
         ov_path = Path(override_rel_path)

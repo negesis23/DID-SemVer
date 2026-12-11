@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from didsemver.domain.models.did_sem_ver_explain_mixin import DidSemVerExplainMixin
@@ -30,10 +28,10 @@ class DidSemVer(
     k3_patch: int = 0
     semantic_label: str = "feat"
     breaking: bool = False
-    k1_citations: List[str] = Field(default_factory=list)
-    k2_citations: List[str] = Field(default_factory=list)
-    k3_citations: List[str] = Field(default_factory=list)
-    tsk_citations: List[str] = Field(default_factory=list)
-    iss_citations: List[str] = Field(default_factory=list)
-    git_citations: List[str] = Field(default_factory=list)
+    k1_citations: list[str] = Field(default_factory=list)
+    k2_citations: list[str] = Field(default_factory=list)
+    k3_citations: list[str] = Field(default_factory=list)
+    tsk_citations: list[str] = Field(default_factory=list)
+    iss_citations: list[str] = Field(default_factory=list)
+    git_citations: list[str] = Field(default_factory=list)
     ast_proof: str = "00000000"

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import subprocess
 from pathlib import Path
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING
 
 from didsemver.adapters.config import load_config
 
@@ -14,7 +14,7 @@ def _norm_path(raw: str) -> str:
     return raw.strip().replace("\\", "/").lstrip("./")
 
 
-def _detect_changed_files(project_root: Path, timeout_s: int) -> List[str]:
+def _detect_changed_files(project_root: Path, timeout_s: int) -> list[str]:
     if not (project_root / ".git").is_dir():
         return []
     p = subprocess.run(
@@ -34,7 +34,7 @@ def _detect_changed_files(project_root: Path, timeout_s: int) -> List[str]:
         capture_output=True,
         timeout=timeout_s,
     )
-    out: List[str] = []
+    out: list[str] = []
     for line in (st.stdout or "").splitlines():
         if len(line) >= 4:
             path_part = line[3:].strip().split(" -> ")[-1]
@@ -48,7 +48,7 @@ def _is_doc_file(path: str) -> bool:
     return low.endswith(".md") or low.startswith("docs/")
 
 
-def _is_test_file(path: str, test_patterns: List[str]) -> bool:
+def _is_test_file(path: str, test_patterns: list[str]) -> bool:
     low = path.lower()
     if low.startswith("tests/") or "/tests/" in low:
         return True
@@ -56,7 +56,7 @@ def _is_test_file(path: str, test_patterns: List[str]) -> bool:
     return any(pat.lower() in name for pat in test_patterns)
 
 
-def _format_scope(features: List[str], commit_type: str) -> str:
+def _format_scope(features: list[str], commit_type: str) -> str:
     if not features:
         return "docs" if commit_type == "docs" else "didsemver"
     if len(features) > 2:
@@ -75,18 +75,21 @@ def _imperative_desc(title: str) -> str:
 
 def synthesize_commit_message(
     project_root: Path,
-    snap: Optional[GovernanceSnapshot] = None,
-    staged_files: Optional[List[str]] = None,
+    snap: GovernanceSnapshot | None = None,
+    staged_files: list[str] | None = None,
 ) -> str:
     cfg = load_config(project_root)
     if snap is None:
         from didsemver.adapters.analysis.scanner import scan_governance
         snap = scan_governance(project_root)
 
-    changed = [_norm_path(f) for f in staged_files] if staged_files is not None else _detect_changed_files(project_root, cfg.git.command_timeout_s)
+    changed = [_norm_path(f) for f in staged_files] if staged_files is not None else _detect_changed_files(
+        project_root,
+        cfg.git.command_timeout_s,
+    )
     changed_set = set(changed)
 
-    matched_rules: List[RuleNode] = []
+    matched_rules: list[RuleNode] = []
     for rule in snap.rules.values():
         bound = {_norm_path(p) for p in (rule.spec.impl.files + rule.spec.impl.tests) if p}
         if bound & changed_set:
@@ -102,7 +105,11 @@ def synthesize_commit_message(
     elif changed and all(_is_doc_file(f) for f in changed):
         commit_type = "docs"
         scope = "docs"
-        desc = f"update {Path(changed[0]).name}" if len(changed) == 1 else f"update {len(changed)} documentation files"
+        desc = (
+            f"update {Path(changed[0]).name}"
+            if len(changed) == 1
+            else f"update {len(changed)} documentation files"
+        )
     elif changed and all(_is_test_file(f, cfg.analysis.test_file_patterns) for f in changed):
         commit_type = "test"
         scope = "tests"
@@ -110,7 +117,11 @@ def synthesize_commit_message(
     elif changed:
         commit_type = "chore"
         scope = "didsemver"
-        desc = f"update {Path(changed[0]).name}" if len(changed) == 1 else f"update {len(changed)} governed files"
+        desc = (
+            f"update {Path(changed[0]).name}"
+            if len(changed) == 1
+            else f"update {len(changed)} governed files"
+        )
     else:
         commit_type = "chore"
         scope = "didsemver"

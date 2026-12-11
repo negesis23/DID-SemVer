@@ -14,14 +14,21 @@ from didsemver.container.service_container_validator_mixin import ServiceContain
 
 
 @dataclass
-class ServiceContainer(ServiceContainerLoadConfigMixin, ServiceContainerScannerMixin, ServiceContainerCompilerMixin, ServiceContainerValidatorMixin, ServiceContainerAdopterMixin, ServiceContainerPluginsMixin):
+class ServiceContainer(
+    ServiceContainerLoadConfigMixin,
+    ServiceContainerScannerMixin,
+    ServiceContainerCompilerMixin,
+    ServiceContainerValidatorMixin,
+    ServiceContainerAdopterMixin,
+    ServiceContainerPluginsMixin,
+):
     """Lazy DI Context wiring domain ports to concrete infrastructure adapters."""
 
     project_root: Path
     json_mode: bool = False
     _stack: ExitStack = field(default_factory=ExitStack, init=False, repr=False)
 
-    def __enter__(self) -> "ServiceContainer":
+    def __enter__(self) -> ServiceContainer:
         return self
 
     def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:

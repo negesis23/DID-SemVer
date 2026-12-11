@@ -2,13 +2,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Optional
 
 from didsemver.adapters.security.signing import verify_text
 from didsemver.domain.models import ManifestModel
 
 
-def _load_manifest_state(project_root: Path) -> tuple[str, Optional[ManifestModel]]:
+def _load_manifest_state(project_root: Path) -> tuple[str, ManifestModel | None]:
     mp = project_root / ".agent-gov" / "MANIFEST.lock"
     if not mp.is_file():
         return "absent", None

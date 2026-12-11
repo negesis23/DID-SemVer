@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.config import load_config
@@ -14,20 +14,20 @@ from didsemver.domain.topology import feature_slug
 from didsemver.resources.template_renderer import render_template
 
 
-def _feature_stage(rules: List[Any], default_stage: Stage) -> str:
+def _feature_stage(rules: list[Any], default_stage: Stage) -> str:
     if not rules:
         return default_stage.code
     best = max((Stage.from_code(r.enforcement_stage) for r in rules), key=lambda s: s.order)
     return best.code
 
 
-def generate_all_docs(project_root: Path, receipts: List[Dict[str, Any]] | None = None) -> List[str]:
+def generate_all_docs(project_root: Path, receipts: list[dict[str, Any]] | None = None) -> list[str]:
     cfg = load_config(project_root)
     snap = scan_governance(project_root)
     docs_dir = project_root / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    created: List[str] = []
+    now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
+    created: list[str] = []
 
     k1 = [r for r in snap.rules.values() if r.category == Category.K1_KERNEL]
     k2 = [r for r in snap.rules.values() if r.category == Category.K2_INVARIANT]
@@ -35,7 +35,7 @@ def generate_all_docs(project_root: Path, receipts: List[Dict[str, Any]] | None 
     dep_edges = sum(len(r.spec.depends) for r in snap.rules.values())
     human_narrative = narrate_version(snap.version, snap=snap, project_root=project_root, mode="narrative")
 
-    feature_nodes: List[Dict[str, Any]] = []
+    feature_nodes: list[dict[str, Any]] = []
     for feat in snap.features:
         f_rules = [r for r in k3 if r.feature == feat]
         bound_files = {fp for r in f_rules for fp in (r.spec.impl.files + r.spec.impl.tests)}
@@ -49,10 +49,14 @@ def generate_all_docs(project_root: Path, receipts: List[Dict[str, Any]] | None 
             "checks_total": sum(r.checkboxes_total for r in f_rules),
         })
 
-    dep_links: List[Dict[str, str]] = []
+    dep_links: list[dict[str, str]] = []
     seen_edges = set()
     for r in snap.rules.values():
-        from_slug = feature_slug(r.feature) if r.feature else ("K1" if r.category == Category.K1_KERNEL else "K2")
+        from_slug = (
+            feature_slug(r.feature)
+            if r.feature
+            else ("K1" if r.category == Category.K1_KERNEL else "K2")
+        )
         for dep_id in r.spec.depends:
             dep_rule = snap.rules.get(dep_id)
             if dep_rule and dep_rule.feature:
@@ -69,7 +73,8 @@ def generate_all_docs(project_root: Path, receipts: List[Dict[str, Any]] | None 
                 dep_links.append({"from_slug": from_slug, "to_slug": to_slug, "label": f"depends: {dep_id}"})
 
     risk_entries = [
-        f"- `{r.rule_id}` [Risk: {rk.level}] ({r.feature or r.module}): {rk.summary} — *Mitigation*: {rk.mitigation or 'Unmitigated'}"
+        f"- `{r.rule_id}` [Risk: {rk.level}] ({r.feature or r.module}): {rk.summary} — "
+        f"*Mitigation*: {rk.mitigation or 'Unmitigated'}"
         for r in snap.rules.values()
         for rk in r.spec.normalized_risks()
     ]
@@ -95,11 +100,18 @@ def generate_all_docs(project_root: Path, receipts: List[Dict[str, Any]] | None 
     )
     created.append(str(p_arch))
 
-    contract_names = ("CONTRACT.md", "API_CONTRACT.md", "DESIGN.md", "CLI_CONTRACT.md", "DATA_CONTRACT.md", "EVAL_MATRIX.md", "STATE_MACHINE.md", "TICK_BUDGET.md", "HARDWARE_CONTRACT.md", "TIMING_BUDGET.md")
+    contract_names = (
+        "CONTRACT.md", "API_CONTRACT.md", "DESIGN.md", "CLI_CONTRACT.md", "DATA_CONTRACT.md",
+        "EVAL_MATRIX.md", "STATE_MACHINE.md", "TICK_BUDGET.md", "HARDWARE_CONTRACT.md", "TIMING_BUDGET.md",
+    )
     feature_sections = []
     for feat in snap.features:
         fdir = project_root / ".agent-gov" / "03_DOMAIN_TOPOLOGY" / feat
-        contracts = [(fdir / cn).read_text(encoding="utf-8").strip() for cn in contract_names if (fdir / cn).exists()]
+        contracts = [
+            (fdir / cn).read_text(encoding="utf-8").strip()
+            for cn in contract_names
+            if (fdir / cn).exists()
+        ]
         f_rules = [
             {
                 "rule_id": r.rule_id,
@@ -143,7 +155,9 @@ def generate_all_docs(project_root: Path, receipts: List[Dict[str, Any]] | None 
                     "module": r.module,
                     "enforcement_stage": r.enforcement_stage,
                     "version_weight": r.version_weight,
-                    "constraint_short": (r.spec.constraint or r.spec.target).replace("|", "\\|")[:cfg.telemetry.doc_preview_chars],
+                    "constraint_short": (r.spec.constraint or r.spec.target).replace("|", "\\|")[
+                        :cfg.telemetry.doc_preview_chars
+                    ],
                 }
                 for r in k2
             ],

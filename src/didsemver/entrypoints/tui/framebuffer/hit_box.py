@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict
 
 
 @dataclass
@@ -13,4 +12,4 @@ class HitBox:
     w: int
     h: int
     title: str
-    payload: Dict[str, str]
+    payload: dict[str, str]

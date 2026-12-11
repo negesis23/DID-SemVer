@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from didsemver.adapters.analysis.ast_analyzer import analyze_source_file
 from didsemver.adapters.analysis.lang_detector import is_source_code_file
@@ -12,20 +12,20 @@ from didsemver.application.adopter.is_test_file import _is_test_file
 from didsemver.application.generator import _norm_feat
 
 
-def discover_codebase(project_root: Path) -> Dict[str, Any]:
+def discover_codebase(project_root: Path) -> dict[str, Any]:
     cfg = load_config(project_root) if (project_root / ".agent-gov").is_dir() else GovConfig()
     ignore = set(cfg.ignore_dirs) | {".well-known", "docs", "archive"}
     skip_root_files = frozenset(cfg.analysis.skip_root_files)
 
-    source_files: List[str] = [
+    source_files: list[str] = [
         p.relative_to(project_root).as_posix()
         for p in sorted(project_root.rglob("*"))
         if is_source_code_file(p, ignore, project_root, max_bytes=cfg.max_file_bytes)
     ]
 
     profile, verify_cmd = _detect_profile_and_runner(project_root, source_files)
-    domains: Dict[str, Dict[str, Any]] = {}
-    legacy_debt: List[Dict[str, Any]] = []
+    domains: dict[str, dict[str, Any]] = {}
+    legacy_debt: list[dict[str, Any]] = []
 
     for rel in source_files:
         if Path(rel).name in skip_root_files and not _is_test_file(rel, cfg=cfg):
@@ -58,7 +58,7 @@ def discover_codebase(project_root: Path) -> Dict[str, Any]:
                 "message": f.message,
             })
 
-    domain_list: List[Dict[str, Any]] = []
+    domain_list: list[dict[str, Any]] = []
     for k in sorted(domains):
         d = domains[k]
         d["languages"] = sorted(d["languages"])

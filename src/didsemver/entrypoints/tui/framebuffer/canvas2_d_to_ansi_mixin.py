@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List, Optional
-
 from didsemver.entrypoints.tui.framebuffer.ansi_palette import RGB
 
 
@@ -9,12 +7,12 @@ class Canvas2DToAnsiMixin:
     """Behaviour mixin: `Canvas2D.to_ansi`."""
 
     def to_ansi(self) -> str:
-        out: List[str] = ["\x1b[H"]
-        lfg: Optional[RGB] = None
-        lbg: Optional[RGB] = None
-        lbold: Optional[bool] = None
+        out: list[str] = ["\x1b[H"]
+        lfg: RGB | None = None
+        lbg: RGB | None = None
+        lbold: bool | None = None
         for sy in range(self.view_h):
-            parts: List[str] = []
+            parts: list[str] = []
             for sx in range(self.view_w):
                 ch, fg, bg, bold = self.cells[sy][sx]
                 if bold != lbold:

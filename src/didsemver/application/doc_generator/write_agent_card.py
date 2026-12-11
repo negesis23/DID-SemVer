@@ -2,16 +2,16 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Optional
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.domain.models import GovernanceSnapshot
 
 
-def write_agent_card(project_root: Path, snap: Optional[GovernanceSnapshot] = None) -> Path:
+def write_agent_card(project_root: Path, snap: GovernanceSnapshot | None = None) -> Path:
     """Generate .well-known/agent.json discovery manifest with version, MCP tools, and Ed25519 fingerprint."""
     s = snap or scan_governance(project_root)
-    trust_pubs = sorted((project_root / ".agent-gov" / "trust").glob("*.pub")) if (project_root / ".agent-gov" / "trust").is_dir() else []
+    tdir = project_root / ".agent-gov" / "trust"
+    trust_pubs = sorted(tdir.glob("*.pub")) if tdir.is_dir() else []
     pub_fp = trust_pubs[0].stem if trust_pubs else ""
     from didsemver.entrypoints.mcp.server import TOOLS
 

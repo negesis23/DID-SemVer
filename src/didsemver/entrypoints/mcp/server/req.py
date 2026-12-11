@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any
 
 
-def _req(args: Dict[str, Any], *keys: str) -> str:
+def _req(args: dict[str, Any], *keys: str) -> str:
     for k in keys:
         val = args.get(k)
         if val is not None and str(val).strip():

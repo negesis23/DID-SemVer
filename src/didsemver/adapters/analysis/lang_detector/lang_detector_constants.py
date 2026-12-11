@@ -32,14 +32,16 @@ SOURCE_DIR_HINTS = frozenset({
 UNIVERSAL_SYMBOL_RE = re.compile(
     r"^\s*(?:pub(?:\([^)]*\))?\s+|export\s+|default\s+|async\s+|static\s+|inline\s+|"
     r"extern\s+|private\s+|public\s+|protected\s+|override\s+|abstract\s+)*"
-    r"(?:fn|func|function|def|class|struct|enum|trait|interface|impl|type|module|mod|proc|sub|actor|contract|service)\s+"
+    r"(?:fn|func|function|def|class|struct|enum|trait|interface|impl|type|module|mod|"
+    r"proc|sub|actor|contract|service)\s+"
     r"([A-Za-z_][A-Za-z0-9_]*)",
     re.MULTILINE,
 )
 
 CODE_SYNTAX_SIGNAL_RE = re.compile(
     r"(?:^\s*#!\s*/|"
-    r"\b(?:fn|func|function|def|class|struct|enum|trait|interface|impl|module|package|import|export|pub|proc|sub|return|const|let|var)\b|"
+    r"\b(?:fn|func|function|def|class|struct|enum|trait|interface|impl|module|package|"
+    r"import|export|pub|proc|sub|return|const|let|var)\b|"
     r"[{};]|=>|->|:=)",
     re.MULTILINE,
 )

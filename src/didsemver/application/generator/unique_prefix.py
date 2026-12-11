@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
-from typing import Dict
 
 from didsemver.domain.models import Category
 from didsemver.domain.parser import parse_governance_markdown
@@ -14,7 +13,7 @@ def _unique_prefix(project_root: Path, feat_name: str, clean: str) -> str:
     k3_dir = project_root / ".agent-gov" / Category.K3_DOMAIN.dir_name
     if not k3_dir.is_dir():
         return base
-    used_prefixes: Dict[str, str] = {}
+    used_prefixes: dict[str, str] = {}
     for fkey, (_fdir, md_files) in discover_feature_dirs(k3_dir).items():
         if fkey == feat_name:
             continue

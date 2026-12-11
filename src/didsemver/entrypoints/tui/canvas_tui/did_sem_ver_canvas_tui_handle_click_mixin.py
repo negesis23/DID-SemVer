@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List
-
 from didsemver.domain.compiler import compile_and_bump
 from didsemver.entrypoints.tui.framebuffer import HitBox
 
@@ -9,7 +7,7 @@ from didsemver.entrypoints.tui.framebuffer import HitBox
 class DidSemVerCanvasTUIHandleClickMixin:
     """Behaviour mixin: `DidSemVerCanvasTUI._handle_click`."""
 
-    def _handle_click(self, sx: int, sy: int, hitboxes: List[HitBox]) -> bool:
+    def _handle_click(self, sx: int, sy: int, hitboxes: list[HitBox]) -> bool:
         for hb in reversed(hitboxes):
             if hb.x <= sx < hb.x + hb.w and hb.y <= sy < hb.y + hb.h:
                 if hb.kind == "tab":

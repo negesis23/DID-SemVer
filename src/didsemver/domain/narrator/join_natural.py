@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-from typing import List
-
 
 def join_natural(
-    items: List[str],
+    items: list[str],
     and_word: str = "and",
     max_inline: int = 2,
     additional_singular: str = "1 additional specification",

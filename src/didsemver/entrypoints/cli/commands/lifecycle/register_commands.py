@@ -9,7 +9,9 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
 
     s_af = _add("add-feature", "Scaffold a new FEAT_* specification directory with anti-collision prefix")
     s_af.add_argument("name", help="Feature name (e.g. BILLING or FEAT_BILLING)")
-    s_af.add_argument("--force", action="store_true", help="Overwrite existing feature files and refresh baseline")
+    s_af.add_argument(
+        "--force", action="store_true", help="Overwrite existing feature files and refresh baseline",
+    )
 
     _add("list-features", "List all FEAT_* modules with lifecycle status and bound file metrics")
 
@@ -32,7 +34,9 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
     s_ar.add_argument("--verify-cmd", default="", help="Verification command")
     s_ar.add_argument("--risk", default="", help="Potential risk (e.g. 'HIGH: Race condition on checkout')")
 
-    s_adr = _add("add-adr", "Create a version-bound Architecture Decision Record (ADR-NNN) in 02_ARCH_INVARIANTS/ADR/")
+    s_adr = _add(
+        "add-adr", "Create a version-bound Architecture Decision Record (ADR-NNN) in 02_ARCH_INVARIANTS/ADR/",
+    )
     s_adr.add_argument("title", help="Decision title (e.g. Use Ed25519 for manifest signing)")
     s_adr.add_argument("--context", default="", help="Architectural context")
     s_adr.add_argument("--decision", default="", help="Chosen decision")
@@ -51,7 +55,9 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
     s_rfc.add_argument("--summary", default="", help="Executive summary")
     s_rfc.add_argument("--motivation", default="", help="Motivation")
     s_rfc.add_argument("--proposal", default="", help="Technical proposal")
-    s_rfc.add_argument("--status", default="draft", choices=["draft", "review", "accepted", "rejected"], help="RFC status")
+    s_rfc.add_argument(
+        "--status", default="draft", choices=["draft", "review", "accepted", "rejected"], help="RFC status",
+    )
 
     s_sop = _add("add-sop", "Create a numbered Standard Operating Procedure / Runbook (SOP-NNN)")
     s_sop.add_argument("title", help="SOP / Runbook title")

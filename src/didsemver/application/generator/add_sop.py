@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import yaml
 
@@ -16,9 +16,9 @@ def add_sop(
     project_root: Path,
     title: str,
     trigger: str = "",
-    steps: Optional[List[str]] = None,
+    steps: list[str] | None = None,
     rollback: str = "",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     cfg = load_config(project_root)
     sop_dir = project_root / ".agent-gov" / Category.K2_INVARIANT.dir_name / "SOP"
     sop_dir.mkdir(parents=True, exist_ok=True)
@@ -26,8 +26,11 @@ def add_sop(
     sop_id = f"SOP-{max(nums, default=0) + 1:03d}"
     slug = re.sub(r"[^a-z0-9]+", "-", title.strip().lower()).strip("-") or "runbook"
     out_path = sop_dir / f"{sop_id}-{slug[:cfg.telemetry.slug_max_chars]}.md"
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    step_list = steps or ["Run `didsemver validate --strict`", "Execute deployment / recovery step", "Verify health & telemetry"]
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
+    step_list = steps or [
+        "Run `didsemver validate --strict`", "Execute deployment / recovery step",
+        "Verify health & telemetry",
+    ]
     block = {
         "target": title.strip(),
         "constraint": f"Trigger: {trigger.strip() or 'Scheduled release or incident alert'}",

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
-from typing import Optional, Tuple
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -13,7 +12,7 @@ from didsemver.adapters.security.signing.validate_key_id import _validate_key_id
 from didsemver.domain.errors import SigningError
 
 
-def sign_text(project_root: Path, payload: str, key_id: Optional[str] = None) -> Tuple[str, str]:
+def sign_text(project_root: Path, payload: str, key_id: str | None = None) -> tuple[str, str]:
     kid = _validate_key_id(key_id) if key_id else ensure_keys(project_root)
     priv_path = key_dir() / f"{kid}.pem"
     if not priv_path.is_file():

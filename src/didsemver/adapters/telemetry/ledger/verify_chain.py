@@ -3,14 +3,13 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import List
 
 
-def verify_chain(project_root: Path) -> List[str]:
+def verify_chain(project_root: Path) -> list[str]:
     lp = project_root / ".agent-gov" / "LEDGER.jsonl"
     if not lp.is_file():
         return []
-    problems: List[str] = []
+    problems: list[str] = []
     expected_prev = "0" * 64
     for idx, line in enumerate(lp.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         if not line.strip():

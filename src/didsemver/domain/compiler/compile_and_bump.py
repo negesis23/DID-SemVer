@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 from didsemver.adapters.analysis.scanner import _git_head_short, scan_governance
 from didsemver.adapters.security.signing import sign_text
@@ -19,10 +18,10 @@ from didsemver.resources.template_renderer import render_template
 
 def compile_and_bump(
     project_root: Path,
-    promote_stage: Optional[Stage] = None,
-    demote_stage: Optional[Stage] = None,
+    promote_stage: Stage | None = None,
+    demote_stage: Stage | None = None,
     demote_reason: str = "",
-    bump_override: Optional[str] = None,
+    bump_override: str | None = None,
     dry_run: bool = False,
 ) -> GovernanceSnapshot:
     target = demote_stage or promote_stage
@@ -33,7 +32,10 @@ def compile_and_bump(
     if demote_stage and demote_stage.order < ver.stage.order:
         ver.stage = demote_stage
         if not dry_run:
-            record_telemetry(project_root, "STAGE_DEMOTED", "compiler", {"to": demote_stage.value, "reason": demote_reason or "manual demote"})
+            record_telemetry(
+                project_root, "STAGE_DEMOTED", "compiler",
+                {"to": demote_stage.value, "reason": demote_reason or "manual demote"},
+            )
     elif not snap.gatekeeper_passed:
         if not dry_run:
             gov_dir.mkdir(parents=True, exist_ok=True)
@@ -79,7 +81,7 @@ def compile_and_bump(
     if vp.exists():
         vp.unlink()
 
-    ts = datetime.now(timezone.utc).isoformat()
+    ts = datetime.now(UTC).isoformat()
     human_summary = narrate_version(ver, snap=snap, project_root=project_root, mode="concise")
     unsigned = {
         "short_version": ver.short_format(),
@@ -114,7 +116,11 @@ def compile_and_bump(
         merkle_root=snap.merkle_root,
         key_id=kid,
     )
-    header = lp.read_text(encoding="utf-8") if lp.exists() else render_template("compiler/VERSION_LEDGER_HEADER.md.j2")
+    header = (
+        lp.read_text(encoding="utf-8")
+        if lp.exists()
+        else render_template("compiler/VERSION_LEDGER_HEADER.md.j2")
+    )
     lp.write_text(header + entry, encoding="utf-8")
     write_agent_card(project_root, snap)
     return snap

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Dict
-
 from pydantic import BaseModel, Field
 
 
@@ -13,5 +11,5 @@ class ConventionalCommit(BaseModel):
     breaking: bool = False
     description: str = ""
     body: str = ""
-    footers: Dict[str, str] = Field(default_factory=dict)
+    footers: dict[str, str] = Field(default_factory=dict)
     error: str = ""

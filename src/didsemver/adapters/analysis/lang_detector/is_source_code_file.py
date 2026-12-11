@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 from didsemver.adapters.analysis.lang_detector.is_binary_file import is_binary_file
 from didsemver.adapters.analysis.lang_detector.lang_detector_constants import CODE_SYNTAX_SIGNAL_RE
@@ -13,16 +12,19 @@ def is_source_code_file(
     path: Path,
     ignore_dirs: set[str] | frozenset[str],
     project_root: Path,
-    max_bytes: Optional[int] = None,
-    sniff_bytes: Optional[int] = None,
+    max_bytes: int | None = None,
+    sniff_bytes: int | None = None,
 ) -> bool:
     if path.is_symlink() or not path.is_file():
         return False
     cfg = load_config(project_root)
     eff_max_bytes = max_bytes if max_bytes is not None else cfg.max_file_bytes
     eff_sniff = sniff_bytes if sniff_bytes is not None else cfg.analysis.binary_sniff_bytes
-    non_source_exts = frozenset(e.lower() for e in [*cfg.analysis.non_source_exts, *cfg.analysis.extra_non_source_exts])
-    non_code_lexers = frozenset(l.lower() for l in cfg.analysis.non_code_lexer_names)
+    non_source_exts = frozenset(e.lower() for e in [
+        *cfg.analysis.non_source_exts,
+        *cfg.analysis.extra_non_source_exts,
+    ])
+    non_code_lexers = frozenset(lex.lower() for lex in cfg.analysis.non_code_lexer_names)
     source_dir_hints = frozenset(h.lower() for h in cfg.analysis.source_dir_hints)
 
     try:
@@ -41,7 +43,11 @@ def is_source_code_file(
     name_lower = path.name.lower()
     if name_lower.endswith(".feature"):
         return True
-    if path.suffix.lower() in non_source_exts or any(name_lower.endswith(s) for s in (".min.js", ".min.css", ".d.ts")):
+    if path.suffix.lower() in non_source_exts or any(name_lower.endswith(s) for s in (
+        ".min.js",
+        ".min.css",
+        ".d.ts",
+    )):
         return False
     if is_binary_file(path, sniff_bytes=eff_sniff):
         return False

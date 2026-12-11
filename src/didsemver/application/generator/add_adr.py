@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import yaml
 
@@ -18,16 +18,20 @@ def add_adr(
     context: str = "",
     decision: str = "",
     consequences: str = "",
-    depends: Optional[List[str]] = None,
-) -> Dict[str, Any]:
+    depends: list[str] | None = None,
+) -> dict[str, Any]:
     cfg = load_config(project_root)
     adr_dir = project_root / ".agent-gov" / Category.K2_INVARIANT.dir_name / "ADR"
     adr_dir.mkdir(parents=True, exist_ok=True)
-    existing_nums = [int(m.group(1)) for p in adr_dir.glob("ADR-*.md") if (m := re.match(r"ADR-(\d+)", p.name))]
+    existing_nums = [
+        int(m.group(1))
+        for p in adr_dir.glob("ADR-*.md")
+        if (m := re.match(r"ADR-(\d+)", p.name))
+    ]
     adr_id = f"ADR-{max(existing_nums, default=0) + 1:03d}"
     slug = re.sub(r"[^a-z0-9]+", "-", title.strip().lower()).strip("-") or "decision"
     out_path = adr_dir / f"{adr_id}-{slug[:cfg.telemetry.slug_max_chars]}.md"
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
     block = {
         "target": title.strip(),
         "depends": depends or [],

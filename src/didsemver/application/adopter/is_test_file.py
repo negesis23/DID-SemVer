@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 from didsemver.adapters.config import GovConfig, load_config
 
 
-def _is_test_file(rel: str, project_root: Optional[Path] = None, cfg: Optional[GovConfig] = None) -> bool:
+def _is_test_file(rel: str, project_root: Path | None = None, cfg: GovConfig | None = None) -> bool:
     eff_cfg = cfg or (load_config(project_root) if project_root is not None else GovConfig())
     test_dirs = frozenset(d.lower() for d in eff_cfg.analysis.test_dirs)
     test_substrings = tuple(eff_cfg.analysis.test_substrings)

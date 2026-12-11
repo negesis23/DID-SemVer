@@ -3,7 +3,7 @@ from __future__ import annotations
 import fcntl
 import json
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from didsemver.application.swarm.watchdog.state_path import _state_path
 
@@ -16,7 +16,7 @@ def _with_state(project_root: Path, fn) -> Any:
             fh.seek(0)
             raw = fh.read().strip()
             try:
-                data: Dict[str, Any] = json.loads(raw) if raw else {}
+                data: dict[str, Any] = json.loads(raw) if raw else {}
             except json.JSONDecodeError:
                 data = {}
             res = fn(data)

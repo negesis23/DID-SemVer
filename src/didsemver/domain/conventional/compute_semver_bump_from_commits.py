@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-from typing import List
-
 from didsemver.domain.conventional.parse_conventional_commit import parse_conventional_commit
 
 
-def compute_semver_bump_from_commits(messages: List[str]) -> str:
+def compute_semver_bump_from_commits(messages: list[str]) -> str:
     """Return 'MAJOR', 'MINOR', 'PATCH', or 'NONE' from a list of commit messages."""
     bump = "NONE"
     for msg in messages:

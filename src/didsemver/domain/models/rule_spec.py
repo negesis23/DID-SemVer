@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, List
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,23 +16,23 @@ class RuleSpec(BaseModel):
     target: str = ""
     branch: str = ""
     issue: str = ""
-    depends: List[str] = Field(default_factory=list)
+    depends: list[str] = Field(default_factory=list)
     impl: ImplBinding = Field(default_factory=ImplBinding)
     verify: VerifySpec = Field(default_factory=VerifySpec)
-    forbid: List[ForbidClause] = Field(default_factory=list)
-    require: List[RequireClause] = Field(default_factory=list)
-    ears: List[str] = Field(default_factory=list)
+    forbid: list[ForbidClause] = Field(default_factory=list)
+    require: list[RequireClause] = Field(default_factory=list)
+    ears: list[str] = Field(default_factory=list)
     potential_risk: Any = None
     constraint: str = ""
     verification: str = ""
     citation_tag: str = ""
 
-    def normalized_risks(self) -> List[PotentialRisk]:
+    def normalized_risks(self) -> list[PotentialRisk]:
         raw = self.potential_risk
         if not raw:
             return []
         items = raw if isinstance(raw, list) else [raw]
-        out: List[PotentialRisk] = []
+        out: list[PotentialRisk] = []
         for item in items:
             if isinstance(item, PotentialRisk):
                 out.append(item)

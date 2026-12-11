@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from didsemver.adapters.git.ops import git_commit_governed, git_tag_semver
 from didsemver.adapters.git.release.generate_changelog import generate_changelog
@@ -12,7 +12,11 @@ from didsemver.domain.compiler import compile_and_bump
 from didsemver.domain.models import Stage
 
 
-def execute_governed_release(project_root: Path, stage_code: Optional[str] = None, dry_run: bool = False) -> Dict[str, Any]:
+def execute_governed_release(
+    project_root: Path,
+    stage_code: str | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
     st = Stage.from_code(stage_code) if stage_code else None
     snap = compile_and_bump(project_root, promote_stage=st, dry_run=dry_run)
     if not snap.gatekeeper_passed:

@@ -5,7 +5,6 @@ import io
 import re
 import tokenize
 from pathlib import Path
-from typing import List, Optional, Set
 
 from didsemver.adapters.analysis.ast_analyzer.callee_name import _callee_name
 from didsemver.adapters.analysis.ast_analyzer.code_audit_result import CodeAuditResult
@@ -15,7 +14,7 @@ from didsemver.adapters.analysis.ast_analyzer.scan_secrets import scan_secrets
 from didsemver.adapters.config import GovConfig, load_config
 
 
-def _compile_marker_re(cfg: GovConfig) -> Optional[re.Pattern[str]]:
+def _compile_marker_re(cfg: GovConfig) -> re.Pattern[str] | None:
     markers = [m.strip() for m in [*cfg.analysis.todo_markers, *cfg.analysis.extra_todo_markers] if m.strip()]
     if not markers:
         return None
@@ -23,7 +22,7 @@ def _compile_marker_re(cfg: GovConfig) -> Optional[re.Pattern[str]]:
     return re.compile(rf"\b({joined})\b")
 
 
-def _analyze_python(raw: str, project_root: Optional[Path] = None) -> CodeAuditResult:
+def _analyze_python(raw: str, project_root: Path | None = None) -> CodeAuditResult:
     cfg = load_config(project_root) if project_root is not None else GovConfig()
     marker_re = _compile_marker_re(cfg)
     skip_decs = tuple(d.lower() for d in cfg.analysis.skip_test_decorators)
@@ -34,10 +33,18 @@ def _analyze_python(raw: str, project_root: Optional[Path] = None) -> CodeAuditR
     try:
         tree = ast.parse(raw)
     except SyntaxError as exc:
-        return CodeAuditResult(exists=True, language="python", findings=[CodeFinding(code="IMPL_SYNTAX", line=exc.lineno or 1, message=f"SyntaxError: {exc.msg}")])
+        return CodeAuditResult(
+            exists=True,
+            language="python",
+            findings=[CodeFinding(
+                code="IMPL_SYNTAX",
+                line=exc.lineno or 1,
+                message=f"SyntaxError: {exc.msg}",
+            )],
+        )
 
-    symbols: Set[str] = set()
-    findings: List[CodeFinding] = []
+    symbols: set[str] = set()
+    findings: list[CodeFinding] = []
     real_assertions = 0
     skipped_tests = 0
 
@@ -50,19 +57,51 @@ def _analyze_python(raw: str, project_root: Optional[Path] = None) -> CodeAuditR
         decs = [_callee_name(d.func if isinstance(d, ast.Call) else d).lower() for d in fn.decorator_list]
         if any(w in d for d in decs for w in skip_decs):
             skipped_tests += 1
-            findings.append(CodeFinding(code="TEST_SKIPPED", line=fn.lineno, message=f"Skipped test `{qname}`"))
+            findings.append(CodeFinding(
+                code="TEST_SKIPPED",
+                line=fn.lineno,
+                message=f"Skipped test `{qname}`",
+            ))
 
         exempt = any(w in d for d in decs for w in exempt_decs)
-        body = [s for s in fn.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant) and isinstance(s.value.value, str))]
+        body = [
+            s for s in fn.body
+            if not (
+                isinstance(s, ast.Expr)
+                and isinstance(s.value, ast.Constant)
+                and isinstance(s.value.value, str)
+            )
+        ]
         if not exempt:
-            if not body or all(isinstance(s, ast.Pass) or (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant) and s.value.value is Ellipsis) for s in body):
-                findings.append(CodeFinding(code="IMPL_STUB", line=fn.lineno, message=f"Empty stub function `{qname}`"))
+            is_empty = not body or all(
+                isinstance(s, ast.Pass)
+                or (
+                    isinstance(s, ast.Expr)
+                    and isinstance(s.value, ast.Constant)
+                    and s.value.value is Ellipsis
+                )
+                for s in body
+            )
+            if is_empty:
+                findings.append(CodeFinding(
+                    code="IMPL_STUB",
+                    line=fn.lineno,
+                    message=f"Empty stub function `{qname}`",
+                ))
             elif len(body) == 1 and isinstance(body[0], ast.Raise):
-                exc_name = _callee_name(body[0].exc.func if isinstance(body[0].exc, ast.Call) else (body[0].exc or ast.Name(id="")))
+                exc_node = body[0].exc
+                exc_target = (
+                    exc_node.func if isinstance(exc_node, ast.Call) else (exc_node or ast.Name(id=""))
+                )
+                exc_name = _callee_name(exc_target)
                 if any(sm in exc_name for sm in stub_markers):
-                    findings.append(CodeFinding(code="IMPL_STUB", line=fn.lineno, message=f"Unimplemented `{exc_name}` in `{qname}`"))
+                    findings.append(CodeFinding(
+                        code="IMPL_STUB",
+                        line=fn.lineno,
+                        message=f"Unimplemented `{exc_name}` in `{qname}`",
+                    ))
 
-    def _walk_scope(stmts: List[ast.stmt], prefix: str = "") -> None:
+    def _walk_scope(stmts: list[ast.stmt], prefix: str = "") -> None:
         for node in stmts:
             if isinstance(node, ast.ClassDef):
                 cname = f"{prefix}.{node.name}" if prefix else node.name
@@ -82,7 +121,11 @@ def _analyze_python(raw: str, project_root: Optional[Path] = None) -> CodeAuditR
     for node in ast.walk(tree):
         if isinstance(node, ast.Assert):
             if _is_tautology(node.test):
-                findings.append(CodeFinding(code="TEST_TAUTOLOGY", line=node.lineno, message="Tautological assertion (`assert True` / `x == x`)"))
+                findings.append(CodeFinding(
+                    code="TEST_TAUTOLOGY",
+                    line=node.lineno,
+                    message="Tautological assertion (`assert True` / `x == x`)",
+                ))
             else:
                 real_assertions += 1
         elif isinstance(node, ast.Call):
@@ -91,15 +134,23 @@ def _analyze_python(raw: str, project_root: Optional[Path] = None) -> CodeAuditR
                 real_assertions += 1
             elif cname in skip_calls:
                 skipped_tests += 1
-                findings.append(CodeFinding(code="TEST_SKIPPED", line=node.lineno, message=f"Skipped test call `{cname}`"))
+                findings.append(CodeFinding(
+                    code="TEST_SKIPPED",
+                    line=node.lineno,
+                    message=f"Skipped test call `{cname}`",
+                ))
 
-    stripped_tokens: List[str] = []
+    stripped_tokens: list[str] = []
     _tq = (chr(34) * 3, chr(39) * 3)
     try:
         for tok in tokenize.generate_tokens(io.StringIO(raw).readline):
             if tok.type == tokenize.COMMENT:
                 if marker_re and marker_re.search(tok.string):
-                    findings.append(CodeFinding(code="IMPL_MARKER", line=tok.start[0], message=f"Unresolved marker: `{tok.string.strip()[:60]}`"))
+                    findings.append(CodeFinding(
+                        code="IMPL_MARKER",
+                        line=tok.start[0],
+                        message=f"Unresolved marker: `{tok.string.strip()[:60]}`",
+                    ))
                 continue
             if tok.type == tokenize.STRING and tok.string.startswith(_tq):
                 continue
@@ -110,4 +161,7 @@ def _analyze_python(raw: str, project_root: Optional[Path] = None) -> CodeAuditR
     code_lines = stripped_code.splitlines()
 
     findings.extend(scan_secrets(raw, project_root=project_root))
-    return CodeAuditResult(exists=True, language="python", symbols_found=symbols, findings=findings, stripped_code="\n".join(code_lines), real_assertions=real_assertions, skipped_tests=skipped_tests)
+    return CodeAuditResult(
+        exists=True, language="python", symbols_found=symbols, findings=findings,
+        stripped_code="\n".join(code_lines), real_assertions=real_assertions, skipped_tests=skipped_tests,
+    )

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 import yaml
 
@@ -19,7 +19,7 @@ def add_rfc(
     motivation: str = "",
     proposal: str = "",
     status: str = "draft",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     cfg = load_config(project_root)
     rfc_dir = project_root / ".agent-gov" / Category.K2_INVARIANT.dir_name / "RFC"
     rfc_dir.mkdir(parents=True, exist_ok=True)
@@ -27,7 +27,7 @@ def add_rfc(
     rfc_id = f"RFC-{max(nums, default=0) + 1:03d}"
     slug = re.sub(r"[^a-z0-9]+", "-", title.strip().lower()).strip("-") or "proposal"
     out_path = rfc_dir / f"{rfc_id}-{slug[:cfg.telemetry.slug_max_chars]}.md"
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
     block = {
         "target": title.strip(),
         "constraint": f"[{status.upper()}] {proposal.strip() or title.strip()}",

@@ -1,15 +1,13 @@
 from __future__ import annotations
 
-from typing import List, Optional
-
 from pygments.lexer import Lexer
 
 from didsemver.adapters.analysis.lang_detector.lang_detector_constants import UNIVERSAL_SYMBOL_RE
 
 
-def extract_universal_symbols(raw: str, lexer: Optional[Lexer] = None) -> List[str]:
+def extract_universal_symbols(raw: str, lexer: Lexer | None = None) -> list[str]:
     """Extract function/class/struct/module symbols via Pygments tokens + universal regex fallback."""
-    symbols: List[str] = []
+    symbols: list[str] = []
     seen: set[str] = set()
 
     if lexer is not None:

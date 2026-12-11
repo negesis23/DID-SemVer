@@ -8,11 +8,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from didsemver.domain.compiler import compile_and_bump
-from didsemver.application.generator import add_feature, scaffold_governance
-from didsemver.domain.models import Stage
 from didsemver.adapters.analysis.scanner import scan_governance
+from didsemver.application.generator import add_feature, scaffold_governance
 from didsemver.application.swarm.orchestrator import run_consensus_swarm
+from didsemver.domain.compiler import compile_and_bump
+from didsemver.domain.models import Stage
 
 
 class TestAstAndStageGates(unittest.TestCase):
@@ -72,7 +72,8 @@ verify:
         (self.tmp / "src").mkdir()
         (self.tmp / "tests").mkdir()
         (self.tmp / "src/billing.py").write_text(
-            "class BillingService:\n    def charge(self, amt: int) -> int:\n        # TODO: implement\n        pass\n",
+            "class BillingService:\n    def charge(self, amt: int) -> int:\n        # TODO: "
+            "implement\n        pass\n",
             encoding="utf-8",
         )
         (self.tmp / "tests/test_billing.py").write_text(
@@ -108,7 +109,8 @@ verify:
         txt = spec.read_text(encoding="utf-8").replace("src/billing.py", "src/billing.ts")
         spec.write_text(txt, encoding="utf-8")
         (self.tmp / "src/billing.ts").write_text(
-            "// eval('this is just a comment')\nexport class BillingService {\n  charge(amt: number): number { return amt * 2; }\n}\n",
+            "// eval('this is just a comment')\nexport class BillingService {\n  charge(amt: "
+            "number): number { return amt * 2; }\n}\n",
             encoding="utf-8",
         )
         snap_ts = scan_governance(self.tmp, target_stage=Stage.ALP)
@@ -135,7 +137,9 @@ verify:
             encoding="utf-8",
         )
         (self.tmp / "tests/test_billing.py").write_text(
-            "import unittest\nfrom src.billing import BillingService\nclass TestBill(unittest.TestCase):\n    def test_charge_ok(self):\n        self.assertEqual(BillingService().charge(50), 150)\n",
+            "import unittest\nfrom src.billing import BillingService\nclass "
+            "TestBill(unittest.TestCase):\n    def test_charge_ok(self):\n        "
+            "self.assertEqual(BillingService().charge(50), 150)\n",
             encoding="utf-8",
         )
         # Promote to 0x03-BET (runs unittest!)

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from didsemver.adapters.analysis.scanner.load_manifest_state import _load_manifest_state
 from didsemver.adapters.analysis.scanner.merge_rules import _merge_rules
@@ -13,14 +12,14 @@ from didsemver.domain.parser import parse_governance_markdown
 from didsemver.domain.topology import discover_feature_dirs
 
 
-def scan_governance(project_root: Path, target_stage: Optional[Stage] = None) -> GovernanceSnapshot:
+def scan_governance(project_root: Path, target_stage: Stage | None = None) -> GovernanceSnapshot:
     gov_dir = project_root / ".agent-gov"
     cfg = load_config(project_root)
     manifest_state, prev_manifest = _load_manifest_state(project_root)
 
-    rules: Dict[str, RuleNode] = {}
-    spec_viols: List[Violation] = []
-    features: List[str] = []
+    rules: dict[str, RuleNode] = {}
+    spec_viols: list[Violation] = []
+    features: list[str] = []
 
     if gov_dir.is_dir():
         for cat in (Category.K1_KERNEL, Category.K2_INVARIANT):
@@ -57,10 +56,17 @@ def scan_governance(project_root: Path, target_stage: Optional[Stage] = None) ->
     )
     violations = run_gates(ctx)
     passed = not any(v.severity.value == "BLOCKER" for v in violations)
-    reason = "All active gates satisfied" if passed else f"{len(violations)} gate violation(s) at {eff_stage.value}"
+    reason = (
+        "All active gates satisfied"
+        if passed
+        else f"{len(violations)} gate violation(s) at {eff_stage.value}"
+    )
 
     return GovernanceSnapshot(
         root_dir=str(project_root), version=ver, profile=cfg.profile, rules=rules,
         violations=violations, features=features, merkle_root=merkle_root, source_merkle=src_merkle,
-        evidence=ctx.evidence, manifest_state=manifest_state, gatekeeper_passed=passed, gatekeeper_reason=reason,
+        evidence=ctx.evidence,
+        manifest_state=manifest_state,
+        gatekeeper_passed=passed,
+        gatekeeper_reason=reason,
     )

@@ -1,18 +1,18 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from didsemver.adapters.config import load_config
 from didsemver.resources.template_renderer import render_template
 
 
-def _write_legacy_debt_report(project_root: Path, discovery: Dict[str, Any]) -> Path:
+def _write_legacy_debt_report(project_root: Path, discovery: dict[str, Any]) -> Path:
     cfg = load_config(project_root)
     out = project_root / ".agent-gov" / "LEGACY_DEBT.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     max_msg = cfg.telemetry.doc_preview_chars
     debt_rows = [
         {**item, "safe_message": str(item["message"]).replace("|", "\\|")[:max_msg]}

@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List
 
 from didsemver.adapters.git.ops import ensure_git_repo
 from didsemver.adapters.plugins.agent_catalog import resolve_cli_invocation
 from didsemver.resources.template_renderer import render_template
 
 
-def install_all_git_hooks(project_root: Path) -> List[str]:
+def install_all_git_hooks(project_root: Path) -> list[str]:
     ensure_git_repo(project_root)
     hooks_dir = project_root / ".git" / "hooks"
     hooks_dir.mkdir(parents=True, exist_ok=True)
@@ -20,7 +19,7 @@ def install_all_git_hooks(project_root: Path) -> List[str]:
         "post-merge": "git/post_merge.sh.j2",
         "pre-push": "git/pre_push.sh.j2",
     }
-    created: List[str] = []
+    created: list[str] = []
     for name, tpl in hook_templates.items():
         hp = hooks_dir / name
         hp.write_text(render_template(tpl, cli_str=cli_str), encoding="utf-8")

@@ -7,4 +7,6 @@ from didsemver.domain.compiler.validate_governance import validate_governance  #
 from didsemver.domain.compiler.violation_remediation import REMEDIATION_HINTS, get_remediation  # noqa: F401
 from didsemver.domain.compiler.write_violations_report import _write_violations_report  # noqa: F401
 
-__all__ = ['REMEDIATION_HINTS', 'compile_and_bump', 'get_remediation', 'resolve_version', 'validate_governance']
+__all__ = [
+    'REMEDIATION_HINTS', 'compile_and_bump', 'get_remediation', 'resolve_version', 'validate_governance',
+]

@@ -15,7 +15,7 @@ from didsemver.application.generator import add_feature, scaffold_governance
 from didsemver.domain.compiler import compile_and_bump, get_remediation
 from didsemver.domain.compiler.write_violations_report import _write_violations_report
 from didsemver.domain.conventional import synthesize_commit_message
-from didsemver.domain.models import ExecEvidence, GovernanceSnapshot, Severity, Violation
+from didsemver.domain.models import GovernanceSnapshot, Severity, Violation
 from didsemver.resources.template_renderer import render_template
 
 
@@ -61,14 +61,22 @@ class TestEnrichedOutputsAndCommitSynthesis(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             subprocess.run(["git", "init"], cwd=tmp, check=True, capture_output=True)
-            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=tmp, check=True, capture_output=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.com"], cwd=tmp, check=True, capture_output=True,
+            )
             subprocess.run(["git", "config", "user.name", "Tester"], cwd=tmp, check=True, capture_output=True)
 
             scaffold_governance(root, profile="generic")
             (root / "src").mkdir(parents=True, exist_ok=True)
             (root / "tests").mkdir(parents=True, exist_ok=True)
-            (root / "src" / "billing.py").write_text("def charge(amount: int) -> int:\n    return amount\n", encoding="utf-8")
-            (root / "tests" / "test_billing.py").write_text("def test_charge():\n    assert 10 == 10\n", encoding="utf-8")
+            (root / "src" / "billing.py").write_text(
+                "def charge(amount: int) -> int:\n    return amount\n",
+                encoding="utf-8",
+            )
+            (root / "tests" / "test_billing.py").write_text(
+                "def test_charge():\n    assert 10 == 10\n",
+                encoding="utf-8",
+            )
 
             add_feature(
                 root,

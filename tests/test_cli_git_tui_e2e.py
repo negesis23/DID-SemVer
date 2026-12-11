@@ -21,8 +21,16 @@ class TestCliGitTuiE2E(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def _run(self, *args: str, stdin_data: str | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
-        p = subprocess.run([sys.executable, "-m", "didsemver", *args, "--root", str(self.tmp)], env=self.env, input=stdin_data, text=True, capture_output=True)
+    def _run(
+        self,
+        *args: str,
+        stdin_data: str | None = None,
+        check: bool = True,
+    ) -> subprocess.CompletedProcess[str]:
+        p = subprocess.run(
+            [sys.executable, "-m", "didsemver", *args, "--root", str(self.tmp)], env=self.env,
+            input=stdin_data, text=True, capture_output=True,
+        )
         if check and p.returncode != 0:
             self.fail(f"CLI {args} failed ({p.returncode}):\nSTDOUT: {p.stdout}\nSTDERR: {p.stderr}")
         return p

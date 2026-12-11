@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import List
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.config import load_config
@@ -16,8 +15,8 @@ from didsemver.domain.narrator import narrate_version
 from didsemver.resources.template_renderer import render_template
 
 
-def _fallback_feature_entries(snap) -> List[str]:
-    entries: List[str] = []
+def _fallback_feature_entries(snap) -> list[str]:
+    entries: list[str] = []
     covered_features = set()
     for r in snap.rules.values():
         if r.category == Category.K3_DOMAIN:
@@ -39,7 +38,7 @@ def generate_changelog(project_root: Path, write_file: bool = True) -> str:
     if not commits and prev_tag:
         commits = git_log_governed(project_root, limit=cfg.git.changelog_max_releases)
     receipts = list_receipts(project_root)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now = datetime.now(UTC).strftime("%Y-%m-%d")
     short_v, full_v, digest = snap.version.short_format(), snap.version.format(), snap.version.gov_digest()
     human_narrative = narrate_version(snap.version, snap=snap, project_root=project_root, mode="narrative")
 
@@ -47,7 +46,9 @@ def generate_changelog(project_root: Path, write_file: bool = True) -> str:
     for c in commits:
         raw_msg = f"{c['subject']}\n{c.get('body', '')}".strip()
         cc = parse_conventional_commit(raw_msg, project_root=project_root)
-        line = f"- `{c['hash']}` ({c['date']}) **{cc.scope + ': ' if cc.scope else ''}**{cc.description or c['subject']}"
+        scope_lbl = f"{cc.scope}: " if cc.scope else ""
+        desc = cc.description or c['subject']
+        line = f"- `{c['hash']}` ({c['date']}) **{scope_lbl}**{desc}"
         if cc.valid and cc.breaking:
             breaking.append(line)
         elif cc.valid and cc.type == "feat":
@@ -60,7 +61,14 @@ def generate_changelog(project_root: Path, write_file: bool = True) -> str:
             changed.append(line)
 
     added_items = added or _fallback_feature_entries(snap)
-    security_items = security or ([f"- `{c}`: {snap.rules[c].title if c in snap.rules else 'Invariant'}" for c in snap.version.k2_citations] if snap.version.k2_citations else [])
+    security_items = security or (
+        [
+            f"- `{c}`: {snap.rules[c].title if c in snap.rules else 'Invariant'}"
+            for c in snap.version.k2_citations
+        ]
+        if snap.version.k2_citations
+        else []
+    )
     new_section = render_template(
         "git/CHANGELOG_ENTRY.md.j2",
         short_version=short_v,
@@ -95,5 +103,8 @@ def generate_changelog(project_root: Path, write_file: bool = True) -> str:
 
     if write_file:
         cl_path.write_text(content, encoding="utf-8")
-    record_telemetry(project_root, "CHANGELOG_GEN", "didsemver-changelog-scribe", {"version": short_v, "commits": len(commits)}, semver=full_v)
+    record_telemetry(
+        project_root, "CHANGELOG_GEN", "didsemver-changelog-scribe",
+        {"version": short_v, "commits": len(commits)}, semver=full_v,
+    )
     return content

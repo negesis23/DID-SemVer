@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import Any
 
 from didsemver.adapters.config import load_config, load_profiles
 from didsemver.adapters.security.hasher import compute_source_merkle
@@ -19,18 +19,18 @@ def add_feature(
     project_root: Path,
     feature_name: str,
     force: bool = False,
-    files: Optional[List[str]] = None,
-    tests: Optional[List[str]] = None,
-    symbols: Optional[List[str]] = None,
+    files: list[str] | None = None,
+    tests: list[str] | None = None,
+    symbols: list[str] | None = None,
     verify_cmd: str = "",
     constraint: str = "",
     verification: str = "",
-    depends: Optional[List[str]] = None,
-    ears: Optional[List[str]] = None,
+    depends: list[str] | None = None,
+    ears: list[str] | None = None,
     branch: str = "",
     issue: str = "",
     potential_risk: Any = None,
-) -> List[str]:
+) -> list[str]:
     feat, clean = _norm_feat(feature_name)
     prefix = _unique_prefix(project_root, feat, clean)
     slug = clean.lower().replace("_", "-")
@@ -51,7 +51,7 @@ def add_feature(
         "depends_list": json.dumps(spec_deps),
         "contract_depends_list": json.dumps(contract_deps),
     }
-    created: List[str] = []
+    created: list[str] = []
 
     file_map = {
         "SPECS.md": "feature/SPECS.md.j2",
@@ -70,10 +70,25 @@ def add_feature(
             contract_idx += 1
         out_path = feat_dir / req
         if force or not out_path.exists():
-            out_path.write_text(env.get_template(tpl_name).render(**ctx, contract_name=req, contract_num=cnum), encoding="utf-8")
+            out_path.write_text(
+                env.get_template(tpl_name).render(**ctx, contract_name=req, contract_num=cnum),
+                encoding="utf-8",
+            )
             created.append(str(out_path))
 
-    if any([files, tests, symbols, verify_cmd, constraint, verification, depends, ears, branch, issue, potential_risk]):
+    if any([
+        files,
+        tests,
+        symbols,
+        verify_cmd,
+        constraint,
+        verification,
+        depends,
+        ears,
+        branch,
+        issue,
+        potential_risk,
+    ]):
         update_feature_spec(
             project_root,
             feat,

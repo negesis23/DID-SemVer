@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from didsemver.adapters.config import GovConfig, load_config
 from didsemver.domain.models.did_sem_ver import DidSemVer
@@ -22,10 +22,10 @@ def _pick_variant(options: Any, seed: str, fallback: str = "") -> str:
 
 def narrate_version(
     ver: DidSemVer,
-    snap: Optional[GovernanceSnapshot] = None,
-    project_root: Optional[Path] = None,
-    lang: Optional[str] = None,
-    mode: Optional[str] = None,
+    snap: GovernanceSnapshot | None = None,
+    project_root: Path | None = None,
+    lang: str | None = None,
+    mode: str | None = None,
 ) -> str:
     cfg = load_config(project_root) if project_root is not None else GovConfig()
     eff_lang = (lang or cfg.narrator.default_lang or "en").lower()
@@ -39,10 +39,10 @@ def narrate_version(
         inline_override=cfg.narrator.custom_lexicon,
     )
     lex = lex_all.get(eff_lang) or lex_all.get("en") or {}
-    stages_map: Dict[str, Any] = lex.get("stages") or {}
-    verbs_map: Dict[str, Any] = lex.get("semantic_verbs") or {}
-    connectors: Dict[str, str] = lex.get("connectors") or {}
-    phrases: Dict[str, str] = lex.get("phrases") or {}
+    stages_map: dict[str, Any] = lex.get("stages") or {}
+    verbs_map: dict[str, Any] = lex.get("semantic_verbs") or {}
+    connectors: dict[str, str] = lex.get("connectors") or {}
+    phrases: dict[str, str] = lex.get("phrases") or {}
 
     and_word = connectors.get("and", "and")
     seed_base = f"{ver.format()}:{ver.ast_proof}"
@@ -57,8 +57,8 @@ def narrate_version(
 
     # Enrich K3 citations and feature scopes from GovernanceSnapshot if available
     rules = snap.rules if snap is not None else {}
-    features_found: List[str] = []
-    spec_labels: List[str] = []
+    features_found: list[str] = []
+    spec_labels: list[str] = []
     for rid in ver.k3_citations:
         if rid == "NONE":
             continue
@@ -80,7 +80,7 @@ def narrate_version(
         features_found = list(snap.features)
 
     # Enrich K2 invariants
-    inv_labels: List[str] = []
+    inv_labels: list[str] = []
     for rid in ver.k2_citations:
         if rid == "NONE":
             continue
@@ -92,7 +92,10 @@ def narrate_version(
 
     scope_clause = ""
     if features_found:
-        feat_str = join_natural(features_found, and_word=and_word, max_inline=3, additional_singular="1 other module", additional_plural="{count} other modules")
+        feat_str = join_natural(
+            features_found, and_word=and_word, max_inline=3, additional_singular="1 other module",
+            additional_plural="{count} other modules",
+        )
         scope_clause = " " + phrases.get("across_features", "across {features}").format(features=feat_str)
 
     spec_clause = ""
@@ -113,7 +116,11 @@ def narrate_version(
         breaking_suffix = " " + phrases.get("compat_clause", "while maintaining backward compatibility")
 
     if eff_mode == "concise":
-        tpl = phrases.get("concise_template", "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}, sealed via Merkle proof {proof}.")
+        tpl = phrases.get(
+            "concise_template",
+            "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}, "
+            "sealed via Merkle proof {proof}.",
+        )
         return tpl.format(
             stage_intro=stage_intro,
             short_version=ver.short_format(),
@@ -125,13 +132,22 @@ def narrate_version(
         ).strip()
 
     # Narrative mode: build provenance + governance sentences
-    prov_parts: List[str] = []
+    prov_parts: list[str] = []
     if ver.iss_citations:
-        prov_parts.append(phrases.get("ticket_clause", "under ticket {tickets}").format(tickets=join_natural(ver.iss_citations, and_word=and_word, max_inline=3)))
+        prov_parts.append(phrases.get(
+            "ticket_clause",
+            "under ticket {tickets}",
+        ).format(tickets=join_natural(ver.iss_citations, and_word=and_word, max_inline=3)))
     if ver.tsk_citations:
-        prov_parts.append(phrases.get("branch_clause", "on branch {branches}").format(branches=join_natural(ver.tsk_citations, and_word=and_word, max_inline=2)))
+        prov_parts.append(phrases.get(
+            "branch_clause",
+            "on branch {branches}",
+        ).format(branches=join_natural(ver.tsk_citations, and_word=and_word, max_inline=2)))
     if ver.git_citations:
-        prov_parts.append(phrases.get("commit_clause", "(commit {commits})").format(commits=", ".join(ver.git_citations)))
+        prov_parts.append(phrases.get(
+            "commit_clause",
+            "(commit {commits})",
+        ).format(commits=", ".join(ver.git_citations)))
 
     provenance_sentence = ""
     if prov_parts:
@@ -140,8 +156,10 @@ def narrate_version(
     else:
         gov_head = "This build " if eff_lang == "en" else "Build ini "
 
-    gov_parts: List[str] = [
-        phrases.get("kernel_clause", "operating under Meta-Kernel v{k1} and Architectural Invariants v{k2}").format(
+    gov_parts: list[str] = [
+        phrases.get(
+            "kernel_clause", "operating under Meta-Kernel v{k1} and Architectural Invariants v{k2}",
+        ).format(
             k1=ver.k1_kernel, k2=ver.k2_invariant
         )
     ]
@@ -153,13 +171,26 @@ def narrate_version(
             additional_singular=connectors.get("additional_invariant_singular", "1 additional invariant"),
             additional_plural=connectors.get("additional_invariant_plural", "{count} additional invariants"),
         )
-        gov_parts.append(phrases.get("enforcing_invariants", "while enforcing {invariants}").format(invariants=inv_str))
+        gov_parts.append(phrases.get(
+            "enforcing_invariants",
+            "while enforcing {invariants}",
+        ).format(invariants=inv_str))
     if snap is not None and snap.evidence:
-        gov_parts.append(phrases.get("evidence_clause", "backed by {count} verified execution check(s)").format(count=len(snap.evidence)))
-    gov_parts.append(phrases.get("merkle_clause", "and cryptographically sealed via AST/Spec Merkle proof {proof}").format(proof=ver.ast_proof))
+        gov_parts.append(phrases.get(
+            "evidence_clause",
+            "backed by {count} verified execution check(s)",
+        ).format(count=len(snap.evidence)))
+    gov_parts.append(phrases.get(
+        "merkle_clause",
+        "and cryptographically sealed via AST/Spec Merkle proof {proof}",
+    ).format(proof=ver.ast_proof))
 
     governance_sentence = gov_head + ", ".join(gov_parts[:-1]) + " " + gov_parts[-1] + "."
-    tpl = phrases.get("narrative_template", "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}. {provenance_sentence}{governance_sentence}")
+    tpl = phrases.get(
+        "narrative_template",
+        "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}. "
+        "{provenance_sentence}{governance_sentence}",
+    )
     return tpl.format(
         stage_intro=stage_intro,
         short_version=ver.short_format(),

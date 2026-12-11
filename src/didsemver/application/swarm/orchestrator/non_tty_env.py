@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import os
-from typing import Dict
 
 
-def _non_tty_env() -> Dict[str, str]:
+def _non_tty_env() -> dict[str, str]:
     env = dict(os.environ)
     env["TERM"] = "dumb"
     env["NO_COLOR"] = "1"

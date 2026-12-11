@@ -1,4 +1,7 @@
-"""Strict tests for 2026 Industry Standards: llms.txt, EARS, Scoped Rules, DESIGN.md, TASKS.md, ADR & agent.json."""
+"""Strict tests for 2026 Industry Standards:
+
+llms.txt, EARS, Scoped Rules, DESIGN.md, TASKS.md, ADR & agent.json.
+"""
 
 from __future__ import annotations
 
@@ -10,14 +13,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from didsemver.domain.compiler import compile_and_bump, validate_governance
+from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
 from didsemver.application.doc_generator import generate_all_docs
 from didsemver.application.generator import add_adr, add_feature, scaffold_governance
-from didsemver.domain.models import Stage
-from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.application.hooks.gatekeeper import evaluate_hook_gate
+from didsemver.domain.compiler import compile_and_bump, validate_governance
+from didsemver.domain.models import Stage
 from didsemver.entrypoints.mcp.server import _handle_tool_call
-from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
 
 
 class TestIndustryStandardsV32(unittest.TestCase):
@@ -43,17 +45,26 @@ class TestIndustryStandardsV32(unittest.TestCase):
         ok_bad, msg_bad = evaluate_hook_gate(
             self.root,
             "PreToolUse",
-            {"tool_name": "Write", "tool_input": {"file_path": "src/Button.css", "content": ".btn { color: #ff00aa; }\n"}},
+            {
+                "tool_name": "Write",
+                "tool_input": {"file_path": "src/Button.css", "content": ".btn { color: #ff00aa; }\n"},
+            },
         )
         ok_tok, msg_tok = evaluate_hook_gate(
             self.root,
             "PreToolUse",
-            {"tool_name": "Write", "tool_input": {"file_path": "src/tokens.css", "content": ":root { --primary: #ff00aa; }\n"}},
+            {
+                "tool_name": "Write",
+                "tool_input": {"file_path": "src/tokens.css", "content": ":root { --primary: #ff00aa; }\n"},
+            },
         )
         ok_py, msg_py = evaluate_hook_gate(
             self.root,
             "PreToolUse",
-            {"tool_name": "Write", "tool_input": {"file_path": "src/server.py", "content": "COLOR = '#ff00aa'\n"}},
+            {
+                "tool_name": "Write",
+                "tool_input": {"file_path": "src/server.py", "content": "COLOR = '#ff00aa'\n"},
+            },
         )
         self.assertFalse(ok_bad)
         self.assertIn("DSN-01.1", msg_bad)
@@ -75,7 +86,10 @@ class TestIndustryStandardsV32(unittest.TestCase):
         spec_p = self.root / ".agent-gov" / "03_DOMAIN_TOPOLOGY" / "FEAT_CORE" / "SPECS.md"
         spec_p.write_text(
             spec_p.read_text(encoding="utf-8").replace(
-                'WHEN FEAT_CORE receives a valid request THEN THE SYSTEM SHALL execute deterministically and return a typed result',
+                (
+                    'WHEN FEAT_CORE receives a valid request '
+                    'THEN THE SYSTEM SHALL execute deterministically and return a typed result'
+                ),
                 'Just do the thing somehow',
             ),
             encoding="utf-8",
@@ -97,7 +111,9 @@ class TestIndustryStandardsV32(unittest.TestCase):
         # Feature depending on ADR-001 passes DRF without REF_DANGLING
         add_feature(self.root, "AUTH")
         sp = self.root / ".agent-gov" / "03_DOMAIN_TOPOLOGY" / "FEAT_AUTH" / "SPECS.md"
-        sp.write_text(sp.read_text(encoding="utf-8").replace("depends: []", "depends: [ADR-001]"), encoding="utf-8")
+        sp.write_text(
+            sp.read_text(encoding="utf-8").replace("depends: []", "depends: [ADR-001]"), encoding="utf-8",
+        )
         snap = compile_and_bump(self.root)
         self.assertTrue(snap.gatekeeper_passed, snap.violations)
 

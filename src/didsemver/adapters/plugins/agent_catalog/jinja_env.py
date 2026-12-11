@@ -6,4 +6,6 @@ from didsemver.adapters.plugins.agent_catalog.agent_catalog_constants import PLU
 
 
 def _jinja_env() -> Environment:
-    return Environment(loader=FileSystemLoader(str(PLUGINS_TEMPLATES_DIR)), autoescape=False, keep_trailing_newline=True)
+    return Environment(
+        loader=FileSystemLoader(str(PLUGINS_TEMPLATES_DIR)), autoescape=False, keep_trailing_newline=True,
+    )

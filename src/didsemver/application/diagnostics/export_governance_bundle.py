@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import zipfile
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
 
 
-def export_governance_bundle(project_root: Path, output_path: Optional[Path] = None) -> Dict[str, Any]:
+def export_governance_bundle(project_root: Path, output_path: Path | None = None) -> dict[str, Any]:
     gov_dir = project_root / ".agent-gov"
     if not gov_dir.is_dir():
         return {"ok": False, "error": ".agent-gov directory not found"}
@@ -25,4 +25,6 @@ def export_governance_bundle(project_root: Path, output_path: Optional[Path] = N
                 continue
             zf.write(p, arcname=rel)
             count += 1
-    return {"ok": True, "bundle": str(out), "files_count": count, "short_version": snap.version.short_format()}
+    return {
+        "ok": True, "bundle": str(out), "files_count": count, "short_version": snap.version.short_format(),
+    }

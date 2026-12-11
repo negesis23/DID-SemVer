@@ -16,4 +16,8 @@ from didsemver.domain.models.stage import Stage  # noqa: F401
 from didsemver.domain.models.verify_spec import VerifySpec  # noqa: F401
 from didsemver.domain.models.violation import Violation  # noqa: F401
 
-__all__ = ['Category', 'DidSemVer', 'ExecEvidence', 'ForbidClause', 'GovernanceSnapshot', 'ImplBinding', 'ManifestModel', 'PotentialRisk', 'RequireClause', 'RuleNode', 'RuleSpec', 'Severity', 'Stage', 'VerifySpec', 'Violation']
+__all__ = [
+    'Category', 'DidSemVer', 'ExecEvidence', 'ForbidClause', 'GovernanceSnapshot', 'ImplBinding',
+    'ManifestModel', 'PotentialRisk', 'RequireClause', 'RuleNode', 'RuleSpec', 'Severity', 'Stage',
+    'VerifySpec', 'Violation',
+]

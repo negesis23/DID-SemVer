@@ -1,11 +1,17 @@
 from __future__ import annotations
 
-from typing import Optional
-
 from didsemver.domain.models import RuleNode, Severity, Stage, Violation
 
 
-def _v(code: str, gate: Stage, msg: str, rule: Optional[RuleNode] = None, file: str = "", line: int = 1, severity: Severity = Severity.BLOCKER) -> Violation:
+def _v(
+    code: str,
+    gate: Stage,
+    msg: str,
+    rule: RuleNode | None = None,
+    file: str = "",
+    line: int = 1,
+    severity: Severity = Severity.BLOCKER,
+) -> Violation:
     return Violation(
         code=code,
         severity=severity,

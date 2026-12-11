@@ -49,7 +49,9 @@ class TestConfigAndTemplates(unittest.TestCase):
                 protected_gov_paths=[".agent-gov/MANIFEST.lock", ".agent-gov/CUSTOM_LOCK.json"],
                 security=SecurityConfig(
                     extra_secret_patterns=[
-                        SecretPatternRule(name="Custom Vendor Key", pattern=r"VND_KEY_[A-Z0-9]{10}", scan=True, scrub=True),
+                        SecretPatternRule(
+                            name="Custom Vendor Key", pattern=r"VND_KEY_[A-Z0-9]{10}", scan=True, scrub=True,
+                        ),
                     ],
                     extra_dangerous_bash_patterns=[
                         BashPatternRule(pattern=r"\bdropdb\b", description="Drop database blocked"),
@@ -102,11 +104,17 @@ class TestConfigAndTemplates(unittest.TestCase):
             findings = scan_secrets("token = 'VND_KEY_ABC1234567'", project_root=root)
             self.assertEqual(len(findings), 1)
             self.assertIn("Custom Vendor Key", findings[0].message)
-            self.assertEqual(scrub_secrets("leak VND_KEY_ABC1234567 here", project_root=root), "leak [REDACTED_SECRET] here")
+            self.assertEqual(
+                scrub_secrets("leak VND_KEY_ABC1234567 here", project_root=root),
+                "leak [REDACTED_SECRET] here",
+            )
             ok_sec, sec_reason = evaluate_hook_gate(
                 root,
                 "PreToolUse",
-                {"tool_name": "Write", "file_path": "src/a.py", "tool_input": {"content": "K = 'VND_KEY_ABC1234567'"}},
+                {
+                    "tool_name": "Write", "file_path": "src/a.py",
+                    "tool_input": {"content": "K = 'VND_KEY_ABC1234567'"},
+                },
             )
             self.assertFalse(ok_sec)
             self.assertIn("Custom Vendor Key", sec_reason)
@@ -122,7 +130,9 @@ class TestConfigAndTemplates(unittest.TestCase):
 
             # Custom extra_todo_markers & extra_stub_markers detected by analyze_source_file
             py_sample = root / "sample.py"
-            py_sample.write_text("def f():\n    # TEMP_HACK: fix later\n    raise PlaceholderError('x')\n", encoding="utf-8")
+            py_sample.write_text(
+                "def f():\n    # TEMP_HACK: fix later\n    raise PlaceholderError('x')\n", encoding="utf-8",
+            )
             audit = analyze_source_file(py_sample, project_root=root)
             codes = {f.code for f in audit.findings}
             self.assertIn("IMPL_MARKER", codes)
@@ -139,7 +149,9 @@ class TestConfigAndTemplates(unittest.TestCase):
             # Custom extra_conventional_types and commit_header_max_chars
             ok_cc, _ = validate_commit_message("hotfix(api): patch bug", project_root=root)
             self.assertTrue(ok_cc)
-            ok_len, len_err = validate_commit_message("hotfix(api): this summary is way longer than twenty five characters", project_root=root)
+            ok_len, len_err = validate_commit_message(
+                "hotfix(api): this summary is way longer than twenty five characters", project_root=root,
+            )
             self.assertFalse(ok_len)
             self.assertIn("25", len_err)
 
@@ -189,7 +201,9 @@ class TestConfigAndTemplates(unittest.TestCase):
             self.assertIn("steps", res)
 
             # Should use GovConfig.swarm.lease_ttl_s when ttl_s is omitted
-            lease_res = _handle_tool_call("didsemver_lease", {"action": "acquire", "file_path": "src/x.py", "session_id": "s1"}, root)
+            lease_res = _handle_tool_call(
+                "didsemver_lease", {"action": "acquire", "file_path": "src/x.py", "session_id": "s1"}, root,
+            )
             self.assertTrue(lease_res["ok"])
 
             # Should use GovConfig.telemetry.tail_limit when limit is omitted

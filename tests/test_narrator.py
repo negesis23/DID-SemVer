@@ -9,7 +9,7 @@ from didsemver.adapters.config import GovConfig, NarratorConfig, save_config
 from didsemver.adapters.git.release import generate_changelog, generate_release_notes
 from didsemver.application.generator import add_feature, scaffold_governance
 from didsemver.domain.compiler import compile_and_bump, resolve_version
-from didsemver.domain.models import DidSemVer, Stage
+from didsemver.domain.models import DidSemVer
 from didsemver.domain.narrator import narrate_version
 from didsemver.entrypoints.mcp.server import _handle_tool_call
 

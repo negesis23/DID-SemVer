@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
 
 
-def discover_feature_dirs(k3_dir: Path) -> Dict[str, Tuple[Path, List[Path]]]:
+def discover_feature_dirs(k3_dir: Path) -> dict[str, tuple[Path, list[Path]]]:
     """Recursively discover all feature/module nodes and their owned Markdown files under 03_DOMAIN_TOPOLOGY.
 
     Supports:
@@ -30,7 +29,7 @@ def discover_feature_dirs(k3_dir: Path) -> Dict[str, Tuple[Path, List[Path]]]:
             feature_roots.add(p)
 
     # Map every .md file to its nearest enclosing feature_root (or top-level folder if none)
-    mapping: Dict[str, Tuple[Path, List[Path]]] = {}
+    mapping: dict[str, tuple[Path, list[Path]]] = {}
     for fdir in sorted(feature_roots):
         key = fdir.relative_to(k3_dir).as_posix()
         mapping[key] = (fdir, [])
@@ -39,7 +38,7 @@ def discover_feature_dirs(k3_dir: Path) -> Dict[str, Tuple[Path, List[Path]]]:
         rel_parts = md.relative_to(k3_dir).parts
         if rel_parts[:1] == ("archive",):
             continue
-        owner: Optional[Path] = None
+        owner: Path | None = None
         cur = md.parent
         while cur != k3_dir and k3_dir in cur.parents:
             if cur in feature_roots:

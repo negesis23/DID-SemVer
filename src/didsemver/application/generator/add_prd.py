@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import yaml
 
@@ -17,10 +17,10 @@ def add_prd(
     title: str,
     problem: str = "",
     users: str = "",
-    metrics: Optional[List[str]] = None,
+    metrics: list[str] | None = None,
     feature_name: str = "",
-) -> Dict[str, Any]:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+) -> dict[str, Any]:
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
     if feature_name:
         feat, clean = _norm_feat(feature_name)
         prefix = _unique_prefix(project_root, feat, clean)

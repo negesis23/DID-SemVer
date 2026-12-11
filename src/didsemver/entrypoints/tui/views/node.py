@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Dict
-
 from didsemver.entrypoints.tui.framebuffer import (
     BG_CARD,
     BG_CARD_SEL,
@@ -14,7 +12,21 @@ from didsemver.entrypoints.tui.framebuffer import (
 )
 
 
-def _node(c: Canvas2D, sel: str | None, nid: str, wx: int, wy: int, w: int, h: int, title: str, sub: str, badge: str, col: RGB, payload: Dict[str, str], led: RGB) -> None:
+def _node(
+    c: Canvas2D,
+    sel: str | None,
+    nid: str,
+    wx: int,
+    wy: int,
+    w: int,
+    h: int,
+    title: str,
+    sub: str,
+    badge: str,
+    col: RGB,
+    payload: dict[str, str],
+    led: RGB,
+) -> None:
     is_sel = sel == nid
     bg = BG_CARD_SEL if is_sel else BG_CARD
     c.box(wx, wy, w, h, FG_BRIGHT if is_sel else col, bg, title=title, double=is_sel)

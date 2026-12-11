@@ -24,8 +24,34 @@ def render_agents(c: Canvas2D, snap: GovernanceSnapshot, sel: str | None) -> Non
     for i, r in enumerate(receipts[:5]):
         st = r.get("status", "UNKNOWN")
         col = C_EMERALD if st == "COMPLETED" else C_ROSE
-        _node(c, sel, f"sub:{r.get('subagent_id')}", 4, 4 + i * 6, 44, 5, r.get("subagent_id", "SUB"), f"{r.get('feature')} · {r.get('role')}", st, col, {"detail": r.get("subagent_id", ""), "constraint": r.get("output_summary", ""), "footer": r.get("capsule_hash", "")}, col)
+        _node(
+            c,
+            sel,
+            f"sub:{r.get('subagent_id')}",
+            4,
+            4 + i * 6,
+            44,
+            5,
+            r.get("subagent_id", "SUB"),
+            f"{r.get('feature')} · {r.get('role')}",
+            st,
+            col,
+            {
+                "detail": r.get("subagent_id", ""),
+                "constraint": r.get("output_summary", ""),
+                "footer": r.get("capsule_hash", ""),
+            },
+            col,
+        )
     for i, ev in enumerate(reversed(tels)):
-        _node(c, sel, f"tel:{ev.get('event_id')}", 54, 4 + i * 5, 38, 4, ev.get("event_type", "EVT")[:20], ev.get("agent_cli", "cli"), ev.get("timestamp", "")[11:19], C_CYAN, {"detail": ev.get("event_id", ""), "constraint": str(ev.get("details", {}))[:90]}, C_CYAN)
+        _node(
+            c, sel, f"tel:{ev.get('event_id')}", 54, 4 + i * 5, 38, 4, ev.get("event_type", "EVT")[:20],
+            ev.get("agent_cli", "cli"), ev.get("timestamp", "")[11:19], C_CYAN,
+            {"detail": ev.get("event_id", ""), "constraint": str(ev.get("details", {}))[:90]}, C_CYAN,
+        )
     for i, mem in enumerate(reversed(mems)):
-        _node(c, sel, f"mem:{mem.get('snapshot_id')}", 96, 4 + i * 5, 36, 4, mem.get("snapshot_id", "MEM"), mem.get("summary", "")[:28], mem.get("scope", ""), C_VIOLET, {"detail": mem.get("snapshot_id", ""), "constraint": mem.get("summary", "")}, C_VIOLET)
+        _node(
+            c, sel, f"mem:{mem.get('snapshot_id')}", 96, 4 + i * 5, 36, 4, mem.get("snapshot_id", "MEM"),
+            mem.get("summary", "")[:28], mem.get("scope", ""), C_VIOLET,
+            {"detail": mem.get("snapshot_id", ""), "constraint": mem.get("summary", "")}, C_VIOLET,
+        )

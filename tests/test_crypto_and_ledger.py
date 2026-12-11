@@ -9,10 +9,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from didsemver.domain.compiler import compile_and_bump, resolve_version
-from didsemver.application.generator import scaffold_governance
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.telemetry.ledger import verify_chain
+from didsemver.application.generator import scaffold_governance
+from didsemver.domain.compiler import compile_and_bump, resolve_version
 
 
 class TestCryptoAndLedger(unittest.TestCase):

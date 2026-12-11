@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 import re
-from typing import Tuple
 
 from didsemver.domain.topology.assert_safe_feature_ref import _assert_safe_feature_ref
 
 
-def normalize_feature_input(feature_ref: str) -> Tuple[str, str]:
+def normalize_feature_input(feature_ref: str) -> tuple[str, str]:
     """Normalize a flat or nested feature reference into (canonical_key, short_prefix_base).
 
     Examples:

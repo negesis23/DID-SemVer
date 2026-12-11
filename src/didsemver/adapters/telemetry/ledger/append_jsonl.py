@@ -3,10 +3,10 @@ from __future__ import annotations
 import fcntl
 import json
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 
-def _append_jsonl(path: Path, entry: Dict[str, Any]) -> None:
+def _append_jsonl(path: Path, entry: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
         fcntl.flock(fh.fileno(), fcntl.LOCK_EX)

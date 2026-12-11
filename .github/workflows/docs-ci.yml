@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e ".[docs]"
-      - name: Regenerate CLI, Schema & Error Docs and Check Drift
+      - name: Verify CLI, Schema & Error Docs Sync and Check Drift
         run: |
           PYTHONPATH=src python scripts/docs/gen_cli_docs.py
           PYTHONPATH=src python scripts/docs/gen_schema_docs.py

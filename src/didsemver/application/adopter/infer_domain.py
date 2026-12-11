@@ -8,7 +8,10 @@ def _infer_domain(rel: str) -> str:
     if not parts:
         return "CORE"
     # Unwrap common source/test roots across any language/ecosystem
-    unwrap = {"src", "app", "lib", "pkg", "internal", "cmd", "crates", "packages", "services", "modules", "tests", "test", "__tests__", "spec", "specs", "features"}
+    unwrap = {
+        "src", "app", "lib", "pkg", "internal", "cmd", "crates", "packages", "services", "modules", "tests",
+        "test", "__tests__", "spec", "specs", "features",
+    }
     if parts[0].lower() in unwrap and len(parts) > 1:
         cand = parts[1]
     else:

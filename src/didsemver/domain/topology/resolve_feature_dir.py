@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Tuple
 
 from didsemver.domain.topology.assert_safe_feature_ref import _assert_safe_feature_ref
 from didsemver.domain.topology.discover_feature_dirs import discover_feature_dirs
 from didsemver.domain.topology.normalize_feature_input import normalize_feature_input
 
 
-def resolve_feature_dir(k3_dir: Path, feature_ref: str) -> Tuple[str, Path]:
+def resolve_feature_dir(k3_dir: Path, feature_ref: str) -> tuple[str, Path]:
     """Resolve a flat, nested, or leaf feature reference to (canonical_key, Path)."""
     safe_raw = _assert_safe_feature_ref(feature_ref)
     canonical, _ = normalize_feature_input(safe_raw)
@@ -29,7 +28,11 @@ def resolve_feature_dir(k3_dir: Path, feature_ref: str) -> Tuple[str, Path]:
 
     # Match by leaf name if unambiguous
     needle = feature_ref.strip().lower().removeprefix("feat_")
-    matches = [(k, d) for k, (d, _) in discovered.items() if Path(k).name.lower().removeprefix("feat_") == needle]
+    matches = [
+        (k, d)
+        for k, (d, _) in discovered.items()
+        if Path(k).name.lower().removeprefix("feat_") == needle
+    ]
     if len(matches) == 1:
         return matches[0]
 

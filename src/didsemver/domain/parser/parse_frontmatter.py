@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from typing import Any, Dict, Tuple
+from typing import Any
 
 import yaml
 
 from didsemver.domain.parser.parser_constants import FRONTMATTER_RE
 
 
-def parse_frontmatter(text: str) -> Tuple[Dict[str, Any], str]:
+def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
     m = FRONTMATTER_RE.match(text)
     if not m:
         return {}, text

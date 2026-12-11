@@ -33,18 +33,64 @@ def handle(args: argparse.Namespace, root: Path, as_json: bool) -> int:
         emit_output(res, True)
         return 0 if res.get("ok") else 1
     if args.cmd == "add-rule":
-        emit_output(add_rule(root, args.feature, args.id, args.title, target=args.target, files=args.files, tests=args.tests, symbols=args.symbols, verify_cmd=args.verify_cmd, potential_risk=args.risk or None), True)
+        emit_output(
+            add_rule(
+                root,
+                args.feature,
+                args.id,
+                args.title,
+                target=args.target,
+                files=args.files,
+                tests=args.tests,
+                symbols=args.symbols,
+                verify_cmd=args.verify_cmd,
+                potential_risk=args.risk or None,
+            ),
+            True,
+        )
         return 0
     if args.cmd == "add-adr":
-        emit_output(add_adr(root, args.title, context=args.context, decision=args.decision, consequences=args.consequences, depends=args.depends), True)
+        emit_output(
+            add_adr(
+                root,
+                args.title,
+                context=args.context,
+                decision=args.decision,
+                consequences=args.consequences,
+                depends=args.depends,
+            ),
+            True,
+        )
         return 0
     if args.cmd == "add-prd":
-        emit_output(add_prd(root, args.title, problem=args.problem, users=args.users, metrics=args.metrics, feature_name=args.feature), True)
+        emit_output(
+            add_prd(
+                root,
+                args.title,
+                problem=args.problem,
+                users=args.users,
+                metrics=args.metrics,
+                feature_name=args.feature,
+            ),
+            True,
+        )
         return 0
     if args.cmd == "add-rfc":
-        emit_output(add_rfc(root, args.title, summary=args.summary, motivation=args.motivation, proposal=args.proposal, status=args.status), True)
+        emit_output(
+            add_rfc(
+                root,
+                args.title,
+                summary=args.summary,
+                motivation=args.motivation,
+                proposal=args.proposal,
+                status=args.status,
+            ),
+            True,
+        )
         return 0
     if args.cmd == "add-sop":
-        emit_output(add_sop(root, args.title, trigger=args.trigger, steps=args.steps, rollback=args.rollback), True)
+        emit_output(
+            add_sop(root, args.title, trigger=args.trigger, steps=args.steps, rollback=args.rollback), True,
+        )
         return 0
     return 1

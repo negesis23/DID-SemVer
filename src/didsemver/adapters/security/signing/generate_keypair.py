@@ -21,12 +21,19 @@ def generate_keypair(project_root: Path) -> str:
     except OSError:
         pass
     priv_path = kd / f"{kid}.pem"
-    priv_path.write_bytes(priv.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    priv_path.write_bytes(priv.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    ))
     try:
         os.chmod(priv_path, 0o600)
     except OSError:
         pass
     td = trust_dir(project_root)
     td.mkdir(parents=True, exist_ok=True)
-    (td / f"{kid}.pub").write_bytes(priv.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+    (td / f"{kid}.pub").write_bytes(priv.public_key().public_bytes(
+        serialization.Encoding.PEM,
+        serialization.PublicFormat.SubjectPublicKeyInfo,
+    ))
     return kid

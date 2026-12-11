@@ -25,9 +25,30 @@ PROTECTED_GOV_PATHS = (
 )
 
 DANGEROUS_BASH_PATTERNS = [
-    (r"(?:^|[\s;|&/])rm\s+(?:-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|-r\s+-f|-f\s+-r|--recursive\s+--force|--force\s+--recursive)\b", "Destructive recursive force delete (`rm -rf`)"),
+    (
+        (
+            r"(?:^|[\s;|&/])rm\s+(?:-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|"
+            r"-r\s+-f|-f\s+-r|--recursive\s+--force|--force\s+--recursive)\b"
+        ),
+        "Destructive recursive force delete (`rm -rf`)",
+    ),
     (r"\bgit\b.*\bpush\b.*(?:--force(?:-with-lease)?|\s-f\b)", "Force push (`git push --force` / `-f`)"),
-    (r"\bgit\b.*(?:\bcommit\b.*(?:--no-verify|\s-n\b)|-c\s+core\.hooksPath=)", "Hook bypass (`git commit --no-verify` / `core.hooksPath`)"),
-    (r"(?:\b(?:curl|wget)\b.*\|\s*(?:sh|bash|zsh|dash|python3?|node)|\b(?:sh|bash|zsh|dash|python3?)\s+<\(\s*(?:curl|wget)\b)", "Unverified remote pipe/process execution"),
-    (r"(?:MANIFEST\.lock|LEDGER\.jsonl|FILE_LEASES\.json|WATCHDOG_STATE\.json|SUBAGENT_RECEIPTS|\.agent-gov/(?:trust|\.keys)|\.agent-gov/\*)", "Direct shell mutation of signed governance trust files"),
+    (
+        r"\bgit\b.*(?:\bcommit\b.*(?:--no-verify|\s-n\b)|-c\s+core\.hooksPath=)",
+        "Hook bypass (`git commit --no-verify` / `core.hooksPath`)",
+    ),
+    (
+        (
+            r"(?:\b(?:curl|wget)\b.*\|\s*(?:sh|bash|zsh|dash|python3?|node)|"
+            r"\b(?:sh|bash|zsh|dash|python3?)\s+<\(\s*(?:curl|wget)\b)"
+        ),
+        "Unverified remote pipe/process execution",
+    ),
+    (
+        (
+            r"(?:MANIFEST\.lock|LEDGER\.jsonl|FILE_LEASES\.json|WATCHDOG_STATE\.json|"
+            r"SUBAGENT_RECEIPTS|\.agent-gov/(?:trust|\.keys)|\.agent-gov/\*)"
+        ),
+        "Direct shell mutation of signed governance trust files",
+    ),
 ]

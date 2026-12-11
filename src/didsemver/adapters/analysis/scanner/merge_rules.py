@@ -1,11 +1,13 @@
 from __future__ import annotations
 
-from typing import Dict, List
-
 from didsemver.domain.models import RuleNode, Severity, Stage, Violation
 
 
-def _merge_rules(rules: Dict[str, RuleNode], incoming: Dict[str, RuleNode], spec_viols: List[Violation]) -> None:
+def _merge_rules(
+    rules: dict[str, RuleNode],
+    incoming: dict[str, RuleNode],
+    spec_viols: list[Violation],
+) -> None:
     for rid, node in incoming.items():
         if rid in rules:
             prev = rules[rid]

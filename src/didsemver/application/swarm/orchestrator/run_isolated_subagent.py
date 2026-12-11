@@ -3,9 +3,8 @@ from __future__ import annotations
 import shlex
 import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.config import load_config
@@ -25,11 +24,11 @@ def run_isolated_subagent(
     project_root: Path,
     feature: str,
     role: str = "feature-implementer",
-    runner_cmd: Optional[str] = None,
-    log_root: Optional[Path] = None,
-    timeout_s: Optional[int] = None,
+    runner_cmd: str | None = None,
+    log_root: Path | None = None,
+    timeout_s: int | None = None,
 ) -> SubagentReceipt:
-    t0, started, lroot = time.monotonic(), datetime.now(timezone.utc).isoformat(), log_root or project_root
+    t0, started, lroot = time.monotonic(), datetime.now(UTC).isoformat(), log_root or project_root
     cfg = load_config(lroot)
     eff_timeout = timeout_s if timeout_s is not None else cfg.swarm.timeout_s
     sum_max = cfg.swarm.summary_max_chars
@@ -52,7 +51,7 @@ def run_isolated_subagent(
                 short_version=capsule.short_version,
                 capsule_hash=capsule.capsule_hash,
                 started_at=started,
-                finished_at=datetime.now(timezone.utc).isoformat(),
+                finished_at=datetime.now(UTC).isoformat(),
                 output_summary=open_reason,
             ),
         )
@@ -73,11 +72,19 @@ def run_isolated_subagent(
         semver=capsule.semver,
     )
 
-    status, summary = "COMPLETED", f"Verified {len(capsule.cited_rules)} rules across {len(capsule.scoped_files)} scoped .md files."
+    status = "COMPLETED"
+    summary = (
+        f"Verified {len(capsule.cited_rules)} rules "
+        f"across {len(capsule.scoped_files)} scoped .md files."
+    )
     if runner_cmd:
         cmd = shlex.split(runner_cmd)
         if not cmd or Path(cmd[0]).name not in allowed_runners:
-            raise ValueError(f"Security Veto: runner_cmd binary `{cmd[0] if cmd else ''}` not in allowed_runners {sorted(allowed_runners)}")
+            bin_name = cmd[0] if cmd else ""
+            raise ValueError(
+                f"Security Veto: runner_cmd binary `{bin_name}` "
+                f"not in allowed_runners {sorted(allowed_runners)}"
+            )
         try:
             with _tty_guard():
                 proc = subprocess.run(
@@ -106,7 +113,10 @@ def run_isolated_subagent(
     else:
         snap = scan_governance(project_root)
         feat_marker = f"/03_DOMAIN_TOPOLOGY/{capsule.feature}/"
-        f_viols = [v for v in snap.violations if not v.source_file or feat_marker in v.source_file.replace("\\", "/")]
+        f_viols = [
+            v for v in snap.violations
+            if not v.source_file or feat_marker in v.source_file.replace("\\", "/")
+        ]
         if f_viols:
             status, summary = "BLOCKED", "; ".join(f"{v.code}: {v.message}" for v in f_viols)
 
@@ -133,7 +143,7 @@ def run_isolated_subagent(
             short_version=capsule.short_version,
             capsule_hash=capsule.capsule_hash,
             started_at=started,
-            finished_at=datetime.now(timezone.utc).isoformat(),
+            finished_at=datetime.now(UTC).isoformat(),
             output_summary=summary,
         ),
     )

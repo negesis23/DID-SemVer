@@ -45,7 +45,10 @@ class DidSemVerCanvasTUIRunMixin:
                             self.cam_x, self.cam_y, self._drag_moved = self.cam_x + dx, self.cam_y + dy, True
                         self._drag_last_x, self._drag_last_y = mx, my
                     elif kind == "M" and (btn & 3) == 0:
-                        self._dragging, self._drag_last_x, self._drag_last_y, self._drag_moved = True, mx, my, False
+                        self._dragging = True
+                        self._drag_last_x = mx
+                        self._drag_last_y = my
+                        self._drag_moved = False
                     elif kind == "m":
                         if self._dragging and not self._drag_moved:
                             running = self._handle_click(mx, my, hitboxes)

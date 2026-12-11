@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import yaml
 
@@ -13,21 +13,21 @@ from didsemver.domain.topology import resolve_feature_dir
 def update_feature_spec(
     project_root: Path,
     feature_name: str,
-    rule_id: Optional[str] = None,
-    files: Optional[List[str]] = None,
-    tests: Optional[List[str]] = None,
-    symbols: Optional[List[str]] = None,
-    verify_cmd: Optional[str] = None,
-    constraint: Optional[str] = None,
-    verification: Optional[str] = None,
-    depends: Optional[List[str]] = None,
-    ears: Optional[List[str]] = None,
-    branch: Optional[str] = None,
-    issue: Optional[str] = None,
+    rule_id: str | None = None,
+    files: list[str] | None = None,
+    tests: list[str] | None = None,
+    symbols: list[str] | None = None,
+    verify_cmd: str | None = None,
+    constraint: str | None = None,
+    verification: str | None = None,
+    depends: list[str] | None = None,
+    ears: list[str] | None = None,
+    branch: str | None = None,
+    issue: str | None = None,
     potential_risk: Any = None,
     check_specs: bool = False,
     spec_file: str = "SPECS.md",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Programmatically update a FEAT_* spec YAML block and checkboxes without manual file editing."""
     feat, fdir = resolve_feature_dir(project_root / ".agent-gov" / Category.K3_DOMAIN.dir_name, feature_name)
     if not fdir.is_dir():
@@ -89,4 +89,6 @@ def update_feature_spec(
     if check_specs:
         new_raw = re.sub(r"(?m)^- \[ \] ", "- [x] ", new_raw)
     sp.write_text(new_raw, encoding="utf-8")
-    return {"ok": True, "feature": feat, "rule_id": updated_rid, "file": str(sp), "checked_specs": check_specs}
+    return {
+        "ok": True, "feature": feat, "rule_id": updated_rid, "file": str(sp), "checked_specs": check_specs,
+    }

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from didsemver.domain.models.governance_snapshot import GovernanceSnapshot
@@ -10,11 +10,13 @@ if TYPE_CHECKING:
 class DidSemVerExplainMixin:
     def explain(
         self,
-        snap: Optional[GovernanceSnapshot] = None,
-        project_root: Optional[Path] = None,
-        lang: Optional[str] = None,
-        mode: Optional[str] = None,
+        snap: GovernanceSnapshot | None = None,
+        project_root: Path | None = None,
+        lang: str | None = None,
+        mode: str | None = None,
     ) -> str:
         from didsemver.domain.narrator import narrate_version
 
-        return narrate_version(self, snap=snap, project_root=project_root, lang=lang, mode=mode)  # type: ignore[arg-type]
+        return narrate_version(  # type: ignore[arg-type]
+            self, snap=snap, project_root=project_root, lang=lang, mode=mode,
+        )

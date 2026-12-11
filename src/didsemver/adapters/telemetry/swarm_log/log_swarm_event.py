@@ -3,9 +3,9 @@ from __future__ import annotations
 import fcntl
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from didsemver.adapters.config import load_config
 from didsemver.adapters.telemetry.ledger import scrub_secrets
@@ -20,13 +20,13 @@ def log_swarm_event(
     feature: str,
     role: str,
     message: str,
-    duration_ms: Optional[int] = None,
-    meta: Optional[Dict[str, Any]] = None,
+    duration_ms: int | None = None,
+    meta: dict[str, Any] | None = None,
     console: bool = True,
-) -> Dict[str, Any]:
-    ts = datetime.now(timezone.utc).isoformat()
+) -> dict[str, Any]:
+    ts = datetime.now(UTC).isoformat()
     cleaned = scrub_secrets(_clean_text(message), project_root=project_root)
-    entry: Dict[str, Any] = {
+    entry: dict[str, Any] = {
         "timestamp": ts,
         "phase": phase,
         "subagent_id": subagent_id,

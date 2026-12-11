@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from didsemver.domain.models import Category
 from didsemver.domain.topology import resolve_feature_dir
@@ -10,16 +10,16 @@ from didsemver.domain.topology import resolve_feature_dir
 def check_feature_tasks(
     project_root: Path,
     feature_name: str,
-    tasks: Optional[List[str]] = None,
+    tasks: list[str] | None = None,
     all_tasks: bool = True,
     check_specs: bool = True,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Check off [ ] -> [x] in FEAT_*/TASKS.md (and optionally SPECS.md) without manual editing."""
     feat, fdir = resolve_feature_dir(project_root / ".agent-gov" / Category.K3_DOMAIN.dir_name, feature_name)
     if not fdir.is_dir():
         return {"ok": False, "error": f"Feature `{feat}` not found."}
 
-    updated_files: List[str] = []
+    updated_files: list[str] = []
     checked_count = 0
     targets = [fdir / "TASKS.md"]
     if check_specs:
@@ -31,7 +31,7 @@ def check_feature_tasks(
             continue
         lines = fp.read_text(encoding="utf-8").splitlines(keepends=True)
         changed = False
-        new_lines: List[str] = []
+        new_lines: list[str] = []
         for ln in lines:
             if ln.startswith("- [ ] "):
                 if fp.name == "SPECS.md" or all_tasks or not wanted or any(w in ln.upper() for w in wanted):

@@ -10,10 +10,21 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
     from didsemver.adapters.config import supported_profiles
 
     s_adp = _add("adopt", "Retroactively adopt an existing brownfield codebase into .agent-gov/")
-    s_adp.add_argument("--profile", default=None, choices=supported_profiles(), help="Override auto-detected governance profile")
-    s_adp.add_argument("--dry-run", action="store_true", help="Preview discovered domains, symbols, and legacy debt without writing files")
-    s_adp.add_argument("--agents", action="store_true", help="Dispatch isolated brownfield adopter subagents with Ed25519 receipts")
-    s_adp.add_argument("--worktree", action="store_true", help="Isolate subagent execution in dedicated git worktrees")
+    s_adp.add_argument(
+        "--profile", default=None, choices=supported_profiles(),
+        help="Override auto-detected governance profile",
+    )
+    s_adp.add_argument(
+        "--dry-run", action="store_true",
+        help="Preview discovered domains, symbols, and legacy debt without writing files",
+    )
+    s_adp.add_argument(
+        "--agents", action="store_true",
+        help="Dispatch isolated brownfield adopter subagents with Ed25519 receipts",
+    )
+    s_adp.add_argument(
+        "--worktree", action="store_true", help="Isolate subagent execution in dedicated git worktrees",
+    )
     s_adp.add_argument("--runner", default=None, help="Allowed runner CLI binary")
 
     s_dsp = _add("dispatch", "Run isolated subagent(s) with watchdog circuit breaker and Ed25519 receipts")
@@ -23,12 +34,17 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
     s_dsp.add_argument("--runner", default=None, help="Allowed runner CLI binary")
 
     s_sw = _add("swarm", "Run 3-role consensus swarm (implementer, security-auditor, verifier)")
-    s_sw.add_argument("--worktree", action="store_true", help="Isolate each subagent in a dedicated git worktree")
+    s_sw.add_argument(
+        "--worktree", action="store_true", help="Isolate each subagent in a dedicated git worktree",
+    )
     s_sw.add_argument("--runner", default=None, help="Allowed runner CLI binary")
 
     s_hk = _add("hook", "Evaluate AI CLI or Git hook gatekeeper from stdin")
     s_hk.add_argument("hook_name", help="Hook name (e.g. PreToolUse, GitCommitMsg, PreCompact, Stop)")
-    s_hk.add_argument("--cli", default="generic", choices=["generic", "claude", "antigravity", "codex", "cursor"], help="Host CLI response format")
+    s_hk.add_argument(
+        "--cli", default="generic", choices=["generic", "claude", "antigravity", "codex", "cursor"],
+        help="Host CLI response format",
+    )
 
     s_ls = _add("lease", "Manage multi-session file leases with stale-lock auto-sweep")
     s_ls.add_argument("action", choices=["list", "acquire", "release"], help="Lease operation")

@@ -9,13 +9,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from didsemver.domain.compiler import validate_governance
 from didsemver.adapters.config import GovConfig
+from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
 from didsemver.adapters.security.hasher import compute_source_merkle
+from didsemver.application.adopter import adopt_project, discover_codebase
+from didsemver.domain.compiler import validate_governance
 from didsemver.domain.models import Stage
 from didsemver.entrypoints.mcp.server import TOOLS, _handle_tool_call
-from didsemver.application.adopter import adopt_project, discover_codebase
-from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
 
 
 def _make_brownfield_repo(root: Path) -> None:
@@ -97,7 +97,10 @@ class TestBrownfieldAdopt(unittest.TestCase):
             snap_drf = validate_governance(root, target_stage=Stage.DRF)
             self.assertTrue(snap_drf.gatekeeper_passed, [v.model_dump() for v in snap_drf.violations])
             snap_prt = validate_governance(root, target_stage=Stage.PRT)
-            adopted_codes = [v.code for v in snap_prt.violations if v.rule_id and (v.rule_id.startswith("AUTH") or v.rule_id.startswith("BILL"))]
+            adopted_codes = [
+                v.code for v in snap_prt.violations
+                if v.rule_id and (v.rule_id.startswith("AUTH") or v.rule_id.startswith("BILL"))
+            ]
             self.assertNotIn("IMPL_UNBOUND", adopted_codes)
             self.assertNotIn("SYMBOL_MISSING", adopted_codes)
             self.assertNotIn("MISSING_TEST_FILE", adopted_codes)
@@ -112,7 +115,10 @@ class TestBrownfieldAdopt(unittest.TestCase):
                 capture_output=True,
                 text=True,
                 check=False,
-                env={**__import__("os").environ, "PYTHONPATH": str(Path(__file__).resolve().parent.parent / "src")},
+                env={
+                    **__import__("os").environ,
+                    "PYTHONPATH": str(Path(__file__).resolve().parent.parent / "src"),
+                },
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             payload = json.loads(proc.stdout)
@@ -133,7 +139,10 @@ class TestBrownfieldAdopt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             # 1. Exotic language not in old allowlist (Zig) + build.zig
-            (root / "build.zig").write_text('const std = @import("std");\npub fn build(b: *std.Build) void {}\n', encoding="utf-8")
+            (root / "build.zig").write_text(
+                'const std = @import("std");\npub fn build(b: *std.Build) void {}\n',
+                encoding="utf-8",
+            )
             (root / "src" / "engine").mkdir(parents=True)
             (root / "src" / "engine" / "core.zig").write_text(
                 "pub fn computeTick(delta: f64) f64 {\n    return delta * 2.0;\n}\n",
@@ -173,7 +182,9 @@ class TestBrownfieldAdopt(unittest.TestCase):
 
             cfg = GovConfig()
             m1 = compute_source_merkle(root, cfg)
-            dsl.write_text(dsl.read_text(encoding="utf-8") + "fn extra_fn(x) { return x; }\n", encoding="utf-8")
+            dsl.write_text(
+                dsl.read_text(encoding="utf-8") + "fn extra_fn(x) { return x; }\n", encoding="utf-8",
+            )
             m2 = compute_source_merkle(root, cfg)
             self.assertNotEqual(m1, m2)
 

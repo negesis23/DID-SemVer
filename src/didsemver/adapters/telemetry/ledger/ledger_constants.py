@@ -12,7 +12,10 @@ SECRET_SCRUB_RE = [
     re.compile(r"([a-zA-Z][a-zA-Z0-9+.-]*://[^\s:@/]+:[^\s@/]+@)"),
     re.compile(r"(xox[baprs]-[A-Za-z0-9-]{10,})"),
     re.compile(r"(AIza[0-9A-Za-z_-]{35})"),
-    re.compile(r"(?i)((?:password|passwd|api_key|apikey|secret_key|access_token|private_key)\s*[=:]\s*['\"]?[^\s'\"]{6,})"),
+    re.compile(
+        r"(?i)((?:password|passwd|api_key|apikey|secret_key|access_token|private_key)"
+        r"\s*[=:]\s*['\"]?[^\s'\"]{6,})"
+    ),
 ]
 
 _SAFE_SID_RE = re.compile(r"[^A-Za-z0-9_.-]+")

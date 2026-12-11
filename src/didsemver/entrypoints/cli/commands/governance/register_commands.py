@@ -10,7 +10,9 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
     from didsemver.adapters.config import supported_profiles
 
     s_init = _add("init", "Initialize .agent-gov/ governance workspace, Ed25519 keys, and CORE feature")
-    s_init.add_argument("--profile", default="generic", choices=supported_profiles(), help="Governance profile")
+    s_init.add_argument(
+        "--profile", default="generic", choices=supported_profiles(), help="Governance profile",
+    )
     s_init.add_argument("--force", action="store_true", help="Overwrite existing governance templates")
 
     s_val = _add("validate", "Read-only gatekeeper validation (zero mutation of MANIFEST.lock or version)")
@@ -23,12 +25,17 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
 
     s_cmp = _add("compile", "Evaluate gates, sign MANIFEST.lock with Ed25519, and bump Dual-Layer DID-SemVer")
     s_cmp.add_argument("--stage", default=None, help="Promote to target stage")
-    s_cmp.add_argument("--bump", default=None, choices=["MAJOR", "MINOR", "PATCH"], help="Override SemVer bump")
+    s_cmp.add_argument(
+        "--bump", default=None, choices=["MAJOR", "MINOR", "PATCH"], help="Override SemVer bump",
+    )
     s_cmp.add_argument("--strict", action="store_true", help="Exit 1 if gatekeeper fails")
     s_cmp.add_argument("--dry-run", action="store_true", help="Compute next version without writing files")
 
     s_pro = _add("promote", "Promote governance stage and compile signed MANIFEST.lock")
-    s_pro.add_argument("stage", nargs="?", default=None, help="Target stage code (e.g. 0x01-PRT, 0x02-ALP, 0x03-BET, 0x04-RCD)")
+    s_pro.add_argument(
+        "stage", nargs="?", default=None,
+        help="Target stage code (e.g. 0x01-PRT, 0x02-ALP, 0x03-BET, 0x04-RCD)",
+    )
     s_pro.add_argument("--stage", dest="stage_opt", default=None, help="Target stage code (flag alias)")
 
     s_dem = _add("demote", "Demote governance stage with mandatory audit reason in LEDGER.jsonl")
@@ -42,7 +49,9 @@ def register_commands(sub: argparse._SubParsersAction, common: argparse.Argument
     s_bl.add_argument("rule_id", help="Rule ID to analyze (e.g. SEC-01.1)")
 
     s_doc = _add("doctor", "Diagnose governance anomalies, orphan entries, keys, and git hooks")
-    s_doc.add_argument("--fix", action="store_true", help="Auto-repair safe anomalies (e.g. orphan features.json)")
+    s_doc.add_argument(
+        "--fix", action="store_true", help="Auto-repair safe anomalies (e.g. orphan features.json)",
+    )
     s_doc.add_argument("--reset-baseline", default=None, help="Reset baseline_source_merkle for a feature")
 
     s_exp = _add("export", "Export verifiable governance audit bundle (.zip, excluding private keys)")

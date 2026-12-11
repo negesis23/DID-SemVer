@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional, Tuple
 
 from pygments.lexer import Lexer
 from pygments.lexers import get_lexer_for_filename, guess_lexer
 from pygments.util import ClassNotFound
 
 
-def resolve_lexer(path: Path, raw: str, sniff_bytes: int = 4096) -> Tuple[Optional[Lexer], str]:
+def resolve_lexer(path: Path, raw: str, sniff_bytes: int = 4096) -> tuple[Lexer | None, str]:
     try:
         lexer = get_lexer_for_filename(path.name, stripall=False)
         return lexer, lexer.name.lower()

@@ -14,7 +14,11 @@ from didsemver.entrypoints.tui.canvas_tui.did_sem_ver_canvas_tui_run_mixin impor
 from didsemver.entrypoints.tui.framebuffer import C_AMBER, C_CYAN, C_EMERALD, C_TEAL, C_VIOLET
 
 
-class DidSemVerCanvasTUI(DidSemVerCanvasTUIRenderFrameMixin, DidSemVerCanvasTUIHandleClickMixin, DidSemVerCanvasTUIRunMixin):
+class DidSemVerCanvasTUI(
+    DidSemVerCanvasTUIRenderFrameMixin,
+    DidSemVerCanvasTUIHandleClickMixin,
+    DidSemVerCanvasTUIRunMixin,
+):
     TABS = [
         ("dag", "1: DAG TOPOLOGY", C_CYAN),
         ("loop", "2: STAGE GATES", C_EMERALD),

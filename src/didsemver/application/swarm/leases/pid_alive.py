@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import os
-from typing import Optional
 
 
-def _pid_alive(pid: Optional[int]) -> bool:
+def _pid_alive(pid: int | None) -> bool:
     if not pid or pid <= 0:
         return True  # No PID provided -> rely on TTL
     try:

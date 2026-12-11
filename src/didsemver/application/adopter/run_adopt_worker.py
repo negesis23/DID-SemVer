@@ -5,9 +5,9 @@ import json
 import shlex
 import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.config import load_config
@@ -29,14 +29,14 @@ from didsemver.domain.topology import feature_slug, resolve_feature_dir
 
 def _run_adopt_worker(
     project_root: Path,
-    domain_info: Dict[str, Any],
+    domain_info: dict[str, Any],
     role: str,
-    runner_cmd: Optional[str] = None,
+    runner_cmd: str | None = None,
     use_worktree: bool = False,
-    log_root: Optional[Path] = None,
-    timeout_s: Optional[int] = None,
+    log_root: Path | None = None,
+    timeout_s: int | None = None,
 ) -> SubagentReceipt:
-    t0, started = time.monotonic(), datetime.now(timezone.utc).isoformat()
+    t0, started = time.monotonic(), datetime.now(UTC).isoformat()
     lroot = log_root or project_root
     cfg = load_config(lroot)
     eff_timeout = timeout_s if timeout_s is not None else cfg.swarm.timeout_s
@@ -48,7 +48,7 @@ def _run_adopt_worker(
     feat = domain_info["feature"]
     snap = scan_governance(project_root)
 
-    chunks: List[str] = []
+    chunks: list[str] = []
     for rel in [*domain_info["impl_files"][:6], *domain_info["test_files"][:4]]:
         fp = project_root / rel
         if fp.is_file():
@@ -74,18 +74,28 @@ def _run_adopt_worker(
             short_version=snap.version.short_format(),
             capsule_hash=chash,
             started_at=started,
-            finished_at=datetime.now(timezone.utc).isoformat(),
+            finished_at=datetime.now(UTC).isoformat(),
             output_summary=open_reason,
         )
 
-    log_swarm_event(lroot, "ADOPT_CAPSULE", sid, feat, role, f"Built adopt capsule hash={chash} files={len(domain_info['impl_files'])}")
+    log_swarm_event(
+        lroot, "ADOPT_CAPSULE", sid, feat, role,
+        f"Built adopt capsule hash={chash} files={len(domain_info['impl_files'])}",
+    )
     status = "COMPLETED"
-    summary = f"Mapped {len(domain_info['impl_files'])} impl, {len(domain_info['test_files'])} test, {len(domain_info['symbols'])} symbols."
+    summary = (
+        f"Mapped {len(domain_info['impl_files'])} impl, {len(domain_info['test_files'])} test, "
+        f"{len(domain_info['symbols'])} symbols."
+    )
 
     if runner_cmd:
         cmd = shlex.split(runner_cmd)
         if not cmd or Path(cmd[0]).name not in allowed_runners:
-            raise ValueError(f"Security Veto: runner_cmd binary `{cmd[0] if cmd else ''}` not in allowed_runners {sorted(allowed_runners)}")
+            bin_name = cmd[0] if cmd else ""
+            raise ValueError(
+                f"Security Veto: runner_cmd binary `{bin_name}` "
+                f"not in allowed_runners {sorted(allowed_runners)}"
+            )
         work_root = project_root
         wt_rel = f".agent-gov/.worktrees/{sid}"
         wt_ok = False
@@ -111,7 +121,12 @@ def _run_adopt_worker(
             clean_out = _strip_ansi(proc.stdout or "")
             clean_err = _strip_ansi(proc.stderr or "")
             status = "FAILED" if proc.returncode != 0 else "COMPLETED"
-            summary = ((clean_err or clean_out or f"Exit {proc.returncode}") if proc.returncode != 0 else (clean_out or summary))[:sum_max]
+            raw_sum = (
+                (clean_err or clean_out or f"Exit {proc.returncode}")
+                if proc.returncode != 0
+                else (clean_out or summary)
+            )
+            summary = raw_sum[:sum_max]
         except subprocess.TimeoutExpired:
             status, summary = "TIMEOUT", f"Adopt runner `{cmd[0]}` exceeded {eff_timeout}s timeout"
         finally:
@@ -130,13 +145,22 @@ def _run_adopt_worker(
         short_version=snap.version.short_format(),
         capsule_hash=chash,
         started_at=started,
-        finished_at=datetime.now(timezone.utc).isoformat(),
+        finished_at=datetime.now(UTC).isoformat(),
         output_summary=summary,
     )
     unsigned = rec.model_dump(exclude={"key_id", "signature"})
     kid, sig = sign_text(lroot, json.dumps(unsigned, sort_keys=True))
     rec.key_id, rec.signature = kid, sig
-    (_adopt_receipts_dir(lroot) / f"{sid}.json").write_text(rec.model_dump_json(indent=2) + "\n", encoding="utf-8")
-    capture_memory(lroot, snap.version.format(), runner_cmd or "didsemver-adopter", feat, f"Adopt {sid} {status}", rec.model_dump(), sid)
-    log_swarm_event(lroot, "ADOPT_RECEIPT", sid, feat, role, f"{status}: {summary[:log_max]}", duration_ms=int((time.monotonic() - t0) * 1000))
+    (_adopt_receipts_dir(lroot) / f"{sid}.json").write_text(
+        rec.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+    capture_memory(
+        lroot, snap.version.format(), runner_cmd or "didsemver-adopter", feat, f"Adopt {sid} {status}",
+        rec.model_dump(), sid,
+    )
+    log_swarm_event(
+        lroot, "ADOPT_RECEIPT", sid, feat, role, f"{status}: {summary[:log_max]}",
+        duration_ms=int((time.monotonic() - t0) * 1000),
+    )
     return rec

@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-from typing import Tuple
-
-RGB = Tuple[int, int, int]
+RGB = tuple[int, int, int]
 
 BG_DEEP: RGB = (11, 15, 25)
 

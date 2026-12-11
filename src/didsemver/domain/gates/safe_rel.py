@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 
-def _safe_rel(root: Path, rel: str) -> Optional[Path]:
+def _safe_rel(root: Path, rel: str) -> Path | None:
     if "\x00" in rel:
         return None
     raw = root / rel

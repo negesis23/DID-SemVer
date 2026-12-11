@@ -5,7 +5,8 @@ class DidSemVerFormatMixin:
     """Behaviour mixin: `DidSemVer.format`."""
 
     def format(self) -> str:
-        c = lambda xs: ",".join(xs) or "NONE"
+        def c(xs: list[str]) -> str:
+            return ",".join(xs) or "NONE"
         bang = "!" if self.breaking else ""
         return (
             f"{self.stage.value}.{self.epoch}-{self.k1_kernel}.{self.k2_invariant}."

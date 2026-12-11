@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -20,7 +20,7 @@ def learn_invariant(
 ) -> Path:
     inv_path = project_root / ".agent-gov" / Category.K2_INVARIANT.dir_name / "LEARNED_INVARIANTS.md"
     inv_path.parent.mkdir(parents=True, exist_ok=True)
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
 
     if not inv_path.exists():
         inv_path.write_text(render_template("learner/LEARNED_INVARIANTS_HEADER.md.j2"), encoding="utf-8")

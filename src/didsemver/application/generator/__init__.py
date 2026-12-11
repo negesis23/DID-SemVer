@@ -22,4 +22,8 @@ from didsemver.application.generator.scaffold_governance import scaffold_governa
 from didsemver.application.generator.unique_prefix import _unique_prefix  # noqa: F401
 from didsemver.application.generator.update_feature_spec import update_feature_spec  # noqa: F401
 
-__all__ = ['TEMPLATES_DIR', 'add_adr', 'add_feature', 'add_prd', 'add_rfc', 'add_rule', 'add_sop', 'check_feature_tasks', 'deprecate_feature', 'list_features', 'remove_feature', 'scaffold_governance', 'update_feature_spec']
+__all__ = [
+    'TEMPLATES_DIR', 'add_adr', 'add_feature', 'add_prd', 'add_rfc', 'add_rule', 'add_sop',
+    'check_feature_tasks', 'deprecate_feature', 'list_features', 'remove_feature', 'scaffold_governance',
+    'update_feature_spec',
+]

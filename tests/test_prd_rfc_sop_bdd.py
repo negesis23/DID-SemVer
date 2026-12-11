@@ -10,10 +10,8 @@ import unittest
 from pathlib import Path
 
 from didsemver.adapters.analysis.ast_analyzer import analyze_source_file
-from didsemver.domain.compiler import compile_and_bump, validate_governance
 from didsemver.application.generator import add_feature, add_prd, add_rfc, add_sop, scaffold_governance
-from didsemver.domain.models import Stage
-from didsemver.adapters.analysis.scanner import scan_governance
+from didsemver.domain.compiler import compile_and_bump, validate_governance
 from didsemver.entrypoints.mcp.server import _handle_tool_call
 
 
@@ -30,7 +28,9 @@ class TestPrdRfcSopBdd(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_prd_rfc_sop_creation_scan_and_dependencies(self) -> None:
-        p1 = add_prd(self.root, "Checkout Platform", problem="Slow checkout", users="Shoppers", feature_name="CORE")
+        p1 = add_prd(
+            self.root, "Checkout Platform", problem="Slow checkout", users="Shoppers", feature_name="CORE",
+        )
         self.assertEqual(p1["prd_id"], "PRD-CORE")
         self.assertTrue(Path(p1["file"]).is_file())
 
@@ -38,14 +38,19 @@ class TestPrdRfcSopBdd(unittest.TestCase):
         self.assertEqual(r1["rfc_id"], "RFC-001")
         self.assertTrue(Path(r1["file"]).is_file())
 
-        s1 = add_sop(self.root, "Zero-Downtime Rollback", trigger="Error rate > 2%", rollback="git revert HEAD")
+        s1 = add_sop(
+            self.root, "Zero-Downtime Rollback", trigger="Error rate > 2%", rollback="git revert HEAD",
+        )
         self.assertEqual(s1["sop_id"], "SOP-001")
         self.assertTrue(Path(s1["file"]).is_file())
 
         # Feature can reference PRD-CORE, RFC-001, and SOP-001 via depends
         add_feature(self.root, "BILLING")
         sp = self.root / ".agent-gov" / "03_DOMAIN_TOPOLOGY" / "FEAT_BILLING" / "SPECS.md"
-        sp.write_text(sp.read_text(encoding="utf-8").replace("depends: []", "depends: [RFC-001, SOP-001]"), encoding="utf-8")
+        sp.write_text(
+            sp.read_text(encoding="utf-8").replace("depends: []", "depends: [RFC-001, SOP-001]"),
+            encoding="utf-8",
+        )
 
         snap = validate_governance(self.root)
         self.assertTrue(snap.gatekeeper_passed, snap.violations)
@@ -86,9 +91,15 @@ class TestPrdRfcSopBdd(unittest.TestCase):
         m_sop = _handle_tool_call("didsemver_add_sop", {"title": "Incident Triage"}, self.root)
         self.assertEqual(m_sop["sop_id"], "SOP-001")
 
-        p_rfc = subprocess.run([sys.executable, "-m", "didsemver", "add-rfc", "CLI RFC", "--root", str(self.root)], capture_output=True, text=True, check=True)
+        p_rfc = subprocess.run(
+            [sys.executable, "-m", "didsemver", "add-rfc", "CLI RFC", "--root", str(self.root)],
+            capture_output=True, text=True, check=True,
+        )
         self.assertIn("RFC-002", p_rfc.stdout)
-        p_sop = subprocess.run([sys.executable, "-m", "didsemver", "add-sop", "CLI SOP", "--root", str(self.root)], capture_output=True, text=True, check=True)
+        p_sop = subprocess.run(
+            [sys.executable, "-m", "didsemver", "add-sop", "CLI SOP", "--root", str(self.root)],
+            capture_output=True, text=True, check=True,
+        )
         self.assertIn("SOP-002", p_sop.stdout)
 
 

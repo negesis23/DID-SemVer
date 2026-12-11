@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import shutil
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from didsemver.application.generator.load_features_meta import _load_features_meta
 from didsemver.application.generator.save_features_meta import _save_features_meta
@@ -12,7 +12,12 @@ from didsemver.domain.parser import parse_governance_markdown
 from didsemver.domain.topology import discover_feature_dirs, resolve_feature_dir
 
 
-def remove_feature(project_root: Path, feature_name: str, archive: bool = True, force: bool = False) -> Dict[str, Any]:
+def remove_feature(
+    project_root: Path,
+    feature_name: str,
+    archive: bool = True,
+    force: bool = False,
+) -> dict[str, Any]:
     k3_dir = project_root / ".agent-gov" / Category.K3_DOMAIN.dir_name
     try:
         feat, fdir = resolve_feature_dir(k3_dir, feature_name)
@@ -27,7 +32,7 @@ def remove_feature(project_root: Path, feature_name: str, archive: bool = True, 
         r, _ = parse_governance_markdown(md_p, Category.K3_DOMAIN, feature=feat)
         own_ids.update(r.keys())
 
-    dependents: List[str] = []
+    dependents: list[str] = []
     if own_ids and k3_dir.is_dir():
         for other_key, (_odir, md_files) in discover_feature_dirs(k3_dir).items():
             if other_key == feat:
@@ -38,7 +43,10 @@ def remove_feature(project_root: Path, feature_name: str, archive: bool = True, 
                     if any(d in own_ids for d in node.spec.depends):
                         dependents.append(f"{other_key}:{rid}")
     if dependents and not force:
-        return {"ok": False, "error": f"Blocked: rules {dependents} depend on `{feat}` (pass --force to override)"}
+        return {
+            "ok": False,
+            "error": f"Blocked: rules {dependents} depend on `{feat}` (pass --force to override)",
+        }
 
     meta = _load_features_meta(project_root)
     if archive:
@@ -60,7 +68,7 @@ def remove_feature(project_root: Path, feature_name: str, archive: bool = True, 
                 break
         cur = meta.get(feat, {})
         cur["status"] = "archived"
-        cur["archived_at"] = datetime.now(timezone.utc).isoformat()
+        cur["archived_at"] = datetime.now(UTC).isoformat()
         meta[feat] = cur
         _save_features_meta(project_root, meta)
         return {"ok": True, "feature": feat, "action": "archived", "archive_path": str(arch_dir)}

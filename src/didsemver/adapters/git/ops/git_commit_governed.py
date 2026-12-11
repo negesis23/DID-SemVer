@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.git.ops.ensure_git_repo import ensure_git_repo
@@ -14,11 +14,11 @@ from didsemver.domain.narrator import narrate_version
 
 def git_commit_governed(
     project_root: Path,
-    message: Optional[str] = None,
+    message: str | None = None,
     stage_all: bool = True,
     dry_run: bool = False,
     sign: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     ensure_git_repo(project_root)
     snap = scan_governance(project_root)
 

@@ -31,7 +31,8 @@ class TestPotentialRiskAndHierarchy(unittest.TestCase):
             # 1. Unmitigated HIGH risk rule -> must fail at 0x02-ALP with RISK_UNMITIGATED
             sp = root / ".agent-gov" / "03_DOMAIN_TOPOLOGY" / "FEAT_PAYMENTS" / "EXTRA.md"
             sp.write_text(
-                "---\nmodule: PAYMENTS_RISK\nversion_weight: MINOR\nenforcement_stage: 0x02-ALP\nsemantic_label: feat\n---\n\n"
+                "---\nmodule: PAYMENTS_RISK\nversion_weight: MINOR\nenforcement_stage: "
+                "0x02-ALP\nsemantic_label: feat\n---\n\n"
                 "## [RULE: PAY-09.1] Unmitigated High Risk\n"
                 "```yaml didsemver\n"
                 'target: "Charge card"\n'
@@ -44,7 +45,8 @@ class TestPotentialRiskAndHierarchy(unittest.TestCase):
 
             # 2. Invalid risk level -> must fail at 0x00-DRF with RISK_INVALID_LEVEL
             sp.write_text(
-                "---\nmodule: PAYMENTS_RISK\nversion_weight: MINOR\nenforcement_stage: 0x02-ALP\nsemantic_label: feat\n---\n\n"
+                "---\nmodule: PAYMENTS_RISK\nversion_weight: MINOR\nenforcement_stage: "
+                "0x02-ALP\nsemantic_label: feat\n---\n\n"
                 "## [RULE: PAY-09.1] Invalid Risk\n"
                 "```yaml didsemver\n"
                 'target: "Charge card"\n'
@@ -57,9 +59,10 @@ class TestPotentialRiskAndHierarchy(unittest.TestCase):
             snap_drf = validate_governance(root, target_stage=Stage.DRF)
             self.assertIn("RISK_INVALID_LEVEL", [v.code for v in snap_drf.violations])
 
-            # 3. Mitigated CRITICAL risk with depends -> passes DRF & ALP risk check, surfaces in blast_radius & docs
+            # 3. Mitigated CRITICAL risk with depends -> passes DRF & ALP, surfaces in docs
             sp.write_text(
-                "---\nmodule: PAYMENTS_RISK\nversion_weight: MINOR\nenforcement_stage: 0x02-ALP\nsemantic_label: feat\n---\n\n"
+                "---\nmodule: PAYMENTS_RISK\nversion_weight: MINOR\nenforcement_stage: "
+                "0x02-ALP\nsemantic_label: feat\n---\n\n"
                 "## [RULE: PAY-09.1] Mitigated Critical Risk\n"
                 "```yaml didsemver\n"
                 'target: "Charge card"\n'
@@ -96,10 +99,13 @@ class TestPotentialRiskAndHierarchy(unittest.TestCase):
             add_feature(root, "commerce/checkout")
 
             # Nested subfolder inside a feature module (owned by platform/auth/oauth)
-            sub_md = root / ".agent-gov" / "03_DOMAIN_TOPOLOGY" / "platform" / "auth" / "oauth" / "sub" / "TOKEN.md"
+            sub_md = (
+                root / ".agent-gov/03_DOMAIN_TOPOLOGY/platform/auth/oauth/sub/TOKEN.md"
+            )
             sub_md.parent.mkdir(parents=True, exist_ok=True)
             sub_md.write_text(
-                "---\nmodule: OAUTH_TOKEN\nversion_weight: MINOR\nenforcement_stage: 0x00-DRF\nsemantic_label: feat\n---\n\n"
+                "---\nmodule: OAUTH_TOKEN\nversion_weight: MINOR\nenforcement_stage: "
+                "0x00-DRF\nsemantic_label: feat\n---\n\n"
                 "## [RULE: OAU-02.1] Token TTL\n"
                 "```yaml didsemver\n"
                 'target: "Short-lived JWT"\n'
@@ -114,7 +120,10 @@ class TestPotentialRiskAndHierarchy(unittest.TestCase):
             self.assertGreaterEqual(feats["platform/auth/oauth"]["rules_count"], 2)
 
             # add_rule by nested path and by unambiguous leaf name
-            r_res = add_rule(root, "platform/auth/oauth", "OAU-03.1", "PKCE Required", potential_risk="HIGH: Auth code interception")
+            r_res = add_rule(
+                root, "platform/auth/oauth", "OAU-03.1", "PKCE Required",
+                potential_risk="HIGH: Auth code interception",
+            )
             self.assertTrue(r_res["ok"])
 
             # Doctor baseline reset on nested feature

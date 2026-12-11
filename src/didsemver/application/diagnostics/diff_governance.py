@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
 
 
-def diff_governance(project_root: Path) -> Dict[str, Any]:
+def diff_governance(project_root: Path) -> dict[str, Any]:
     snap = scan_governance(project_root)
     lock_p = project_root / ".agent-gov" / "MANIFEST.lock"
     if not lock_p.is_file():
@@ -22,8 +22,8 @@ def diff_governance(project_root: Path) -> Dict[str, Any]:
         }
 
     lock = json.loads(lock_p.read_text(encoding="utf-8"))
-    prev_hashes: Dict[str, str] = lock.get("rule_hashes") or {}
-    live_hashes: Dict[str, str] = {k: v.content_hash for k, v in snap.rules.items()}
+    prev_hashes: dict[str, str] = lock.get("rule_hashes") or {}
+    live_hashes: dict[str, str] = {k: v.content_hash for k, v in snap.rules.items()}
     prev_feats = set(lock.get("features") or [])
     live_feats = set(snap.features)
 

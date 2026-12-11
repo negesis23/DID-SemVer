@@ -11,17 +11,33 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from didsemver.domain.compiler import compile_and_bump, validate_governance
-from didsemver.domain.conventional import compute_semver_bump_from_commits, parse_conventional_commit, validate_commit_message
-from didsemver.application.diagnostics import compute_blast_radius, diff_governance, doctor_governance, export_governance_bundle
-from didsemver.application.generator import add_feature, add_rule, deprecate_feature, list_features, remove_feature, scaffold_governance
-from didsemver.domain.models import Stage
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.git.hooks import install_all_git_hooks
 from didsemver.adapters.git.ops import ensure_git_repo, git_branch, git_commit_governed, git_tag_semver
 from didsemver.adapters.git.release import execute_governed_release, generate_changelog
-from didsemver.application.hooks.gatekeeper import evaluate_hook_gate
 from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
+from didsemver.application.diagnostics import (
+    compute_blast_radius,
+    diff_governance,
+    doctor_governance,
+    export_governance_bundle,
+)
+from didsemver.application.generator import (
+    add_feature,
+    add_rule,
+    deprecate_feature,
+    list_features,
+    remove_feature,
+    scaffold_governance,
+)
+from didsemver.application.hooks.gatekeeper import evaluate_hook_gate
+from didsemver.domain.compiler import compile_and_bump, validate_governance
+from didsemver.domain.conventional import (
+    compute_semver_bump_from_commits,
+    parse_conventional_commit,
+    validate_commit_message,
+)
+from didsemver.domain.models import Stage
 
 
 class TestV31LifecycleAndConventionalGit(unittest.TestCase):
@@ -126,15 +142,22 @@ class TestV31LifecycleAndConventionalGit(unittest.TestCase):
 
         # Hook GitCommitMsg vetoes invalid commit and allows valid one
         ok_bad, _ = evaluate_hook_gate(self.root, "GitCommitMsg", {"message": "bad commit msg"})
-        ok_good, _ = evaluate_hook_gate(self.root, "GitCommitMsg", {"message": "fix(cli): handle missing flag"})
+        ok_good, _ = evaluate_hook_gate(
+            self.root, "GitCommitMsg", {"message": "fix(cli): handle missing flag"},
+        )
         self.assertFalse(ok_bad)
         self.assertTrue(ok_good)
 
         # Git repo, hooks, branch protection & changelog prepend
         ensure_git_repo(self.root)
         install_all_git_hooks(self.root)
-        self.assertIn("validate --root . --strict", (self.root / ".git" / "hooks" / "pre-commit").read_text(encoding="utf-8"))
-        self.assertIn("GitCommitMsg", (self.root / ".git" / "hooks" / "commit-msg").read_text(encoding="utf-8"))
+        self.assertIn(
+            "validate --root . --strict",
+            (self.root / ".git" / "hooks" / "pre-commit").read_text(encoding="utf-8"),
+        )
+        self.assertIn(
+            "GitCommitMsg", (self.root / ".git" / "hooks" / "commit-msg").read_text(encoding="utf-8"),
+        )
         # Remove hook scripts before git commit in sandboxed /tmp
         for hk in (self.root / ".git" / "hooks").iterdir():
             if hk.is_file() and not hk.name.endswith(".sample"):
@@ -167,7 +190,16 @@ class TestV31LifecycleAndConventionalGit(unittest.TestCase):
 
     def test_cli_ux_version_root_order_and_plugin_isolation(self) -> None:
         # --version works
-        pv = subprocess.run([sys.executable, "-m", "didsemver", "--version"], capture_output=True, text=True, check=True, env={**__import__("os").environ, "PYTHONPATH": str(Path(__file__).resolve().parent.parent / "src")})
+        pv = subprocess.run(
+            [sys.executable, "-m", "didsemver", "--version"],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={
+                **__import__("os").environ,
+                "PYTHONPATH": str(Path(__file__).resolve().parent.parent / "src"),
+            },
+        )
         self.assertIn("0.1.0", pv.stdout)
 
         # --root BEFORE subcommand works

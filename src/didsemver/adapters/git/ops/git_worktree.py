@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from didsemver.adapters.git.ops.ensure_git_repo import ensure_git_repo
 from didsemver.adapters.git.ops.ensure_safe_gitignore import ensure_safe_gitignore
@@ -10,11 +10,19 @@ from didsemver.adapters.git.ops.run_git import _run_git
 from didsemver.adapters.telemetry.ledger import record_telemetry
 
 
-def git_worktree(project_root: Path, action: str = "list", path: Optional[str] = None, branch: Optional[str] = None) -> Dict[str, Any]:
+def git_worktree(
+    project_root: Path,
+    action: str = "list",
+    path: str | None = None,
+    branch: str | None = None,
+) -> dict[str, Any]:
     ensure_git_repo(project_root)
     if action == "list":
         _, out, _ = _run_git(project_root, ["worktree", "list", "--porcelain"])
-        return {"ok": True, "worktrees": [l.split(" ", 1)[1] for l in out.splitlines() if l.startswith("worktree ")]}
+        return {
+            "ok": True,
+            "worktrees": [ln.split(" ", 1)[1] for ln in out.splitlines() if ln.startswith("worktree ")],
+        }
     if action == "add" and path:
         if "\x00" in path or ".." in Path(path).parts:
             return {"ok": False, "error": f"Unsafe worktree path `{path}`"}
@@ -29,9 +37,15 @@ def git_worktree(project_root: Path, action: str = "list", path: Optional[str] =
         if rc_head != 0:
             ensure_safe_gitignore(project_root)
             _run_git(project_root, ["add", ".gitignore", ".agent-gov"])
-            _run_git(project_root, ["commit", "-m", "chore(didsemver): initial governance baseline", "--allow-empty"])
+            _run_git(
+                project_root,
+                ["commit", "-m", "chore(didsemver): initial governance baseline", "--allow-empty"],
+            )
         rc, out, err = _run_git(project_root, ["worktree", "add", "-B", bname, str(wt_path)])
-        record_telemetry(project_root, "GIT_WORKTREE_ADD", "sovereign-git", {"path": str(wt_path), "branch": bname, "ok": rc == 0})
+        record_telemetry(
+            project_root, "GIT_WORKTREE_ADD", "sovereign-git",
+            {"path": str(wt_path), "branch": bname, "ok": rc == 0},
+        )
         return {"ok": rc == 0, "path": str(wt_path), "branch": bname, "output": out or err}
     if action == "remove" and path:
         if "\x00" in path or ".." in Path(path).parts:

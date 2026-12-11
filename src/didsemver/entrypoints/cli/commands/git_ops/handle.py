@@ -37,7 +37,10 @@ def handle(args: argparse.Namespace, root: Path, as_json: bool) -> int:
         "hooks": lambda: {"ok": True, "installed_hooks": install_all_git_hooks(root)},
         "commit-template": lambda: {"ok": True, "commit_template": generate_commit_template(root)},
         "pr-template": lambda: {"ok": True, "templates": generate_pr_and_release_templates(root)},
-        "release-notes": lambda: {"ok": True, "release_notes": (generate_release_notes(root, True), str(root / "RELEASE_NOTES.md"))[1]},
+        "release-notes": lambda: {
+            "ok": True,
+            "release_notes": (generate_release_notes(root, True), str(root / "RELEASE_NOTES.md"))[1],
+        },
         "release": lambda: execute_governed_release(root, args.stage, dry_run=args.dry_run),
     }[args.git_cmd]()
     emit_output(res, True)

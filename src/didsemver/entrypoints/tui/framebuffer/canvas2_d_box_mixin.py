@@ -6,7 +6,17 @@ from didsemver.entrypoints.tui.framebuffer.ansi_palette import FG_MUTED, RGB
 class Canvas2DBoxMixin:
     """Behaviour mixin: `Canvas2D.box`."""
 
-    def box(self, wx: int, wy: int, w: int, h: int, border_fg: RGB, bg: RGB, title: str = "", double: bool = False) -> None:
+    def box(
+        self,
+        wx: int,
+        wy: int,
+        w: int,
+        h: int,
+        border_fg: RGB,
+        bg: RGB,
+        title: str = "",
+        double: bool = False,
+    ) -> None:
         for dy in range(1, h + 1):
             self.put(wx + w, wy + dy, " ", FG_MUTED, (7, 9, 16), False)
         for dx in range(1, w + 1):

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.git.release.last_tag import _last_tag
@@ -18,7 +17,7 @@ def generate_release_notes(project_root: Path, write_file: bool = True) -> str:
     short_v = snap.version.short_format()
     human_narrative = narrate_version(snap.version, snap=snap, project_root=project_root, mode="narrative")
 
-    highlights: List[str] = []
+    highlights: list[str] = []
     for raw_msg in _commits_since_last_tag(project_root):
         cc = parse_conventional_commit(raw_msg, project_root=project_root)
         if cc.valid and (cc.breaking or cc.type in ("feat", "fix", "sec")):

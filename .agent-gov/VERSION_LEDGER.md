@@ -145,3 +145,43 @@
 - **Profile**: `generic`
 - **Merkle**: `0f83495581d18436e8cf4e9fd59b1200346357199f5b48e4e7b8152602e58d19`
 - **KeyID**: `6af3d19d5ee2f216`
+
+## `1.0.18-draft.bed65d` (`bed65d`)
+> Early specification baseline v1.0.18-draft.bed65d introduces new feature capabilities while maintaining backward compatibility, sealed via Merkle proof 0f834955.
+
+- **Vector**: `0x00-DRF.1-1.1.1.0.18+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~0f834955`
+- **Bump**: `PATCH`
+- **Timestamp**: `2026-12-11T07:53:32.163838+00:00`
+- **Profile**: `generic`
+- **Merkle**: `0f83495581d18436e8cf4e9fd59b1200346357199f5b48e4e7b8152602e58d19`
+- **KeyID**: `6af3d19d5ee2f216`
+
+## `1.0.19-draft.398977` (`398977`)
+> Foundational governance draft v1.0.19-draft.398977 adds new governed capabilities while maintaining backward compatibility, sealed via Merkle proof 0dbfcda0.
+
+- **Vector**: `0x00-DRF.1-1.1.1.0.19+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~0dbfcda0`
+- **Bump**: `PATCH`
+- **Timestamp**: `2026-12-11T07:57:40.269031+00:00`
+- **Profile**: `generic`
+- **Merkle**: `0dbfcda072df38c528886d8ee74be25931ced91b9dd99ea901d625993b04f9ef`
+- **KeyID**: `6af3d19d5ee2f216`
+
+## `1.0.20-draft.41b2c7` (`41b2c7`)
+> Initial architectural draft v1.0.20-draft.41b2c7 adds new governed capabilities while maintaining backward compatibility, sealed via Merkle proof 9d0f59f0.
+
+- **Vector**: `0x00-DRF.1-1.1.1.0.20+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~9d0f59f0`
+- **Bump**: `PATCH`
+- **Timestamp**: `2026-12-11T08:02:33.169351+00:00`
+- **Profile**: `generic`
+- **Merkle**: `9d0f59f06006780f3be3ecf2d15e580376d410bdd01b15483863247d6cc44930`
+- **KeyID**: `6af3d19d5ee2f216`
+
+## `1.0.21-draft.cae139` (`cae139`)
+> Foundational governance draft v1.0.21-draft.cae139 introduces new feature capabilities while maintaining backward compatibility, sealed via Merkle proof febfd4ae.
+
+- **Vector**: `0x00-DRF.1-1.1.1.0.21+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~febfd4ae`
+- **Bump**: `PATCH`
+- **Timestamp**: `2026-12-11T08:04:31.138847+00:00`
+- **Profile**: `generic`
+- **Merkle**: `febfd4ae8b10e929bb47a1fb04aff3198bde1c1fdb9aec98dde070d2fb47127b`
+- **KeyID**: `6af3d19d5ee2f216`

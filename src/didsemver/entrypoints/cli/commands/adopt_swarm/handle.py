@@ -26,15 +26,24 @@ def handle(args: argparse.Namespace, root: Path, as_json: bool) -> int:
             emit_panel(
                 "Brownfield Adoption",
                 f"[bold green]Brownfield Adoption Complete[/]\n"
-                f"Profile: [cyan]{res['profile']}[/] | Short: [yellow]v{res['short_version']}[/] ([magenta]{res['gov_digest']}[/])\n"
-                f"Features: {len(res['adopted_features'])} | Legacy Debt Quarantined: {res['legacy_debt_count']} | Receipts: {res['receipts_count']}",
+                f"Profile: [cyan]{res['profile']}[/] | Short: "
+                f"[yellow]v{res['short_version']}[/] ([magenta]{res['gov_digest']}[/])\n"
+                f"Features: {len(res['adopted_features'])} | Legacy Debt Quarantined: "
+                f"{res['legacy_debt_count']} | Receipts: {res['receipts_count']}",
             )
         return 0 if res.get("ok") else 1
 
     if args.cmd == "dispatch":
         from didsemver.application.swarm.orchestrator import dispatch_all_features, run_isolated_subagent
 
-        recs = dispatch_all_features(root, role=args.role, runner_cmd=args.runner) if args.all or not args.feature else [run_isolated_subagent(root, args.feature, role=args.role, runner_cmd=args.runner)]
+        recs = dispatch_all_features(
+            root, role=args.role, runner_cmd=args.runner,
+        ) if args.all or not args.feature else [run_isolated_subagent(
+            root,
+            args.feature,
+            role=args.role,
+            runner_cmd=args.runner,
+        )]
         if as_json:
             emit_output({"receipts": [r.model_dump() for r in recs]}, True)
         else:
@@ -49,7 +58,10 @@ def handle(args: argparse.Namespace, root: Path, as_json: bool) -> int:
         if as_json:
             emit_output(res, True)
         else:
-            print(f"Consensus Swarm -> Passed: {res['passed_features']} | Blocked: {res['blocked_features']} | Receipts: {res['receipts_count']}")
+            print(
+                f"Consensus Swarm -> Passed: {res['passed_features']} | "
+                f"Blocked: {res['blocked_features']} | Receipts: {res['receipts_count']}"
+            )
         return 0 if not res["blocked_features"] else 1
 
     if args.cmd == "hook":

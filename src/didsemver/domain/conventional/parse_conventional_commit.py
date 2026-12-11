@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from didsemver.adapters.config import GovConfig, load_config
 from didsemver.domain.conventional.conventional_commit import ConventionalCommit
@@ -9,7 +8,7 @@ from didsemver.domain.conventional.conventional_constants import _FOOTER_RE, _HE
 from didsemver.domain.conventional.strip_comments_and_trailers import _strip_comments_and_trailers
 
 
-def parse_conventional_commit(message: str, project_root: Optional[Path] = None) -> ConventionalCommit:
+def parse_conventional_commit(message: str, project_root: Path | None = None) -> ConventionalCommit:
     cfg = load_config(project_root) if project_root is not None else GovConfig()
     allowed_types = frozenset([*cfg.git.conventional_types, *cfg.git.extra_conventional_types])
     max_chars = cfg.git.commit_header_max_chars
@@ -48,8 +47,8 @@ def parse_conventional_commit(message: str, project_root: Optional[Path] = None)
             error=f"Commit summary exceeds {max_chars} characters",
         )
 
-    body_lines: List[str] = []
-    footers: Dict[str, str] = {}
+    body_lines: list[str] = []
+    footers: dict[str, str] = {}
     for ln in lines[1:]:
         fm = _FOOTER_RE.match(ln.strip())
         if fm:

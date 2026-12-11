@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List
 
 from didsemver.application.adopter.is_test_file import _is_test_file
 
 
-def _detect_profile_and_runner(project_root: Path, files: List[str]) -> tuple[str, str]:
+def _detect_profile_and_runner(project_root: Path, files: list[str]) -> tuple[str, str]:
     exts = {Path(f).suffix.lower() for f in files}
     has_fe = bool(exts & {".tsx", ".jsx", ".vue", ".svelte", ".astro"})
     has_be_lang = bool(exts - {".tsx", ".jsx", ".vue", ".svelte", ".astro", ".css", ".scss", ".html"})
@@ -16,15 +15,31 @@ def _detect_profile_and_runner(project_root: Path, files: List[str]) -> tuple[st
     py_text = pyproj.read_text(encoding="utf-8", errors="ignore").lower() if pyproj.is_file() else ""
 
     # Dynamic profile inference
-    if has_fe and (has_be_lang or any(k in pkg_text for k in ("express", "fastify", "nestjs", "trpc", "prisma"))):
+    if has_fe and (has_be_lang or any(k in pkg_text for k in (
+        "express",
+        "fastify",
+        "nestjs",
+        "trpc",
+        "prisma",
+    ))):
         profile = "fullstack"
     elif has_fe or any(k in pkg_text for k in ("react", "vue", "next", "vite", "svelte", "nuxt", "astro")):
         profile = "frontend"
     elif any(k in py_text for k in ("torch", "tensorflow", "scikit-learn", "transformers", "jax")):
         profile = "ml-ai"
-    elif any(k in py_text for k in ("fastapi", "flask", "django", "starlette", "litestar")) or any(k in pkg_text for k in ("express", "fastify", "hono", "koa")):
+    elif any(k in py_text for k in (
+        "fastapi",
+        "flask",
+        "django",
+        "starlette",
+        "litestar",
+    )) or any(k in pkg_text for k in ("express", "fastify", "hono", "koa")):
         profile = "web-api"
-    elif "[project.scripts]" in py_text or '"bin"' in pkg_text or any(Path(f).parts[0].lower() == "cmd" for f in files if Path(f).parts):
+    elif (
+        "[project.scripts]" in py_text
+        or '"bin"' in pkg_text
+        or any(Path(f).parts[0].lower() == "cmd" for f in files if Path(f).parts)
+    ):
         profile = "cli"
     else:
         profile = "generic"
