@@ -1,0 +1,23 @@
+---
+module: {{ rfc_id }}
+version_weight: MINOR
+enforcement_stage: 0x00-DRF
+semantic_label: feat
+status: {{ status }}
+---
+
+# {{ rfc_id }}: {{ title }} ({{ today }})
+
+## [RULE: {{ rfc_id }}] {{ title }}
+```yaml didsemver
+{{ yaml_str }}
+```
+
+### Summary
+{{ summary }}
+
+### Motivation
+{{ motivation }}
+
+### Detailed Proposal
+{{ proposal }}

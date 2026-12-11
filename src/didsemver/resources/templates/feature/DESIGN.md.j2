@@ -1,0 +1,24 @@
+---
+module: {{ feature }}_DESIGN
+version_weight: MINOR
+enforcement_stage: 0x01-PRT
+semantic_label: style
+---
+
+# {{ feature }} — Design System & UI Tokens
+
+## [RULE: {{ prefix }}-05.1] Design Tokens & Component Contract
+```yaml didsemver
+target: "{{ feature }} UI tokens & accessibility"
+depends: {{ contract_depends_list }}
+ears:
+  - "WHEN rendering {{ feature }} components THEN THE SYSTEM SHALL consume semantic design tokens without raw hex colors"
+constraint: "Use semantic color/spacing/typography tokens and WCAG AA contrast ratios."
+verification: "No raw hex literals outside token files; component states (loading, empty, error) covered."
+citation_tag: "K3:{{ prefix }}-05.1"
+```
+
+### Token Surface
+- **Primary / Surface / Text**: `--color-primary`, `--color-surface`, `--color-text`
+- **Typography Scale**: `--font-sans`, `--text-sm`, `--text-base`, `--text-lg`
+- **Spacing Grid**: `4px` base unit (`--space-1` .. `--space-8`)

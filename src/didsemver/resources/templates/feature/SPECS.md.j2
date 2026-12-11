@@ -1,0 +1,35 @@
+---
+module: {{ feature }}_SPECS
+version_weight: MINOR
+enforcement_stage: 0x01-PRT
+semantic_label: feat
+---
+
+# {{ feature }} — Functional Specification
+
+## [RULE: {{ prefix }}-01.1] Core Behavior & Code Binding
+```yaml didsemver
+target: "{{ feature }} implementation"
+branch: "feat/{{ slug }}"
+issue: "BUG-CRITICAL:{{ prefix }}-001"
+depends: {{ depends_list }}
+ears:
+  - "WHEN {{ feature }} receives a valid request THEN THE SYSTEM SHALL execute deterministically and return a typed result"
+impl:
+  files: []
+  tests: []
+  symbols: []
+verify:
+  cmd: ""
+potential_risk:
+  level: LOW
+  summary: ""
+  mitigation: ""
+constraint: "Implement {{ feature }} with real non-stubbed code, bound symbols, and verified tests."
+verification: "All symbols exist in AST/Lexer, tests contain real assertions, and verify.cmd exits 0."
+citation_tag: "K3:{{ prefix }}-01.1"
+```
+
+- [ ] Implementation files bound and verified (`0x01-PRT`)
+- [ ] Invariants & real test assertions verified (`0x02-ALP`)
+- [ ] Verification command executed with exit 0 (`0x03-BET`)

@@ -1,0 +1,18 @@
+# Release `v{{ short_version }}`
+
+{% if human_narrative %}{{ human_narrative }}
+
+{% endif %}{% if highlights %}## What's New & Highlights
+{% for item in highlights %}- {{ item }}
+{% endfor %}
+{% endif %}{% if evidence %}## Verification Summary
+| Command | Exit Code | Duration (ms) | Output SHA-256 |
+| --- | --- | --- | --- |
+{% for ev in evidence %}| `{{ ev.cmd }}` | `{{ ev.exit_code }}` | {{ ev.duration_ms }} | `{{ ev.output_sha256[:12] }}` |
+{% endfor %}
+{% endif %}## Governance Metadata
+- **Short SemVer**: `{{ short_version }}` | **Gov Digest**: `{{ gov_digest }}`
+- **Full Vector**: `{{ full_vector }}`
+- **Profile**: `{{ profile }}` | **Stage**: `{{ stage_code }}`
+- **Merkle AST**: `{{ merkle_root }}`
+- **Rollback**: `git revert HEAD --no-edit` (or `git checkout {{ prev_tag or 'HEAD~1' }}`)

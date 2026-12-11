@@ -1,0 +1,8 @@
+# DID-SemVer Lean Anchor Index
+- **Version**: `v{{ short_version }}` (`{{ stage_code }}`)
+- **Profile**: `{{ profile }}` | **Manifest**: `{{ manifest_state }}` | **Gate**: `{{ gatekeeper_reason }}`
+- **Features ({{ features_count }})**: {{ features_str }}
+- **Commands**: `{{ cli_str }} compile --strict --json` | `{{ cli_str }} verify --json` | `{{ cli_str }} learn ...`
+{% if violations %}- **Active Blockers**:
+{% for v in violations %}  - `[{{ v.code }}]` {{ v.message }}
+{% endfor %}{% endif %}

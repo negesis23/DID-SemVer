@@ -1,0 +1,11 @@
+# DID-SemVer — Brownfield Adoption Reference
+
+Use this workflow when adopting an existing codebase into `.agent-gov/`.
+
+1. **Dry-Run Discovery**:
+   - Run `didsemver_adopt(root=".", dry_run=True)` or `{{ cli_str }} adopt --root . --dry-run --json` to preview detected modules, languages, and legacy debt without modifying files.
+2. **Execute Adoption**:
+   - Run `didsemver_adopt(root=".", use_subagents=True)` or `{{ cli_str }} adopt --root . --agents`.
+   - This runs AST/Pygments symbol cartography, quarantines pre-existing violations, and sets each feature's `baseline_source_merkle`.
+3. **Incremental Governance**:
+   - Bind new or refactored files using `didsemver_update_feature_spec` and verify with `didsemver_validate(stage="0x01-PRT")`.

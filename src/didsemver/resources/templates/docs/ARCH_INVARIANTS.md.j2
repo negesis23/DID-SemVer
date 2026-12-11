@@ -1,0 +1,8 @@
+# Architectural Invariants
+
+> Active Veto-Power Rules (`02_ARCH_INVARIANTS/`) | Gatekeeper: `{{ gatekeeper_reason }}`
+
+| Rule-ID | Module | Stage | Weight | Constraint |
+| :--- | :--- | :--- | :--- | :--- |
+{% for r in rows %}| `{{ r.rule_id }}` | `{{ r.module }}` | `{{ r.enforcement_stage }}` | `{{ r.version_weight }}` | {{ r.constraint_short }} |
+{% endfor %}

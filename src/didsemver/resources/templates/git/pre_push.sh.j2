@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$local_sha" = "0000000000000000000000000000000000000000" ] && echo "$remote_ref" | grep -Eq 'refs/heads/(main|master)$'; then
+    echo "DID-SemVer Veto: Cannot delete protected branch $remote_ref" >&2
+    exit 2
+  fi
+done
+{{ cli_str }} validate --root . --strict

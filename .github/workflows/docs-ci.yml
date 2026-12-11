@@ -1,0 +1,55 @@
+name: Docs CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: ["docs/**", "mkdocs.yml", "src/**", "scripts/docs/**"]
+  pull_request:
+    paths: ["docs/**", "mkdocs.yml", "src/**", "scripts/docs/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  validate-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[docs]"
+      - name: Regenerate CLI, Schema & Error Docs and Check Drift
+        run: |
+          PYTHONPATH=src python scripts/docs/gen_cli_docs.py
+          PYTHONPATH=src python scripts/docs/gen_schema_docs.py
+          PYTHONPATH=src python scripts/docs/gen_error_catalog.py
+          git diff --exit-code docs/03-reference/
+      - name: Build MkDocs Strictly
+        run: mkdocs build --strict
+
+  deploy-docs:
+    if: github.event_name == 'push'
+    needs: validate-docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[docs]"
+      - name: Deploy Versioned Docs with Mike
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            mike deploy --push --update-aliases "$VERSION" latest
+          else
+            mike deploy --push dev
+          fi

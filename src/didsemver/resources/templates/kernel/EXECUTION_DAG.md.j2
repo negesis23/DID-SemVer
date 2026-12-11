@@ -1,0 +1,15 @@
+---
+module: EXECUTION_DAG
+version_weight: MAJOR
+enforcement_stage: 0x01-PRT
+semantic_label: chore
+---
+
+# DAG-03: Deterministic Compilation Pipeline
+
+## [RULE: DAG-03.1] Topological Gate Order
+```yaml didsemver
+target: didsemver compiler
+constraint: Gates run in order DRF -> PRT -> ALP -> BET -> RCD -> PRD. A failing gate aborts promotion; stages accumulate.
+verification: promotion to a higher stage is impossible while any lower gate reports a BLOCKER
+```

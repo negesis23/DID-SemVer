@@ -1,0 +1,15 @@
+# DID-SemVer — Error & Stage Recovery Reference
+
+1. **Premature `0x04-RCD` / `0x05-PRD` Before `git commit` (`IMPL_MISSING` / `NO_CODE_DELTA` in worktree)**:
+   - Run `didsemver_demote(stage="0x03-BET", reason="Commit files before worktree release")` (or `{{ cli_str }} demote 0x03-BET --reason "..." --root .`).
+   - Run `git add . && git commit -m "feat(scope): summary"`.
+   - Dispatch 3/3 consensus via `didsemver_dispatch_subagent` (`feature-implementer`, `verifier`, `security-auditor`).
+   - Run `{{ cli_str }} git release --root . --stage 0x05-PRD`.
+2. **`CIRCUIT_OPEN` in Subagent Swarm**:
+   - Fix the underlying code/test failure first, then reset the watchdog: `{{ cli_str }} watchdog reset --root .`.
+3. **`CONCURRENCY_VETO` (File Lease Locked)**:
+   - Inspect active/stale leases with `didsemver_lease(action="list")` or `{{ cli_str }} lease list --root .`.
+4. **`MANIFEST_TAMPERED` or Signature Mismatch**:
+   - Never edit `MANIFEST.lock` manually. Run `{{ cli_str }} verify --root . --json` and `{{ cli_str }} doctor --fix --root .` or recompile via `didsemver_compile_bump`.
+5. **JS/TS `SYMBOL_MISSING` or `NO_ASSERTIONS` at `0x01-PRT`/`0x02-ALP`**:
+   - Use named functions (`export function test_name() {}`) instead of anonymous arrow callbacks, and use explicit comparison assertions (`assert.equal(...)`, `assert(x !== null)`).

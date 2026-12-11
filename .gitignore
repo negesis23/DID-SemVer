@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & linters
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Docs build
+site/
+
+# Governance local private keys & runtime worktrees
+.agent-gov/.keys/ed25519.key
+.agent-gov/.worktrees/
+.agent-gov/FILE_LEASES.json
+.agent-gov/WATCHDOG_STATE.json

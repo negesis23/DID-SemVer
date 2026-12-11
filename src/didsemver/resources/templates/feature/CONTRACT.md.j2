@@ -1,0 +1,17 @@
+---
+module: {{ feature }}_{{ contract_name | replace('.md', '') }}
+version_weight: MINOR
+enforcement_stage: 0x02-ALP
+semantic_label: feat
+---
+
+# {{ feature }} — {{ contract_name | replace('.md', '') }}
+
+## [RULE: {{ prefix }}-{{ contract_num | default('02.1') }}] Interface & Boundary Contract
+```yaml didsemver
+target: "{{ feature }} interface"
+depends: {{ contract_depends_list }}
+constraint: "Define strict typed inputs, outputs, and error boundaries for {{ feature }}."
+verification: "Contract schema and error paths covered by automated tests."
+citation_tag: "K3:{{ prefix }}-{{ contract_num | default('02.1') }}"
+```

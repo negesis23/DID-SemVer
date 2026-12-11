@@ -1,0 +1,13 @@
+---
+name: {{ name }}
+description: {{ description }}
+{% if include_tools and tools %}tools: {{ tools }}
+{% endif %}{% if include_tools and disallowed %}disallowedTools: {{ disallowed }}
+{% endif %}model: inherit
+---
+
+# Role: {{ name }}
+
+{{ description }}
+
+{{ playbook_body }}

@@ -1,0 +1,100 @@
+"""Strict Agent-CLI Tests: Hooks (Claude/Antigravity/Codex/Cursor), MCP Stdio, Plugins & Swarm."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from didsemver.domain.compiler import compile_and_bump
+from didsemver.application.generator import scaffold_governance
+from didsemver.application.hooks.gatekeeper import evaluate_hook_gate, format_hook_response
+from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
+
+
+class TestAgentCliHooksMcpPlugins(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="did_cli_"))
+        os.environ["DIDSEMVER_KEY_DIR"] = str(self.tmp / ".ext_keys")
+        scaffold_governance(self.tmp, profile="generic")
+        self.snap = compile_and_bump(self.tmp)
+
+    def tearDown(self) -> None:
+        os.environ.pop("DIDSEMVER_KEY_DIR", None)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_hooks_block_tampering_secrets_and_dangerous_bash(self) -> None:
+        # 1. Claude PreToolUse trying to overwrite MANIFEST.lock -> DENY
+        ok, reason = evaluate_hook_gate(self.tmp, "PreToolUse", {"tool_name": "Write", "tool_input": {"file_path": ".agent-gov/MANIFEST.lock", "content": "{}"}})
+        self.assertFalse(ok)
+        self.assertIn("Security Veto", reason)
+        claude_resp = json.loads(format_hook_response("claude", "PreToolUse", ok, reason))
+        self.assertEqual(claude_resp["hookSpecificOutput"]["permissionDecision"], "deny")
+
+        # 2. Antigravity BeforeTool with hardcoded secret -> DENY
+        ok2, _ = evaluate_hook_gate(self.tmp, "BeforeTool", {"tool_input": {"file_path": "src/app.py", "content": "KEY = 'sk_live_1234567890abcdef1234'"}})
+        self.assertFalse(ok2)
+
+        # 3. Cursor preToolUse with eval() -> DENY
+        ok3, reason3 = evaluate_hook_gate(self.tmp, "preToolUse", {"tool_input": {"file_path": "src/app.py", "content": "x = eval(user_in)"}})
+        self.assertFalse(ok3)
+        cursor_resp = json.loads(format_hook_response("cursor", "preToolUse", ok3, reason3))
+        self.assertEqual(cursor_resp["permission"], "deny")
+
+        # 4. Codex PreToolUse with git commit --no-verify -> DENY
+        ok4, _ = evaluate_hook_gate(self.tmp, "PreToolUse", {"tool_input": {"command": "git commit -m 'x' --no-verify"}})
+        self.assertFalse(ok4)
+
+        # 5. Legitimate edit -> ALLOW
+        ok5, _ = evaluate_hook_gate(self.tmp, "PreToolUse", {"tool_input": {"file_path": "src/app.py", "content": "def add(a: int, b: int) -> int:\n    return a + b\n"}})
+        self.assertTrue(ok5)
+
+    def test_plugin_autodetection_all_clis(self) -> None:
+        install_plugin_ecosystem(self.tmp, "all")
+        self.assertTrue((self.tmp / ".mcp.json").is_file())
+        self.assertTrue((self.tmp / ".antigravity/mcp.json").is_file())
+        self.assertTrue((self.tmp / ".cursor/mcp.json").is_file())
+        self.assertTrue((self.tmp / ".zed/settings.json").is_file())
+
+        cs = json.loads((self.tmp / ".claude/settings.json").read_text(encoding="utf-8"))
+        self.assertTrue(cs.get("enableAllProjectMcpServers"))
+        self.assertIn("didsemver", cs.get("enabledMcpjsonServers", []))
+
+        codex_toml = (self.tmp / ".codex/config.toml").read_text(encoding="utf-8")
+        self.assertIn("[mcp_servers.didsemver]", codex_toml)
+        self.assertIn("[agents.feature_worker]", codex_toml)
+
+        self.assertEqual(len(list((self.tmp / ".claude/agents").glob("didsemver-*.md"))), 9)
+        self.assertEqual(len(list((self.tmp / ".cursor/agents").glob("didsemver-*.md"))), 9)
+        self.assertEqual(len(list((self.tmp / ".agents/workflows").glob("didsemver-*.md"))), 9)
+
+    def test_mcp_stdio_full_protocol(self) -> None:
+        pkg_root = str(Path(__file__).resolve().parent.parent / "src")
+        env = dict(os.environ, PYTHONPATH=pkg_root)
+        reqs = "\n".join([
+            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}),
+            json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}),
+            json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "didsemver_verify_integrity", "arguments": {"root": str(self.tmp)}}}),
+            json.dumps({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "didsemver_resolve", "arguments": {"root": str(self.tmp), "query": self.snap.version.gov_digest()}}}),
+            json.dumps({"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "nonexistent_tool", "arguments": {}}}),
+        ]) + "\n"
+        proc = subprocess.run([sys.executable, "-m", "didsemver", "mcp", "--root", str(self.tmp)], input=reqs, env=env, text=True, capture_output=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        resps = [json.loads(l) for l in proc.stdout.splitlines() if l.strip()]
+        self.assertEqual(len(resps), 5)
+        self.assertEqual(resps[0]["result"]["serverInfo"]["version"], "0.1.0")
+        integ = json.loads(resps[2]["result"]["content"][0]["text"])
+        self.assertEqual(integ["manifest_state"], "valid")
+        self.assertTrue(integ["ledger_chain_ok"])
+        resolved = json.loads(resps[3]["result"]["content"][0]["text"])
+        self.assertTrue(resolved["found"])
+        self.assertIn("error", resps[4])
+
+
+if __name__ == "__main__":
+    unittest.main()

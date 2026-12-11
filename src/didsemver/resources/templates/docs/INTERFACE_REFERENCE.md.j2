@@ -1,0 +1,23 @@
+# Domain Interface Reference ({{ profile }})
+
+> Version `v{{ short_version }}`
+
+{% for section in feature_sections %}## {{ section.feature }}
+{% if section.rules %}
+### Specifications & Bound Symbols
+{% for r in section.rules %}
+#### `{{ r.rule_id }}` — {{ r.title }}
+- **Stage**: `{{ r.enforcement_stage }}` | **Weight**: `{{ r.version_weight }}` | **Label**: `{{ r.semantic_label }}` | **Checklist**: {{ r.checkboxes_done }}/{{ r.checkboxes_total }}
+{% if r.constraint %}- **Constraint**: {{ r.constraint }}
+{% endif %}{% if r.ears %}- **EARS Requirements**:
+{% for req in r.ears %}  - {{ req }}
+{% endfor %}{% endif %}{% if r.impl_files %}- **Bound Files**: {% for fp in r.impl_files %}`{{ fp }}`{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}{% if r.impl_tests %}- **Bound Tests**: {% for tp in r.impl_tests %}`{{ tp }}`{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}{% if r.impl_symbols %}- **AST Symbols**: {% for sym in r.impl_symbols %}`{{ sym }}`{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}{% if r.verify_cmd %}- **Verify Command**: `{{ r.verify_cmd }}`
+{% endif %}
+{% endfor %}{% endif %}{% if section.contracts %}### Contracts
+{% for c in section.contracts %}{{ c }}
+
+{% endfor %}{% endif %}
+{% endfor %}

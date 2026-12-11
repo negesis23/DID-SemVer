@@ -1,0 +1,6 @@
+# Isolated Subagent Execution Catalog
+
+| Subagent ID | Feature | Role | Status | Capsule Hash | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+{% for rc in rows %}| `{{ rc.subagent_id }}` | `{{ rc.feature }}` | `{{ rc.role }}` | `{{ rc.status }}` | `{{ rc.capsule_hash }}` | {{ rc.summary_short }} |
+{% endfor %}

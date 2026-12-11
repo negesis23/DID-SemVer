@@ -1,0 +1,12 @@
+# DID-SemVer v0.1.0 Codex CLI Configuration (MCP + Subagents)
+
+[mcp_servers.didsemver]
+command = {{ mcp_command | tojson }}
+args = {{ mcp_args | tojson }}
+{% if mcp_env %}env = { {% for k, v in mcp_env.items() %}{{ k }} = {{ v | tojson }}{% if not loop.last %}, {% endif %}{% endfor %} }
+{% endif %}
+{% for agent in agents %}
+[agents.{{ agent.ckey }}]
+description = {{ agent.description | tojson }}
+developer_instructions = {{ ("You are " ~ agent.name ~ ". Follow AGENTS.md, prefer didsemver_* MCP tools over manual .agent-gov edits, and verify with didsemver_compile_bump / " ~ cli_str ~ " compile --strict.") | tojson }}
+{% endfor %}

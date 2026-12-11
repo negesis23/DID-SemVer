@@ -1,0 +1,8 @@
+# {{ project_name }} — Full Governance Context (v{{ short_version }})
+
+{% for ch in chunks %}---
+## File: `{{ ch.rel_path }}`
+
+{{ ch.content }}
+
+{% endfor %}

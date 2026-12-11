@@ -1,0 +1,15 @@
+---
+module: INV_OBSERVABILITY_AND_DETERMINISM
+version_weight: MINOR
+enforcement_stage: 0x02-ALP
+semantic_label: perf
+---
+
+# INV-02: Determinism
+
+## [RULE: INV-02.1] Reproducible Execution and Explicit Error Contracts
+```yaml didsemver
+target: all domain modules
+constraint: Components define deterministic input/output boundaries and fail closed on invalid state; no silent exception swallowing.
+verification: unit and property-based tests pass
+```

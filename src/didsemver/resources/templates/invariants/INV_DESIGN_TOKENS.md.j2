@@ -1,0 +1,22 @@
+---
+module: INV_DESIGN_TOKENS
+version_weight: MINOR
+enforcement_stage: 0x02-ALP
+semantic_label: style
+---
+
+# DSN-01: Design Tokens & UI Consistency Invariants
+
+## [RULE: DSN-01.1] Forbid Raw Hex Colors Outside Token Files
+```yaml didsemver
+target: "UI components and stylesheets"
+forbid:
+  - kind: pattern
+    scope: source
+    paths: ["src/**/*.tsx", "src/**/*.jsx", "src/**/*.css", "src/**/*.scss", "src/**/*.vue"]
+    exclude_paths: ["**/tokens.css", "**/design-tokens.*", "**/*.tokens.*"]
+    pattern: "#[0-9a-fA-F]{6}\\b"
+    message: "Raw hex color literal forbidden outside design token files; use CSS variables or design tokens"
+constraint: "All UI colors, spacing, and typography must reference semantic tokens from DESIGN.md."
+citation_tag: "K2:DSN-01.1"
+```

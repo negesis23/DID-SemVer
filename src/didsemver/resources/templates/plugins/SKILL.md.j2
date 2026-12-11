@@ -1,0 +1,30 @@
+---
+name: didsemver-orchestrator
+description: Expert zero-discovery DID-SemVer v0.1.0 orchestrator skill. Follow the Golden Pipeline via MCP tools without reading didsemver source code.
+---
+
+# DID-SemVer v0.1.0 — Orchestrator Skill
+
+> **CONTEXT-SAVING RULE**: Do **NOT** read `didsemver/` Python source files. Read `references/` only when needed:
+> - MCP & CLI full catalog: `references/mcp-cli.md`
+> - Existing repo adoption: `references/brownfield.md`
+> - Error & stage recovery: `references/recovery.md`
+
+## 1. Golden End-to-End Pipeline (Exact Order)
+1. **Bootstrap or Adopt**: Run `{{ cli_str }} init --root . --profile <profile>` (new) or `didsemver_adopt(root=".")` (existing repo).
+2. **Author Specs via MCP (Zero Manual `.agent-gov/` Edits)**:
+   - Use `didsemver_add_prd`, `didsemver_add_adr`, `didsemver_add_feature(feature_name=..., files=[...], tests=[...], symbols=[...], verify_cmd=..., constraint=...)`, `didsemver_update_feature_spec`, and `didsemver_add_rule`.
+3. **Implement Real Code & Named Tests**:
+   - Zero stubs (`pass`, `...`, `NotImplementedError`, `TODO`).
+   - Export/declare named test functions (`export function test_...() {}` in JS/TS) with real assertions (`assert.equal`, `assertEqual`).
+4. **Progressive Gate Compilation (`0x01-PRT` -> `0x03-BET`)**:
+   - Run `didsemver_promote_pipeline(root=".", target_stage="0x03-BET", check_tasks=True)`.
+5. **Git Commit BEFORE `git release` (CRITICAL)**:
+   - `git release` spawns a `git worktree` from `HEAD`. Commit all files first with Conventional Commits 1.0.0 (`<= 72` chars, no trailing period):
+     `git add . && git commit -m "feat(scope): summary"`
+6. **3-Role Consensus & Release (`0x04-RCD` -> `0x05-PRD`)**:
+   - Dispatch 3 roles via `didsemver_dispatch_subagent` (`feature-implementer`, `verifier`, `security-auditor`), then run `{{ cli_str }} git release --root . --stage 0x05-PRD`.
+
+## 2. Strict Anti-Tamper Rules
+- NEVER edit `.agent-gov/MANIFEST.lock`, `.agent-gov/LEDGER.jsonl`, `.agent-gov/trust/`, or `.agent-gov/SUBAGENT_RECEIPTS/` directly (hooks block with Exit 2).
+- NEVER use `--no-verify`, `rm -rf`, or `git push --force`.

@@ -1,0 +1,15 @@
+---
+module: SELF_HEALING_LOOP
+version_weight: MINOR
+enforcement_stage: 0x02-ALP
+semantic_label: fix
+---
+
+# SHL-01: Compiler-Style Feedback
+
+## [RULE: SHL-01.1] Machine-Readable Violation Report
+```yaml didsemver
+target: .agent-gov/VIOLATIONS.md
+constraint: On any BLOCKER the compiler writes a generated violation report (gate, code, rule, file:line) and leaves specs and source untouched. Agents fix the cause and recompile; they never edit the report.
+verification: the working tree is unchanged by a failed compile apart from VIOLATIONS.md
+```

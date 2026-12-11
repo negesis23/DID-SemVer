@@ -1,0 +1,28 @@
+# System Governance Architecture
+
+> Auto-generated at `{{ now }}` | Profile: `{{ profile }}` | Version: `v{{ short_version }}` (`{{ full_vector }}`)
+
+{% if human_narrative %}> {{ human_narrative }}
+
+{% endif %}- **Tier 1 (`01_META_KERNEL`)**: {{ k1_count }} rules
+- **Tier 2 (`02_ARCH_INVARIANTS`)**: {{ k2_count }} rules
+- **Tier 3 (`03_DOMAIN_TOPOLOGY`)**: {{ k3_count }} rules across {{ features_count }} features
+- **Dependency Edges**: {{ dep_edges }}
+
+```mermaid
+flowchart LR
+  K1[01_META_KERNEL] --> K2[02_ARCH_INVARIANTS]
+{% for f in feature_nodes %}  K2 --> {{ f.slug }}["{{ f.name }} ({{ f.stage }})"]
+{% endfor %}{% for edge in dep_links %}  {{ edge.from_slug }} -.->|"{{ edge.label }}"| {{ edge.to_slug }}
+{% endfor %}```
+
+{% if feature_nodes %}## Feature Topology & Stage Status
+
+| Feature | Stage | Rules | Bound Files | Checklist |
+| --- | --- | --- | --- | --- |
+{% for f in feature_nodes %}| `{{ f.name }}` | `{{ f.stage }}` | {{ f.rules_count }} | {{ f.files_count }} | {{ f.checks_done }}/{{ f.checks_total }} |
+{% endfor %}
+{% endif %}{% if risk_entries %}## Potential Risk Register
+
+{% for item in risk_entries %}{{ item }}
+{% endfor %}{% endif %}

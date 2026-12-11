@@ -1,0 +1,22 @@
+---
+module: {{ sop_id }}
+version_weight: PATCH
+enforcement_stage: 0x03-BET
+semantic_label: chore
+---
+
+# {{ sop_id }}: {{ title }} ({{ today }})
+
+## [RULE: {{ sop_id }}] {{ title }}
+```yaml didsemver
+{{ yaml_str }}
+```
+
+### Trigger
+{{ trigger }}
+
+### Procedure
+{% for st in steps %}{{ loop.index }}. {{ st }}
+{% endfor %}
+### Rollback
+{{ rollback }}

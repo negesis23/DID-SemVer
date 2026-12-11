@@ -1,0 +1,8 @@
+# Enterprise Code Ownership Rules
+*                           @didsemver/maintainers
+/src/didsemver/domain/      @didsemver/core-engineers
+/src/didsemver/adapters/security/ @didsemver/security-team
+/docs/                      @didsemver/docs-maintainers
+/docs/05-governance/adr/    @didsemver/core-engineers @didsemver/docs-maintainers
+/mkdocs.yml                 @didsemver/docs-maintainers
+/.vale.ini                  @didsemver/docs-maintainers

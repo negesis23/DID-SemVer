@@ -1,0 +1,17 @@
+# {{ project_name }}
+
+> DID-SemVer `v{{ short_version }}` (`{{ gov_digest }}`) | Profile: `{{ profile }}` | Stage: `{{ stage_value }}`
+
+## Governance & Documentation
+- [Architecture](docs/ARCHITECTURE.md): System topology and rule graph
+- [Interface Reference](docs/INTERFACE_REFERENCE.md): Feature contracts
+- [Architectural Invariants](docs/ARCH_INVARIANTS.md): Active K2 veto rules & ADRs
+- [Lean Anchor Index](.agent-gov/LEAN_INDEX.md): Compact state anchor
+- [Agent Card](.well-known/agent.json): Capabilities, MCP tools & Ed25519 fingerprint
+
+## Features ({{ features_count }})
+{% for f in features %}- `{{ f }}`: `.agent-gov/03_DOMAIN_TOPOLOGY/{{ f }}/SPECS.md`
+{% endfor %}
+## Active K2 Invariants & ADRs ({{ k2_count }})
+{% for r in k2_items %}- `{{ r.rule_id }}` ({{ r.module }}): {{ r.summary }}
+{% endfor %}

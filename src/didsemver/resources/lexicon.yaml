@@ -1,0 +1,180 @@
+version: 1
+en:
+  stages:
+    0x00-DRF:
+      - "Initial architectural draft"
+      - "Early specification baseline"
+      - "Exploratory design draft"
+      - "Foundational governance draft"
+    0x01-PRT:
+      - "Functional prototype"
+      - "Code-bound prototype"
+      - "Initial working implementation"
+      - "Early executable prototype"
+    0x02-ALP:
+      - "Security-audited alpha build"
+      - "Invariant-verified alpha milestone"
+      - "Hardened alpha release"
+      - "AST-audited alpha candidate"
+    0x03-BET:
+      - "Test-verified beta candidate"
+      - "Automated-suite verified beta release"
+      - "Integration-hardened beta build"
+      - "Gate-validated beta milestone"
+    0x04-RCD:
+      - "Consensus-approved release candidate"
+      - "Multi-agent verified release candidate"
+      - "Production-ready release candidate"
+      - "Pre-release governance candidate"
+    0x05-PRD:
+      - "Production-immutable release"
+      - "Cryptographically sealed production release"
+      - "Production-locked governance release"
+      - "Enterprise production release"
+  semantic_verbs:
+    feat:
+      - "introduces new feature capabilities"
+      - "delivers new functional capabilities"
+      - "adds new governed capabilities"
+    fix:
+      - "resolves defects and stabilizes behavior"
+      - "delivers targeted bug fixes and reliability improvements"
+      - "remediates identified issues"
+    sec:
+      - "strengthens security controls and invariant enforcement"
+      - "delivers critical security hardening"
+      - "enforces enhanced security boundaries"
+    perf:
+      - "optimizes runtime performance and resource efficiency"
+      - "delivers throughput and latency improvements"
+    refactor:
+      - "refactors internal architecture while preserving contract compatibility"
+      - "restructures implementation modules cleanly"
+    test:
+      - "expands automated test coverage and verification evidence"
+      - "strengthens regression and contract test suites"
+    docs:
+      - "updates technical documentation and governance specifications"
+      - "synchronizes architecture and interface documentation"
+    build:
+      - "updates build pipeline and packaging configuration"
+    ci:
+      - "refines continuous integration and automated gate workflows"
+    chore:
+      - "performs routine maintenance and repository hygiene"
+    revert:
+      - "reverts prior changes to restore a verified baseline"
+    style:
+      - "standardizes formatting and code style without behavioral change"
+    release:
+      - "finalizes governed release packaging and metadata"
+    breaking:
+      - "introduces breaking contract changes"
+      - "establishes a new major baseline"
+    default:
+      - "updates governed software artifacts"
+  connectors:
+    and: "and"
+    additional_singular: "1 additional specification"
+    additional_plural: "{count} additional specifications"
+    additional_invariant_singular: "1 additional invariant"
+    additional_invariant_plural: "{count} additional invariants"
+  phrases:
+    breaking_clause: "with breaking API/contract changes superseding prior compatibility"
+    compat_clause: "while maintaining backward compatibility"
+    across_features: "across {features}"
+    delivering_specs: "delivering {specs}"
+    enforcing_invariants: "while enforcing {invariants}"
+    no_explicit_invariants: "without explicit K1/K2 overrides"
+    provenance_prefix: "Developed"
+    ticket_clause: "under ticket {tickets}"
+    branch_clause: "on branch {branches}"
+    commit_clause: "(commit {commits})"
+    kernel_clause: "operating under Meta-Kernel v{k1} and Architectural Invariants v{k2}"
+    evidence_clause: "backed by {count} verified execution check(s)"
+    merkle_clause: "and cryptographically sealed via AST/Spec Merkle proof {proof}"
+    concise_template: "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}, sealed via Merkle proof {proof}."
+    narrative_template: "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}. {provenance_sentence}{governance_sentence}"
+
+id:
+  stages:
+    0x00-DRF:
+      - "Draf arsitektur awal"
+      - "Baseline spesifikasi awal"
+      - "Draf rancangan awal"
+    0x01-PRT:
+      - "Prototipe fungsional"
+      - "Implementasi awal terikat kode"
+      - "Prototipe kerja awal"
+    0x02-ALP:
+      - "Rilis alpha teraudit keamanan"
+      - "Milestone alpha terverifikasi invariant"
+      - "Rilis alpha teruji AST"
+    0x03-BET:
+      - "Kandidat beta terverifikasi pengujian"
+      - "Rilis beta tervalidasi suite otomatis"
+      - "Build beta teruji integrasi"
+    0x04-RCD:
+      - "Kandidat rilis disetujui konsensus"
+      - "Kandidat rilis terverifikasi multi-agen"
+      - "Kandidat rilis siap produksi"
+    0x05-PRD:
+      - "Rilis produksi final yang terkunci"
+      - "Rilis produksi tersegel kriptografi"
+      - "Rilis produksi enterprise"
+  semantic_verbs:
+    feat:
+      - "menghadirkan kapabilitas fitur baru"
+      - "menambahkan fungsionalitas baru"
+    fix:
+      - "memperbaiki bug dan menstabilkan perilaku sistem"
+      - "menyelesaikan kendala keandalan"
+    sec:
+      - "memperkuat kontrol keamanan dan penegakan invariant"
+      - "menghadirkan penguatan keamanan"
+    perf:
+      - "mengoptimalkan performa dan efisiensi sumber daya"
+    refactor:
+      - "merestrukturisasi arsitektur internal tanpa memutus kontrak"
+    test:
+      - "memperluas cakupan pengujian otomatis"
+    docs:
+      - "memperbarui dokumentasi teknis dan spesifikasi tata kelola"
+    build:
+      - "memperbarui konfigurasi build dan pemaketan"
+    ci:
+      - "menyempurnakan alur integrasi berkelanjutan"
+    chore:
+      - "melakukan pemeliharaan rutin repositori"
+    revert:
+      - "mengembalikan perubahan ke baseline terverifikasi"
+    style:
+      - "menyeragamkan gaya kode tanpa mengubah perilaku"
+    release:
+      - "menyelesaikan pemaketan rilis tata kelola"
+    breaking:
+      - "membawa perubahan kontrak yang memutus kompatibilitas lama"
+    default:
+      - "memperbarui artefak perangkat lunak terkelola"
+  connectors:
+    and: "dan"
+    additional_singular: "1 spesifikasi tambahan"
+    additional_plural: "{count} spesifikasi tambahan"
+    additional_invariant_singular: "1 invariant tambahan"
+    additional_invariant_plural: "{count} invariant tambahan"
+  phrases:
+    breaking_clause: "dengan perubahan API/kontrak yang memutus kompatibilitas sebelumnya"
+    compat_clause: "tanpa merusak kompatibilitas sebelumnya"
+    across_features: "pada {features}"
+    delivering_specs: "mengikat {specs}"
+    enforcing_invariants: "serta menegakkan {invariants}"
+    no_explicit_invariants: "tanpa aturan K1/K2 tambahan"
+    provenance_prefix: "Dikembangkan"
+    ticket_clause: "untuk tiket {tickets}"
+    branch_clause: "pada branch {branches}"
+    commit_clause: "(commit {commits})"
+    kernel_clause: "berjalan di bawah Meta-Kernel v{k1} dan Invariant Arsitektur v{k2}"
+    evidence_clause: "didukung {count} bukti eksekusi terverifikasi"
+    merkle_clause: "dan disegel secara kriptografis melalui Merkle proof {proof}"
+    concise_template: "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}, disegel dengan Merkle proof {proof}."
+    narrative_template: "{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}. {provenance_sentence}{governance_sentence}"

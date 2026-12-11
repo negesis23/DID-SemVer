@@ -1,0 +1,37 @@
+# Profile registry. Pure data: add a profile here, never in code.
+generic:
+  required_files: [SPECS.md, CONTRACT.md, EDGE_CASES.md, VERIFICATION_MATRIX.md]
+  contract_file: CONTRACT.md
+  extra_invariants: []
+web-api:
+  required_files: [SPECS.md, API_CONTRACT.md, EDGE_CASES.md, VERIFICATION_MATRIX.md]
+  contract_file: API_CONTRACT.md
+  extra_invariants: [SEC_ZERO_TRUST.md, NET_RESILIENCE.md]
+frontend:
+  required_files: [SPECS.md, DESIGN.md, TASKS.md, EDGE_CASES.md, VERIFICATION_MATRIX.md]
+  contract_file: DESIGN.md
+  extra_invariants: [INV_DESIGN_TOKENS.md]
+fullstack:
+  required_files: [SPECS.md, API_CONTRACT.md, DESIGN.md, TASKS.md, EDGE_CASES.md, VERIFICATION_MATRIX.md]
+  contract_file: API_CONTRACT.md
+  extra_invariants: [SEC_ZERO_TRUST.md, INV_DESIGN_TOKENS.md]
+systems:
+  required_files: [SPECS.md, CONTRACT.md, EDGE_CASES.md, VERIFICATION_MATRIX.md]
+  contract_file: CONTRACT.md
+  extra_invariants: []
+ml-ai:
+  required_files: [SPECS.md, DATA_CONTRACT.md, EVAL_MATRIX.md, EDGE_CASES.md]
+  contract_file: DATA_CONTRACT.md
+  extra_invariants: []
+game:
+  required_files: [SPECS.md, STATE_MACHINE.md, TICK_BUDGET.md, VERIFICATION_MATRIX.md]
+  contract_file: STATE_MACHINE.md
+  extra_invariants: []
+embedded:
+  required_files: [SPECS.md, HARDWARE_CONTRACT.md, TIMING_BUDGET.md, VERIFICATION_MATRIX.md]
+  contract_file: HARDWARE_CONTRACT.md
+  extra_invariants: []
+cli:
+  required_files: [SPECS.md, CLI_CONTRACT.md, EDGE_CASES.md, VERIFICATION_MATRIX.md]
+  contract_file: CLI_CONTRACT.md
+  extra_invariants: []

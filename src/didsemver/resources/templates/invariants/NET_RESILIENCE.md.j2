@@ -1,0 +1,19 @@
+---
+module: NET_RESILIENCE
+version_weight: MAJOR
+enforcement_stage: 0x02-ALP
+semantic_label: perf
+---
+
+# NET-01: Idempotency
+
+## [RULE: NET-01.8] Mandatory Idempotency Key on Mutations
+```yaml didsemver
+target: POST, PUT and PATCH endpoints in API_CONTRACT.md
+constraint: Mutating requests must declare X-Idempotency-Key.
+require:
+  - when_term: POST
+    then_term: X-Idempotency-Key
+    files: [API_CONTRACT.md]
+verification: concurrent replay tests produce exactly one side effect
+```

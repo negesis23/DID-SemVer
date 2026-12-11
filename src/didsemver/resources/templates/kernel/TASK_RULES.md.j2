@@ -1,0 +1,22 @@
+---
+module: TASK_RULES
+version_weight: MINOR
+enforcement_stage: 0x01-PRT
+semantic_label: feat
+---
+
+# TSK-01: Task Classification and Isolation
+
+## [RULE: TSK-01.1] Task Typing and Branch Isolation
+```yaml didsemver
+target: "all tasks in 03_DOMAIN_TOPOLOGY/FEAT_* and git branches"
+constraint: "Classify every task with a Conventional Commits type and isolate work on `<type>/<short-kebab>` branches or git worktrees."
+verification: "`didsemver swarm --worktree` validates isolated execution"
+```
+
+## [RULE: TSK-01.2] Conventional Commits 1.0.0
+```yaml didsemver
+target: "every git commit (commit-msg hook)"
+constraint: "Headers match `<type>(<scope>)!: <imperative summary>`, at most 72 characters, no trailing period."
+verification: "the commit-msg hook rejects non-conforming messages"
+```

@@ -1,0 +1,94 @@
+site_name: didsemver Documentation
+site_url: https://didsemver.dev
+repo_url: https://github.com/didsemver/didsemver
+edit_uri: edit/main/docs/
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: [docs, .]
+      auto_append: [docs/includes/abbreviations.md]
+  - attr_list
+  - md_in_html
+
+plugins:
+  - search
+  - mike:
+      alias_type: symlink
+      canonical_version: latest
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            show_root_heading: true
+            docstring_style: google
+            merge_init_into_class: true
+
+nav:
+  - Home: index.md
+  - Tutorials:
+      - 01. Greenfield Setup: 01-tutorials/01-greenfield-setup.md
+      - 02. Brownfield Adoption: 01-tutorials/02-brownfield-adoption.md
+  - Guides:
+      - 02-guides/index.md
+      - CI/CD Quality Gates: 02-guides/ci-cd-gates.md
+      - Custom Security & Analysis Rules: 02-guides/custom-security-and-analysis-rules.md
+      - MCP & Multi-CLI Plugins: 02-guides/mcp-and-plugins.md
+      - Narrator & Lexicon Customization: 02-guides/narrator-and-lexicon.md
+      - Swarm, Leases & Watchdog: 02-guides/swarm-and-worktrees.md
+      - Sovereign Git & Conventional Releases: 02-guides/sovereign-git-releases.md
+  - Reference:
+      - CLI Commands:
+          - 03-reference/cli/index.md
+          - Governance: 03-reference/cli/governance.md
+          - Lifecycle & Specs: 03-reference/cli/lifecycle.md
+          - Adopt & Swarm: 03-reference/cli/adopt-swarm.md
+          - Git & System: 03-reference/cli/git-and-system.md
+      - MCP Tools: 03-reference/mcp-tools.md
+      - Configuration & Profiles: 03-reference/configuration.md
+      - Lexicon Schema: 03-reference/lexicon-schema.md
+      - Exit Codes & Violations: 03-reference/exit-codes.md
+  - Explanation:
+      - Hexagonal Architecture: 04-explanation/hexagonal-architecture.md
+      - Dual-Layer DID-SemVer: 04-explanation/dual-layer-semver.md
+      - Stage Lifecycle & Gates: 04-explanation/stage-lifecycle-and-gates.md
+      - Universal AST & Configurable Gates: 04-explanation/universal-ast-and-gates.md
+      - Deterministic NLG Narrator: 04-explanation/deterministic-nlg-narrator.md
+  - Governance:
+      - ADRs:
+          - ADR-001 Hexagonal src/ Architecture: 05-governance/adr/ADR-001-hexagonal-src-architecture.md
+          - ADR-002 Deterministic NLG Narrator: 05-governance/adr/ADR-002-deterministic-nlg-narrator.md
+          - ADR-003 Extensible Config & Jinja2 Templates: 05-governance/adr/ADR-003-extensible-config-and-j2-templates.md
+      - RFCs:
+          - RFC-001 Universal Language Detector: 05-governance/rfc/RFC-001-universal-language-detector.md
+      - Runbooks:
+          - SOP-001 Circuit Breaker Recovery: 05-governance/runbooks/SOP-001-circuit-breaker-recovery.md
+          - SOP-002 Key Rotation & Recovery: 05-governance/runbooks/SOP-002-key-rotation-and-recovery.md

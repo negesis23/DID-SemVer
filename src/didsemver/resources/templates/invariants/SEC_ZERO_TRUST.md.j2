@@ -1,0 +1,20 @@
+---
+module: SEC_ZERO_TRUST
+version_weight: MAJOR
+enforcement_stage: 0x02-ALP
+semantic_label: sec
+---
+
+# SEC-04: Cryptographic and Token Invariants
+
+## [RULE: SEC-04.2] Asymmetric Signature Mandate
+```yaml didsemver
+target: API_CONTRACT.md
+constraint: Session tokens are signed with Ed25519 or ES256. HS256, RS256, SHA-1 and MD5 are hard blockers.
+forbid:
+  - kind: term
+    scope: spec
+    files: [API_CONTRACT.md]
+    values: [HS256, RS256, SHA-1, SHA1, MD5]
+verification: a negative JWT test returns HTTP 401
+```

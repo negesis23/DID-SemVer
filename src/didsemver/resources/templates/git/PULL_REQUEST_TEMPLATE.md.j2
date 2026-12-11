@@ -1,0 +1,16 @@
+## DID-SemVer Pull Request
+- **Short Version**: `{{ short_version }}`
+- **Full Vector**: `{{ full_vector }}`
+- **Merkle AST**: `{{ merkle_root }}`
+- **Gatekeeper**: {{ 'PASSED' if gatekeeper_passed else 'BLOCKED' }} ({{ gatekeeper_reason }})
+
+{% if affected_features %}### Affected Features (Blast Radius)
+{% for af in affected_features %}- `{{ af.feature }}` (Stage: `{{ af.stage }}`, Rules: {{ af.rules_count }})
+{% endfor %}
+{% endif %}{% if evidence %}### Latest Verification Evidence
+{% for ev in evidence %}- `{{ ev.cmd }}` -> exit `{{ ev.exit_code }}` ({{ ev.duration_ms }} ms, sha256 `{{ ev.output_sha256[:12] }}`)
+{% endfor %}
+{% endif %}### Gatekeeper Checklist
+- [ ] `didsemver validate --strict` passes
+- [ ] `didsemver swarm --worktree` passed 3/3 consensus
+- [ ] `CHANGELOG.md` and `docs/` synced

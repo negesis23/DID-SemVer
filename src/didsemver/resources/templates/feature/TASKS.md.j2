@@ -1,0 +1,16 @@
+---
+module: {{ feature }}_TASKS
+version_weight: PATCH
+enforcement_stage: 0x04-RCD
+semantic_label: chore
+---
+
+# {{ feature }} — Phased Implementation Tasks
+
+> Subagents execute and check off (`- [x]`) each phase in order before `0x04-RCD` release.
+
+## Phased Execution Plan
+- [ ] **TASK-01**: Define interfaces, contracts, and EARS requirements for `{{ feature }}`
+- [ ] **TASK-02**: Implement production code in `impl.files` and bind symbols (`0x01-PRT`)
+- [ ] **TASK-03**: Write real assertions in `impl.tests` covering EARS edge cases (`0x02-ALP`)
+- [ ] **TASK-04**: Run `verify.cmd` with exit 0 and complete 3/3 consensus receipts (`0x03-BET` -> `0x04-RCD`)

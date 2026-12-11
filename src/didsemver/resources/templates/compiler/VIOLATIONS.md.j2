@@ -1,0 +1,5 @@
+# DID-SemVer Gatekeeper Violations ({{ gatekeeper_reason }})
+
+{% for v in violations %}- **[{{ v.gate }}] `{{ v.code }}`** (`{{ v.rule_id or 'GLOBAL' }}`) `{{ v.source_file }}:{{ v.line_no }}` — {{ v.message }}
+  - **Remediation**: {{ v.remediation }}
+{% endfor %}

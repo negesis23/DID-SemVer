@@ -1,0 +1,24 @@
+## [{{ short_version }}] - {{ date }}
+> **Governance Vector**: `{{ full_vector }}` | **Digest**: `{{ digest }}`
+
+{% if human_narrative %}{{ human_narrative }}
+
+{% endif %}{% if breaking %}### Breaking Changes
+{% for l in breaking %}{{ l }}
+{% endfor %}
+{% endif %}{% if added %}### Added
+{% for l in added %}{{ l }}
+{% endfor %}
+{% endif %}{% if fixed %}### Fixed
+{% for l in fixed %}{{ l }}
+{% endfor %}
+{% endif %}{% if security %}### Security
+{% for l in security %}{{ l }}
+{% endfor %}
+{% endif %}{% if changed %}### Changed
+{% for l in changed %}{{ l }}
+{% endfor %}
+{% endif %}{% if receipts %}### Verified Subagent Receipts
+{% for rc in receipts %}- `{{ rc.subagent_id }}` ({{ rc.feature }} / `{{ rc.role }}`): `{{ rc.status }}`
+{% endfor %}
+{% endif %}

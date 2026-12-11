@@ -1,0 +1,19 @@
+---
+module: {{ feature }}_EDGE_CASES
+version_weight: PATCH
+enforcement_stage: 0x02-ALP
+semantic_label: fix
+---
+
+# {{ feature }} — Edge Cases & Failure Modes
+
+## [RULE: {{ prefix }}-03.1] Boundary & Failure Resilience
+```yaml didsemver
+target: "{{ feature }} error handling"
+depends: {{ contract_depends_list }}
+ears:
+  - "WHEN {{ feature }} receives malformed input or times out THEN THE SYSTEM SHALL fail closed with a structured error"
+constraint: "Handle malformed inputs, timeouts, and fail-closed states deterministically."
+verification: "Negative and boundary test cases pass without unhandled exceptions."
+citation_tag: "K3:{{ prefix }}-03.1"
+```

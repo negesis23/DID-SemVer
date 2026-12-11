@@ -1,0 +1,15 @@
+---
+module: ONTOLOGY_MAP
+version_weight: MAJOR
+enforcement_stage: 0x00-DRF
+semantic_label: chore
+---
+
+# ONT-01: Precedence Algebra
+
+## [RULE: ONT-01.1] Strict 3-Tier Precedence
+```yaml didsemver
+target: 01_META_KERNEL, 02_ARCH_INVARIANTS, 03_DOMAIN_TOPOLOGY
+constraint: Precedence is absolute - 01_META_KERNEL (runtime) > 02_ARCH_INVARIANTS (veto) > 03_DOMAIN_TOPOLOGY (feature). Conflicts resolve in favour of the higher tier.
+verification: conflicts are resolved by the compiler, never by an agent
+```

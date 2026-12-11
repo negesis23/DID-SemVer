@@ -1,0 +1,17 @@
+---
+module: {{ feature }}_VERIFICATION_MATRIX
+version_weight: MINOR
+enforcement_stage: 0x03-BET
+semantic_label: test
+---
+
+# {{ feature }} — Verification Matrix
+
+## [RULE: {{ prefix }}-04.1] Automated Proof-of-Execution
+```yaml didsemver
+target: "{{ feature }} test suite"
+depends: {{ contract_depends_list }}
+constraint: "Every {{ feature }} rule must be backed by real assertions and deterministic execution."
+verification: "didsemver compile --stage 0x03-BET --strict passes with exit 0."
+citation_tag: "K3:{{ prefix }}-04.1"
+```

@@ -1,0 +1,11 @@
+# DID-SemVer Brownfield Legacy Debt Quarantine
+
+> Generated at `{{ now }}` | Profile: `{{ detected_profile }}` | Findings: {{ legacy_debt_count }}
+
+These pre-existing findings were quarantined during `didsemver adopt` so daily releases are not blocked at `0x00-DRF`.
+
+{% if not legacy_debt %}- No legacy stubs, markers, or secret leaks detected.
+{% else %}| Feature | File | Line | Code | Message |
+| :--- | :--- | :--- | :--- | :--- |
+{% for item in legacy_debt %}| `{{ item.feature }}` | `{{ item.file }}` | `{{ item.line }}` | `{{ item.code }}` | {{ item.safe_message }} |
+{% endfor %}{% endif %}

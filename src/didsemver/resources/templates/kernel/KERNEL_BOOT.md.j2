@@ -1,0 +1,15 @@
+---
+module: KERNEL_BOOT
+version_weight: MAJOR
+enforcement_stage: 0x00-DRF
+semantic_label: chore
+---
+
+# KRN-01: Sovereign Kernel Boot
+
+## [RULE: KRN-01.1] Evidence-First Execution
+```yaml didsemver
+target: "every agent session"
+constraint: "An agent may only report a feature as done after `didsemver compile --strict` exits 0. Specs without real code, stubs, and tests without assertions are rejected by the compiler."
+verification: "`didsemver compile --strict` exits 0"
+```

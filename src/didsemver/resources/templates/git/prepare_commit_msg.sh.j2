@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+if [ -z "$(grep -v '^#' "$1" | tr -d '[:space:]')" ]; then
+  SYNTH_HEADER="$({{ cli_str }} git commit --dry-run --root . 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('message','').splitlines()[0] if d.get('ok') else '')" 2>/dev/null)"
+  if [ -n "$SYNTH_HEADER" ]; then
+    printf '%s\n\n' "$SYNTH_HEADER" | cat - "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+  elif [ -f .gitmessage ]; then
+    cat .gitmessage >> "$1"
+  fi
+fi

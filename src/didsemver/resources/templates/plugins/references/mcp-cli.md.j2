@@ -1,0 +1,24 @@
+# DID-SemVer v0.1.0 — Complete MCP & CLI Reference
+
+## 1. Stage-Gate Policy Matrix (`0x00-DRF` -> `0x05-PRD`)
+- `0x00-DRF`: Valid `yaml didsemver` specs, unique rule IDs, Ed25519 `MANIFEST.lock` & hash-chained `LEDGER.jsonl`.
+- `0x01-PRT`: `impl.files` & `impl.tests` exist on disk, zero stubs, `impl.symbols` verified in AST/Lexer, source Merkle delta changed since `add-feature`.
+- `0x02-ALP`: `K2` `forbid` rules (`secrets`, `eval`, `exec`, `os.system`, `md5`, `sha1`, `yaml.load`) pass on comment-stripped source; tests contain real assertions.
+- `0x03-BET`: `verify.cmd` starts with an allowed binary (`python3`, `pytest`, `node`, `npm`, `npx`, `bun`, `deno`, `go`, `cargo`, `vitest`, `jest`, `ruff`, `mypy`, etc.), has NO shell metacharacters (`&&`, `;`, `|`, `>`), and exits `0`.
+- `0x04-RCD` / `0x05-PRD`: 100% checkboxes `[x]` in `SPECS.md`/`TASKS.md`, and 3/3 Ed25519-signed `COMPLETED` subagent receipts (`feature-implementer`, `verifier`, `security-auditor`).
+
+## 2. Complete MCP Tool Catalog (30 Tools — Zero Manual Edits)
+- **Discovery & Diagnostics**: `didsemver_scan`, `didsemver_validate`, `didsemver_diff`, `didsemver_doctor`, `didsemver_verify_integrity`, `didsemver_resolve`, `didsemver_blast_radius`, `didsemver_list_features`, `didsemver_narrate`.
+- **Zero-Edit Authoring**: `didsemver_add_prd`, `didsemver_add_rfc`, `didsemver_add_sop`, `didsemver_add_adr`, `didsemver_add_feature` (supports `files`, `tests`, `symbols`, `verify_cmd`, `constraint`, `ears`, `potential_risk`), `didsemver_update_feature_spec`, `didsemver_add_rule`, `didsemver_check_tasks`, `didsemver_deprecate_feature`, `didsemver_remove_feature`.
+- **Compilation, Pipeline & Recovery**: `didsemver_compile_bump`, `didsemver_promote_pipeline`, `didsemver_demote`, `didsemver_generate_docs`.
+- **Swarm, Leases, Learning & Hooks**: `didsemver_adopt`, `didsemver_dispatch_subagent`, `didsemver_lease`, `didsemver_learn_invariant`, `didsemver_capture_memory`, `didsemver_telemetry_tail`, `didsemver_hook_gate`.
+
+## 3. Exact CLI Commands (`{{ cli_str }} ...`)
+- `init --root . --profile generic` | `validate --root . --stage 0x02-ALP --strict --json` | `status --root .`
+- `compile --root . --stage 0x03-BET --strict --json` | `promote 0x03-BET --root .` | `demote 0x03-BET --reason "..." --root .`
+- `add-feature <NAME> --root .` | `list-features --root .` | `deprecate-feature <NAME>` | `remove-feature <NAME>`
+- `add-prd` / `add-adr` / `add-rfc` / `add-sop` / `add-rule`
+- `adopt --root . --agents` | `swarm --root . --worktree` | `dispatch --root . --feature FEAT_X --role verifier`
+- `git release --root . --stage 0x05-PRD` | `docs --root .` | `changelog --root .` | `index --root .`
+- `verify --root . --json` | `doctor --root . --fix` | `diff --root .` | `blast-radius <RULE_ID> --root .` | `resolve <query> --root .`
+- `lease list|acquire|release` | `watchdog status|reset` | `learn --id LRN-10 ...` | `plugin all --root .` | `mcp --root .` | `tui --root .`

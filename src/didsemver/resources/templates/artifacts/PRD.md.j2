@@ -1,0 +1,23 @@
+---
+module: {{ rule_id }}
+version_weight: MINOR
+enforcement_stage: 0x00-DRF
+semantic_label: feat
+---
+
+# PRD: {{ title }} ({{ today }})
+
+## [RULE: {{ rule_id }}] Product Requirements & Success Criteria
+```yaml didsemver
+{{ yaml_str }}
+```
+
+### Problem Statement
+{{ problem }}
+
+### Target Users
+{{ users }}
+
+### Success Metrics
+{% for m in metrics %}- {{ m }}
+{% endfor %}
