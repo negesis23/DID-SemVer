@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from didsemver.entrypoints.tui.framebuffer.ansi_palette import RGB
+
+
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.framebuffer.canvas2_d import Canvas2D
 
 
 class Canvas2DToAnsiMixin:
     """Behaviour mixin: `Canvas2D.to_ansi`."""
 
-    def to_ansi(self) -> str:
+    def to_ansi(self: Canvas2D) -> str:
         out: list[str] = ["\x1b[H"]
         lfg: RGB | None = None
         lbg: RGB | None = None

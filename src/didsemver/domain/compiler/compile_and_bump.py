@@ -7,7 +7,7 @@ from pathlib import Path
 from didsemver.adapters.analysis.scanner import _git_head_short, scan_governance
 from didsemver.adapters.security.signing import sign_text
 from didsemver.adapters.telemetry.ledger import append_ledger_entry, record_telemetry
-from didsemver.application.doc_generator import write_agent_card
+from didsemver.application.doc_generator.write_agent_card import write_agent_card
 from didsemver.domain.compiler.commits_since_last_tag import _commits_since_last_tag
 from didsemver.domain.compiler.write_violations_report import _write_violations_report
 from didsemver.domain.conventional import compute_semver_bump_from_commits

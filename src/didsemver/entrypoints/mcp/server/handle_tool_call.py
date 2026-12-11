@@ -5,7 +5,7 @@ from typing import Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
 from didsemver.adapters.telemetry.ledger import capture_memory, tail_telemetry, verify_chain
-from didsemver.application.adopter import adopt_project
+from didsemver.application.adopter.adopt_project import adopt_project
 from didsemver.application.diagnostics import compute_blast_radius, diff_governance, doctor_governance
 from didsemver.application.generator import (
     add_adr,

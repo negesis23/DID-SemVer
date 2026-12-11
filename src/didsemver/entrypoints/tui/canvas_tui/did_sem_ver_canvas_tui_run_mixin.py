@@ -4,14 +4,19 @@ import os
 import re
 import select
 import sys
+from typing import TYPE_CHECKING
 
 from didsemver.domain.compiler import compile_and_bump
+
+
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.canvas_tui.did_sem_ver_canvas_tui import DidSemVerCanvasTUI
 
 
 class DidSemVerCanvasTUIRunMixin:
     """Behaviour mixin: `DidSemVerCanvasTUI.run`."""
 
-    def run(self) -> None:
+    def run(self: DidSemVerCanvasTUI) -> None:
         if not sys.stdin.isatty():
             frame, _ = self.render_frame(120, 34)
             sys.stdout.write(frame + "\x1b[0m\n")

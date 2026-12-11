@@ -30,7 +30,8 @@ class DidSemVerCanvasTUI(
     def __init__(self, project_root: Path) -> None:
         self.project_root = project_root
         self.snap: GovernanceSnapshot = scan_governance(project_root)
-        self.tab, self.cam_x, self.cam_y, self.selected_id = "dag", -2, -4, None
+        self.tab, self.cam_x, self.cam_y = "dag", -2, -4
+        self.selected_id: str | None = None
         self.status_msg = "Drag to pan · Tap/Click nodes · [C] Compile · [Q] Quit"
         self._dragging = self._drag_moved = False
         self._drag_last_x = self._drag_last_y = 0

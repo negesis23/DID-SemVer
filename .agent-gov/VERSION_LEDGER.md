@@ -205,3 +205,13 @@
 - **Profile**: `generic`
 - **Merkle**: `2669ceb81e89fc774eedc9a7052bccd299c4f9401ab280379044860b10d94483`
 - **KeyID**: `6af3d19d5ee2f216`
+
+## `1.0.24-draft.e89a32` (`e89a32`)
+> Initial architectural draft v1.0.24-draft.e89a32 adds new governed capabilities while maintaining backward compatibility, sealed via Merkle proof 0b09e815.
+
+- **Vector**: `0x00-DRF.1-1.1.1.0.24+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~0b09e815`
+- **Bump**: `PATCH`
+- **Timestamp**: `2026-12-11T14:57:13.310106+00:00`
+- **Profile**: `generic`
+- **Merkle**: `0b09e815d2f2b3ab2ddd7272881da5df301e39428a7933582b3abf1f5f6fb8cd`
+- **KeyID**: `6af3d19d5ee2f216`

@@ -27,7 +27,9 @@ def run_consensus_swarm(
     roles, fn = [
         "feature-implementer", "security-auditor", "verifier",
     ], run_worktree_isolated_subagent if use_worktree else run_isolated_subagent
-    all_receipts, passed, blocked = [], [], []
+    all_receipts: list[Any] = []
+    passed: list[str] = []
+    blocked: list[str] = []
     log_swarm_event(
         project_root,
         "START",

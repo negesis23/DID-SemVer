@@ -52,7 +52,8 @@ def update_feature_spec(
         data = yaml.safe_load(m.group(3)) or {}
         if not isinstance(data, dict):
             data = {}
-        impl = data.get("impl") if isinstance(data.get("impl"), dict) else {}
+        raw_impl = data.get("impl")
+        impl: dict[str, Any] = raw_impl if isinstance(raw_impl, dict) else {}
         if files is not None:
             impl["files"] = list(files)
         if tests is not None:
@@ -62,7 +63,8 @@ def update_feature_spec(
         if any(x is not None for x in (files, tests, symbols)):
             data["impl"] = impl
         if verify_cmd is not None:
-            ver = data.get("verify") if isinstance(data.get("verify"), dict) else {}
+            raw_ver = data.get("verify")
+            ver: dict[str, Any] = raw_ver if isinstance(raw_ver, dict) else {}
             ver["cmd"] = verify_cmd
             data["verify"] = ver
         if constraint is not None:

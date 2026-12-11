@@ -13,7 +13,7 @@ class DidSemVerParseMixin:
     """Behaviour mixin: `DidSemVer.parse`."""
 
     @classmethod
-    def parse(cls, raw: str) -> DidSemVer:
+    def parse(cls: type[DidSemVer], raw: str) -> DidSemVer:
         pat = re.compile(
             r"^(0x0[0-5]-[A-Z]{3})\.(\d+)-(\d+)\.(\d+)\.(\d+)\.(\d+)\.(\d+)"
             r"\+([a-z]+)(!)?@\[K1:([^|\]]*)\|K2:([^|\]]*)\|K3:([^|\]]*)\|"

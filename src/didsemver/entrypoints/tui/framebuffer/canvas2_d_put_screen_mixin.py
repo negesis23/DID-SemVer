@@ -1,13 +1,19 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from didsemver.entrypoints.tui.framebuffer.ansi_palette import BG_HEADER, FG_TEXT, RGB
+
+
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.framebuffer.canvas2_d import Canvas2D
 
 
 class Canvas2DPutScreenMixin:
     """Behaviour mixin: `Canvas2D.put_screen`."""
 
     def put_screen(
-        self,
+        self: Canvas2D,
         sx: int,
         sy: int,
         ch: str,

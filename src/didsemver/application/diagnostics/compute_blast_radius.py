@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from collections import deque
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from didsemver.adapters.analysis.scanner import scan_governance
+
+if TYPE_CHECKING:
+    from didsemver.domain.models import RuleNode
 
 
 def compute_blast_radius(project_root: Path, rule_id: str) -> dict[str, Any]:
@@ -26,7 +29,7 @@ def compute_blast_radius(project_root: Path, rule_id: str) -> dict[str, Any]:
         if cur in visited or cur == tid:
             continue
         visited.add(cur)
-        node = snap.rules.get(cur)
+        node: RuleNode | None = snap.rules.get(cur)
         risks = [r.model_dump() for r in node.spec.normalized_risks()] if node else []
         impacted.append({
             "rule_id": cur,

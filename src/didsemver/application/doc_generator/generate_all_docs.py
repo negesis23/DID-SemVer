@@ -112,7 +112,7 @@ def generate_all_docs(project_root: Path, receipts: list[dict[str, Any]] | None 
             for cn in contract_names
             if (fdir / cn).exists()
         ]
-        f_rules = [
+        feat_rule_specs = [
             {
                 "rule_id": r.rule_id,
                 "title": r.title,
@@ -131,7 +131,7 @@ def generate_all_docs(project_root: Path, receipts: list[dict[str, Any]] | None 
             for r in k3
             if r.feature == feat
         ]
-        feature_sections.append({"feature": feat, "rules": f_rules, "contracts": contracts})
+        feature_sections.append({"feature": feat, "rules": feat_rule_specs, "contracts": contracts})
     p_iface = docs_dir / "INTERFACE_REFERENCE.md"
     p_iface.write_text(
         render_template(

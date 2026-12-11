@@ -16,7 +16,7 @@ from didsemver.application.hooks.gatekeeper.extract_fields import _extract_field
 from didsemver.application.hooks.gatekeeper.gatekeeper_constants import HOOK_PAYLOAD_SCHEMA
 from didsemver.application.learner import write_lean_index
 from didsemver.application.swarm.leases import acquire_lease
-from didsemver.domain.compiler import validate_governance
+from didsemver.domain.compiler.validate_governance import validate_governance
 from didsemver.domain.conventional import validate_commit_message
 from didsemver.domain.models import Category
 

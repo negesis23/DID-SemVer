@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from didsemver.entrypoints.mcp.server.handle_tool_call import _handle_tool_call
 from didsemver.entrypoints.mcp.server.server_constants import TOOLS
@@ -25,6 +26,7 @@ def run_mcp_stdio(project_root: Path) -> None:
                 sys.stdout.flush()
                 continue
             req_id, method, params = req.get("id"), req.get("method", ""), req.get("params") or {}
+            res: dict[str, Any]
             if method == "initialize":
                 res = {
                     "protocolVersion": "2024-11-05", "capabilities": {"tools": {}},

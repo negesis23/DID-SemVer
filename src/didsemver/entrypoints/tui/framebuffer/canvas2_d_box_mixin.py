@@ -1,13 +1,19 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from didsemver.entrypoints.tui.framebuffer.ansi_palette import FG_MUTED, RGB
+
+
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.framebuffer.canvas2_d import Canvas2D
 
 
 class Canvas2DBoxMixin:
     """Behaviour mixin: `Canvas2D.box`."""
 
     def box(
-        self,
+        self: Canvas2D,
         wx: int,
         wy: int,
         w: int,

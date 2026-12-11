@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import shutil
+from typing import TYPE_CHECKING
 
 from didsemver.entrypoints.tui.framebuffer import (
     BG_HEADER,
@@ -25,10 +26,16 @@ from didsemver.entrypoints.tui.views import (
 )
 
 
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.canvas_tui.did_sem_ver_canvas_tui import DidSemVerCanvasTUI
+
+
 class DidSemVerCanvasTUIRenderFrameMixin:
     """Behaviour mixin: `DidSemVerCanvasTUI.render_frame`."""
 
-    def render_frame(self, width: int | None = None, height: int | None = None) -> tuple[str, list[HitBox]]:
+    def render_frame(
+        self: DidSemVerCanvasTUI, width: int | None = None, height: int | None = None,
+    ) -> tuple[str, list[HitBox]]:
         if width is None or height is None:
             sz = shutil.get_terminal_size((120, 36))
             width, height = sz.columns, sz.lines

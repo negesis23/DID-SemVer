@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from didsemver.entrypoints.tui.framebuffer.ansi_palette import BG_DEEP, C_BLUE, RGB
+
+
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.framebuffer.canvas2_d import Canvas2D
 
 
 class Canvas2DWireHElbowMixin:
     """Behaviour mixin: `Canvas2D.wire_h_elbow`."""
 
-    def wire_h_elbow(self, x1: int, y1: int, x2: int, y2: int, fg: RGB = C_BLUE) -> None:
+    def wire_h_elbow(self: Canvas2D, x1: int, y1: int, x2: int, y2: int, fg: RGB = C_BLUE) -> None:
         mid_x = (x1 + x2) // 2
         for x in range(x1, mid_x, 1 if mid_x >= x1 else -1):
             self.put(x, y1, "─", fg, BG_DEEP)

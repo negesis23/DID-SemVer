@@ -1,13 +1,18 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from didsemver.domain.compiler import compile_and_bump
 from didsemver.entrypoints.tui.framebuffer import HitBox
+
+if TYPE_CHECKING:
+    from didsemver.entrypoints.tui.canvas_tui.did_sem_ver_canvas_tui import DidSemVerCanvasTUI
 
 
 class DidSemVerCanvasTUIHandleClickMixin:
     """Behaviour mixin: `DidSemVerCanvasTUI._handle_click`."""
 
-    def _handle_click(self, sx: int, sy: int, hitboxes: list[HitBox]) -> bool:
+    def _handle_click(self: DidSemVerCanvasTUI, sx: int, sy: int, hitboxes: list[HitBox]) -> bool:
         for hb in reversed(hitboxes):
             if hb.x <= sx < hb.x + hb.w and hb.y <= sy < hb.y + hb.h:
                 if hb.kind == "tab":
