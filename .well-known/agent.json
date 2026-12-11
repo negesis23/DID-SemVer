@@ -1,12 +1,12 @@
 {
   "schema": "https://didsemver.dev/schemas/agent-card/v1",
   "name": "didsemver_project",
-  "short_version": "1.0.24-draft.e89a32",
-  "gov_digest": "e89a32",
-  "vector_version": "0x00-DRF.1-1.1.1.0.24+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~0b09e815",
+  "short_version": "1.0.25-draft.076b3c",
+  "gov_digest": "076b3c",
+  "vector_version": "0x00-DRF.1-1.1.1.0.25+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~05e663fb",
   "profile": "generic",
   "stage": "0x00-DRF",
-  "merkle_root": "0b09e815d2f2b3ab2ddd7272881da5df301e39428a7933582b3abf1f5f6fb8cd",
+  "merkle_root": "05e663fbae524e8c27b8efd15eeab9a5fa9192d0f8b08c2a950b7ac64e7f6a35",
   "ed25519_public_key_sha256": "6af3d19d5ee2f216",
   "capabilities": {
     "mcp": true,
