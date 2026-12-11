@@ -137,5 +137,16 @@ class TestEnrichedOutputsAndCommitSynthesis(unittest.TestCase):
             self.assertIn("Human-Summary:", auto_res["message"])
 
 
+    def test_synthesize_commit_message_test_and_chore_fallbacks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scaffold_governance(root, profile="generic")
+            test_msg = synthesize_commit_message(root, staged_files=["tests/test_smoke.py"])
+            self.assertEqual(test_msg, "test(tests): update test_smoke.py")
+
+            chore_msg = synthesize_commit_message(root, staged_files=["pyproject.toml"])
+            self.assertEqual(chore_msg, "chore(didsemver): update pyproject.toml")
+
+
 if __name__ == "__main__":
     unittest.main()

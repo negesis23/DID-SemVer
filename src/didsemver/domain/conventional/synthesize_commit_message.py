@@ -48,12 +48,20 @@ def _is_doc_file(path: str) -> bool:
     return low.endswith(".md") or low.startswith("docs/")
 
 
-def _is_test_file(path: str, test_patterns: list[str]) -> bool:
-    low = path.lower()
-    if low.startswith("tests/") or "/tests/" in low:
+def _is_test_file(
+    path: str,
+    test_dirs: list[str],
+    test_substrings: list[str],
+    test_camel_suffixes: list[str],
+) -> bool:
+    p = Path(path)
+    low_dirs = {d.lower() for d in test_dirs}
+    if any(part.lower() in low_dirs for part in p.parts[:-1]):
         return True
-    name = Path(low).name
-    return any(pat.lower() in name for pat in test_patterns)
+    name_low = p.name.lower()
+    if any(pat.lower() in name_low for pat in test_substrings):
+        return True
+    return any(p.stem.endswith(suf) for suf in test_camel_suffixes)
 
 
 def _format_scope(features: list[str], commit_type: str) -> str:
@@ -98,7 +106,8 @@ def synthesize_commit_message(
     if matched_rules:
         primary = matched_rules[0]
         raw_type = (primary.semantic_label or "feat").strip().lower()
-        commit_type = raw_type if raw_type in cfg.git.conventional_types else "feat"
+        allowed_types = set(cfg.git.conventional_types) | set(cfg.git.extra_conventional_types)
+        commit_type = raw_type if raw_type in allowed_types else "feat"
         features = sorted({r.feature for r in matched_rules if r.feature})
         scope = _format_scope(features, commit_type)
         desc = _imperative_desc(primary.title) or "governed update"
@@ -110,7 +119,15 @@ def synthesize_commit_message(
             if len(changed) == 1
             else f"update {len(changed)} documentation files"
         )
-    elif changed and all(_is_test_file(f, cfg.analysis.test_file_patterns) for f in changed):
+    elif changed and all(
+        _is_test_file(
+            f,
+            cfg.analysis.test_dirs,
+            cfg.analysis.test_substrings,
+            cfg.analysis.test_camel_suffixes,
+        )
+        for f in changed
+    ):
         commit_type = "test"
         scope = "tests"
         desc = f"update {Path(changed[0]).name}" if len(changed) == 1 else f"update {len(changed)} test files"
