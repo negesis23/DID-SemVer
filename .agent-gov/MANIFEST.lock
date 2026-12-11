@@ -1,17 +1,17 @@
 {
-  "short_version": "1.0.21-draft.cae139",
-  "gov_digest": "cae139",
-  "version": "0x00-DRF.1-1.1.1.0.21+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~febfd4ae",
-  "human_summary": "Foundational governance draft v1.0.21-draft.cae139 introduces new feature capabilities while maintaining backward compatibility, sealed via Merkle proof febfd4ae.",
+  "short_version": "1.0.22-draft.5a1e4c",
+  "gov_digest": "5a1e4c",
+  "version": "0x00-DRF.1-1.1.1.0.22+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~2669ceb8",
+  "human_summary": "Initial architectural draft v1.0.22-draft.5a1e4c adds new governed capabilities while maintaining backward compatibility, sealed via Merkle proof 2669ceb8.",
   "profile": "generic",
   "stage": "0x00-DRF",
-  "merkle_root": "febfd4ae8b10e929bb47a1fb04aff3198bde1c1fdb9aec98dde070d2fb47127b",
-  "source_merkle": "e913fe34aeaefe7a760686379d7fb196e4fcf548059a712e97c8d740ba77b8c1",
-  "updated_at": "2026-12-11T08:04:31.138847+00:00",
+  "merkle_root": "2669ceb81e89fc774eedc9a7052bccd299c4f9401ab280379044860b10d94483",
+  "source_merkle": "809b3c3175a4eac3e15ff7575dd8f7698ed16d500474e88cee4865f69429896b",
+  "updated_at": "2026-12-11T08:47:56.317023+00:00",
   "rules_count": 0,
   "features": [],
   "rule_hashes": {},
   "evidence": [],
   "key_id": "6af3d19d5ee2f216",
-  "signature": "1enFNoV/FjTknmamDmEVeeMVKUQk1gWCGlVtVa7grkhGEQiOMN/QrPxN+IxlurraSkPZp3wr8ChYnJKODrKAAQ=="
+  "signature": "ZXOFiFApEVNXdxF5kdASA+lCkAxO+xRhA5ylq14hmvBjaXwF8wozcD3qtRGQbUaF9460L8iEUsRQi8vT2qu9Ag=="
 }

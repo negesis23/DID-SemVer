@@ -180,6 +180,7 @@ class TestSecurityAndHardening(unittest.TestCase):
 
     def test_antigravity_plugin_mcp_aliases_and_swarm_tty_verdict_isolation(self) -> None:
         from unittest.mock import patch
+
         from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
         from didsemver.application.swarm.orchestrator import run_isolated_subagent
         from didsemver.entrypoints.mcp.server import _handle_tool_call
@@ -319,6 +320,7 @@ class TestSecurityAndHardening(unittest.TestCase):
 
     def test_j2_skill_references_session_start_git_pretool_and_binary_resolution(self) -> None:
         from unittest.mock import patch
+
         from didsemver.adapters.plugins.agent_catalog import resolve_cli_invocation
         from didsemver.adapters.plugins.ecosystem import install_plugin_ecosystem
         from didsemver.application.hooks.gatekeeper import evaluate_hook_gate, format_hook_response
