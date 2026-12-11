@@ -13,7 +13,8 @@ hide:
 
 **DID-SemVer** (`v0.1.0`) is an evidence-based governance compiler, lifecycle manager, and sovereign Git control plane built for both human engineering teams and autonomous AI coding agents. Instead of relying on self-reported status checks or unverified Markdown prose, DID-SemVer binds product specifications directly to source-code AST symbols, real test assertions, cryptographic Ed25519 signatures, and a deterministic Natural Language Generation (NLG) Narrator.
 
---8<-- "includes/security-warning.md"
+!!! warning "Anti-Tamper Trust Boundary"
+    Never edit `.agent-gov/MANIFEST.lock`, `.agent-gov/LEDGER.jsonl`, `.agent-gov/trust/`, or `.agent-gov/SUBAGENT_RECEIPTS/` manually. Official CLI and Git hooks enforce Exit Code `2` on direct mutations.
 
 ---
 
