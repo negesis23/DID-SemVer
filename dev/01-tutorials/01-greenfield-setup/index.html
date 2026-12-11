@@ -1,0 +1,2653 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="End-to-end tutorial from didsemver init through all six stage gates (0x00-DRF to 0x05-PRD), governance artifacts, AST bindings, consensus swarm, and sovereign Git release.">
+      
+      
+      
+        <link rel="canonical" href="https://didsemver.dev/latest/01-tutorials/01-greenfield-setup/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../02-brownfield-adoption/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>01. Greenfield Setup - didsemver Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-greenfield-setup-0x00-drf-0x05-prd" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="didsemver Documentation" class="md-header__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            didsemver Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01. Greenfield Setup
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../03-reference/cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-explanation/hexagonal-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Explanation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Governance
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="didsemver Documentation" class="md-nav__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    didsemver Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Greenfield Setup
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Greenfield Setup
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-initialize-agent-gov-0x00-drf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Initialize .agent-gov/ (0x00-DRF)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-author-governance-artifacts-prd-rfc-adr-sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Author Governance Artifacts (PRD, RFC, ADR, SOP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-scaffold-feat_billing-and-bind-ast-symbols-0x01-prt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Scaffold FEAT_BILLING and Bind AST Symbols (0x01-PRT)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Scaffold FEAT_BILLING and Bind AST Symbols (0x01-PRT)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#promote-to-0x01-prt-prototype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Promote to 0x01-PRT (Prototype)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-pass-security-assertion-audits-0x02-alp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Pass Security &amp; Assertion Audits (0x02-ALP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-execute-real-verification-commands-0x03-bet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Execute Real Verification Commands (0x03-BET)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-run-consensus-swarm-promote-to-release-candidate-0x04-rcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Run Consensus Swarm &amp; Promote to Release Candidate (0x04-RCD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-seal-production-release-sovereign-git-tag-0x05-prd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Seal Production Release &amp; Sovereign Git Tag (0x05-PRD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-brownfield-adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Brownfield Adoption
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/ci-cd-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD Quality Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/custom-security-and-analysis-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Security & Analysis Rules
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/mcp-and-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP & Multi-CLI Plugins
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/narrator-and-lexicon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrator & Lexicon Customization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/swarm-and-worktrees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swarm, Leases & Watchdog
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/sovereign-git-releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sovereign Git & Conventional Releases
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-reference/cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/cli/governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/cli/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle & Specs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/cli/adopt-swarm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopt & Swarm
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/cli/git-and-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & System
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/mcp-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Tools
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Profiles
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/lexicon-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexicon Schema
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-reference/exit-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exit Codes & Violations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/hexagonal-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/dual-layer-semver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dual-Layer DID-SemVer
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/stage-lifecycle-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage Lifecycle & Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/universal-ast-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Universal AST & Configurable Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADRs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001 Hexagonal src/ Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-002-deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002 Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-003-extensible-config-and-j2-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003 Extensible Config & Jinja2 Templates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFCs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RFCs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/rfc/RFC-001-universal-language-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-001 Universal Language Detector
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-001-circuit-breaker-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-001 Circuit Breaker Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-002-key-rotation-and-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-002 Key Rotation & Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-initialize-agent-gov-0x00-drf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Initialize .agent-gov/ (0x00-DRF)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-author-governance-artifacts-prd-rfc-adr-sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Author Governance Artifacts (PRD, RFC, ADR, SOP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-scaffold-feat_billing-and-bind-ast-symbols-0x01-prt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Scaffold FEAT_BILLING and Bind AST Symbols (0x01-PRT)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Scaffold FEAT_BILLING and Bind AST Symbols (0x01-PRT)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#promote-to-0x01-prt-prototype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Promote to 0x01-PRT (Prototype)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-pass-security-assertion-audits-0x02-alp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Pass Security &amp; Assertion Audits (0x02-ALP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-execute-real-verification-commands-0x03-bet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Execute Real Verification Commands (0x03-BET)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-run-consensus-swarm-promote-to-release-candidate-0x04-rcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Run Consensus Swarm &amp; Promote to Release Candidate (0x04-RCD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-seal-production-release-sovereign-git-tag-0x05-prd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Seal Production Release &amp; Sovereign Git Tag (0x05-PRD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="01-greenfield-setup-0x00-drf-0x05-prd">01. Greenfield Setup (<code>0x00-DRF</code> -&gt; <code>0x05-PRD</code>)</h1>
+<p>In this tutorial you will take a brand-new repository from zero governance to a cryptographically sealed <code>0x05-PRD</code> production release. Along the way you will create governance artifacts (PRD, RFC, ADR, SOP), bind source code and tests to AST-verified rules, pass all six stage gates (<code>0x00-DRF</code> through <code>0x05-PRD</code>), run the 3-role consensus swarm, and publish a sovereign Git release.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Python <code>&gt;= 3.10</code> with <code>didsemver</code> (<code>v0.1.0</code>) installed on your <code>PATH</code>.</li>
+<li><code>git</code> initialized in your project directory (<code>git init</code>).</li>
+<li>A test runner such as <code>pytest</code> available in your environment.</li>
+</ul>
+<hr />
+<h2 id="step-1-initialize-agent-gov-0x00-drf">Step 1: Initialize <code>.agent-gov/</code> (<code>0x00-DRF</code>)</h2>
+<p>Create a project directory, initialize Git, and bootstrap DID-SemVer with the <code>web-api</code> profile:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>billing-service<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>billing-service
+git<span class="w"> </span>init
+didsemver<span class="w"> </span>init<span class="w"> </span>--profile<span class="w"> </span>web-api
+</code></pre></div>
+<p><code>didsemver init</code> scaffolds the complete governance workspace:</p>
+<ul>
+<li><code>.agent-gov/config.yaml</code>: Project configuration (<code>profile: web-api</code>, security patterns, analysis rules, narrator settings).</li>
+<li><code>.agent-gov/01_META_KERNEL/</code>: Kernel boot rules (<code>KERNEL_BOOT.md</code>, <code>TASK_RULES.md</code>, <code>EXECUTION_DAG.md</code>, <code>ONTOLOGY_MAP.md</code>, <code>SELF_HEALING_LOOP.md</code>).</li>
+<li><code>.agent-gov/02_ARCH_INVARIANTS/</code>: Profile-specific K2 invariants (<code>SEC_ZERO_TRUST.md</code>, <code>NET_RESILIENCE.md</code>, <code>INV_OBSERVABILITY_AND_DETERMINISM.md</code>, <code>INV_SECRETS_AND_SAFETY.md</code>).</li>
+<li><code>.agent-gov/03_DOMAIN_TOPOLOGY/FEAT_CORE/</code>: Default core feature module.</li>
+<li><code>.agent-gov/.keys/ed25519.key</code> and <code>ed25519.pub</code>: Asymmetric signing keypair.</li>
+<li><code>.agent-gov/MANIFEST.lock</code> and <code>.agent-gov/LEDGER.jsonl</code>: Signed manifest and hash-chained audit ledger.</li>
+</ul>
+<p>Verify that the initial <code>0x00-DRF</code> draft baseline is healthy:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>validate<span class="w"> </span>--stage<span class="w"> </span>0x00-DRF<span class="w"> </span>--strict
+</code></pre></div>
+<hr />
+<h2 id="step-2-author-governance-artifacts-prd-rfc-adr-sop">Step 2: Author Governance Artifacts (PRD, RFC, ADR, SOP)</h2>
+<p>Before writing feature code, capture product intent, design proposals, architectural decisions, and operational runbooks directly under <code>.agent-gov/</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Product Requirements Document</span>
+didsemver<span class="w"> </span>add-prd<span class="w"> </span><span class="s2">"Idempotent Billing API"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--feature<span class="w"> </span>BILLING<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--problem<span class="w"> </span><span class="s2">"Duplicate webhook retries can double-charge customers."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--users<span class="w"> </span><span class="s2">"Platform API consumers"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metrics<span class="w"> </span><span class="s2">"0 duplicate charges per 1M requests"</span>
+
+<span class="c1"># Request for Comments</span>
+didsemver<span class="w"> </span>add-rfc<span class="w"> </span><span class="s2">"Idempotency Key Storage"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--summary<span class="w"> </span><span class="s2">"Persist idempotency keys with deterministic state transitions."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--motivation<span class="w"> </span><span class="s2">"Prevent race conditions under concurrent retries."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--proposal<span class="w"> </span><span class="s2">"Store keyed charge receipts in an atomic transaction log."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--status<span class="w"> </span>accepted
+
+<span class="c1"># Architecture Decision Record</span>
+didsemver<span class="w"> </span>add-adr<span class="w"> </span><span class="s2">"Use Deterministic Idempotency Keys"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--context<span class="w"> </span><span class="s2">"Payment gateways retry failed HTTP responses."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decision<span class="w"> </span><span class="s2">"Require an explicit idempotency_key on every charge call."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--consequences<span class="w"> </span><span class="s2">"Callers must supply a unique key per logical operation."</span>
+
+<span class="c1"># Standard Operating Procedure / Runbook</span>
+didsemver<span class="w"> </span>add-sop<span class="w"> </span><span class="s2">"Idempotency Store Recovery"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--trigger<span class="w"> </span><span class="s2">"Circuit breaker opens or ledger checksum mismatch occurs."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--steps<span class="w"> </span><span class="s2">"Run didsemver verify --json"</span><span class="w"> </span><span class="s2">"Inspect LEDGER.jsonl"</span><span class="w"> </span><span class="s2">"Run didsemver doctor"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--rollback<span class="w"> </span><span class="s2">"Demote stage to 0x03-BET with audit reason."</span>
+</code></pre></div>
+<p>These commands generate numbered documents (<code>RFC-001</code>, <code>ADR-001</code>, <code>SOP-001</code>) and <code>PRD.md</code> without manual boilerplate.</p>
+<hr />
+<h2 id="step-3-scaffold-feat_billing-and-bind-ast-symbols-0x01-prt">Step 3: Scaffold <code>FEAT_BILLING</code> and Bind AST Symbols (<code>0x01-PRT</code>)</h2>
+<p>Scaffold the <code>BILLING</code> feature module:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>add-feature<span class="w"> </span>BILLING
+</code></pre></div>
+<p>This creates <code>.agent-gov/03_DOMAIN_TOPOLOGY/FEAT_BILLING/</code> containing the <code>web-api</code> profile's required files: <code>SPECS.md</code>, <code>API_CONTRACT.md</code>, <code>EDGE_CASES.md</code>, and <code>VERIFICATION_MATRIX.md</code> (plus <code>TASKS.md</code>), and records <code>baseline_source_merkle</code> in <code>features.json</code>.</p>
+<p>Now write real implementation code in <code>src/billing/service.py</code> and a real test in <code>tests/test_billing.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># src/billing/service.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ChargeRegistry</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_records</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">charge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idempotency_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">amount_cents</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">amount_cents</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"amount_cents must be positive"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">idempotency_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_records</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_records</span><span class="p">[</span><span class="n">idempotency_key</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_records</span><span class="p">[</span><span class="n">idempotency_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">amount_cents</span>
+        <span class="k">return</span> <span class="n">amount_cents</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># tests/test_billing.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.billing.service</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChargeRegistry</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_idempotent_charge</span><span class="p">():</span>
+    <span class="n">registry</span> <span class="o">=</span> <span class="n">ChargeRegistry</span><span class="p">()</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">charge</span><span class="p">(</span><span class="s2">"key-123"</span><span class="p">,</span> <span class="mi">2500</span><span class="p">)</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">charge</span><span class="p">(</span><span class="s2">"key-123"</span><span class="p">,</span> <span class="mi">2500</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">first</span> <span class="o">==</span> <span class="mi">2500</span>
+    <span class="k">assert</span> <span class="n">second</span> <span class="o">==</span> <span class="mi">2500</span>
+</code></pre></div>
+<p>Bind the files, AST symbol (<code>charge</code>), and <code>verify.cmd</code> to a rule in <code>FEAT_BILLING</code>:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>add-rule<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--feature<span class="w"> </span>BILLING<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--id<span class="w"> </span>BILL-02.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--title<span class="w"> </span><span class="s2">"Idempotent Charge"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target<span class="w"> </span><span class="s2">"Guarantee single execution per idempotency key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--files<span class="w"> </span>src/billing/service.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tests<span class="w"> </span>tests/test_billing.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--symbols<span class="w"> </span>charge<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--verify-cmd<span class="w"> </span><span class="s2">"pytest -q"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--risk<span class="w"> </span><span class="s2">"HIGH: Duplicate charge on concurrent retry; mitigation: atomic key lookup"</span>
+</code></pre></div>
+<h3 id="promote-to-0x01-prt-prototype">Promote to <code>0x01-PRT</code> (Prototype)</h3>
+<p>At <code>0x01-PRT</code>, DID-SemVer verifies that:</p>
+<ul>
+<li>Bound <code>impl.files</code> and <code>impl.tests</code> exist on disk and are within <code>max_file_bytes</code>.</li>
+<li>Zero syntax errors, stubs (<code>NotImplementedError</code>, <code>todo!</code>), or <code>TODO</code>/<code>FIXME</code> markers exist.</li>
+<li>Every symbol in <code>impl.symbols</code> (<code>charge</code>) is present in the Python AST.</li>
+<li>The repository <code>source_merkle</code> has changed since <code>add-feature</code> (<code>NO_CODE_DELTA</code> check).</li>
+</ul>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>validate<span class="w"> </span>--stage<span class="w"> </span>0x01-PRT<span class="w"> </span>--strict
+didsemver<span class="w"> </span>promote<span class="w"> </span>0x01-PRT
+</code></pre></div>
+<hr />
+<h2 id="step-4-pass-security-assertion-audits-0x02-alp">Step 4: Pass Security &amp; Assertion Audits (<code>0x02-ALP</code>)</h2>
+<p>At <code>0x02-ALP</code> (Alpha), the gatekeeper enforces:</p>
+<ul>
+<li><strong>Secret Scanning</strong>: Zero hardcoded API keys, tokens, or private key blocks (<code>SECRET_LEAK</code>, <code>INV_SECRET</code>).</li>
+<li><strong>K2 Architectural Invariants</strong>: All <code>forbid</code> and <code>require</code> clauses across <code>.agent-gov/02_ARCH_INVARIANTS/</code> pass.</li>
+<li><strong>Test Assertion Quality</strong>: Every bound test file has at least one real assertion (<code>TEST_NO_ASSERTIONS</code>), zero tautologies (<code>assert True</code>), and zero skipped tests (<code>pytest.skip</code>, <code>xfail</code>).</li>
+<li><strong>Risk Mitigation</strong>: Any <code>HIGH</code> or <code>CRITICAL</code> <code>potential_risk</code> has an explicit <code>mitigation</code> or <code>verification</code>.</li>
+</ul>
+<p>Run validation and promote to Alpha:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>validate<span class="w"> </span>--stage<span class="w"> </span>0x02-ALP<span class="w"> </span>--strict
+didsemver<span class="w"> </span>promote<span class="w"> </span>0x02-ALP
+</code></pre></div>
+<hr />
+<h2 id="step-5-execute-real-verification-commands-0x03-bet">Step 5: Execute Real Verification Commands (<code>0x03-BET</code>)</h2>
+<p>At <code>0x03-BET</code> (Beta), DID-SemVer executes every rule's <code>verify.cmd</code> (validated against <code>allow_verify_cmds</code> with shell metacharacters and inline flags <code>-c</code>, <code>-e</code>, <code>--eval</code> blocked) and records SHA-256 <code>ExecEvidence</code> in <code>MANIFEST.lock</code> and <code>LEDGER.jsonl</code>.</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>validate<span class="w"> </span>--stage<span class="w"> </span>0x03-BET<span class="w"> </span>--strict
+didsemver<span class="w"> </span>promote<span class="w"> </span>0x03-BET
+</code></pre></div>
+<p>Inspect the signed state and diff against <code>MANIFEST.lock</code>:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>diff
+didsemver<span class="w"> </span>verify<span class="w"> </span>--json
+</code></pre></div>
+<hr />
+<h2 id="step-6-run-consensus-swarm-promote-to-release-candidate-0x04-rcd">Step 6: Run Consensus Swarm &amp; Promote to Release Candidate (<code>0x04-RCD</code>)</h2>
+<p>At <code>0x04-RCD</code>, two strict gates apply:</p>
+<ol>
+<li><strong>All Checkboxes Completed</strong>: Every <code>- [ ]</code> task in <code>FEAT_*/TASKS.md</code> and <code>FEAT_*/SPECS.md</code> must be checked (<code>- [x]</code>).</li>
+<li><strong>3/3 Consensus Receipts</strong>: Each active <code>FEAT_*</code> module requires Ed25519-signed <code>COMPLETED</code> receipts from all three specialist roles (<code>feature-implementer</code>, <code>security-auditor</code>, <code>verifier</code>) in <code>.agent-gov/SUBAGENT_RECEIPTS/</code>.</li>
+</ol>
+<p>Mark tasks complete and run the 3-role consensus swarm in isolated Git worktrees:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ensure working tree changes are committed before worktree swarm</span>
+didsemver<span class="w"> </span>git<span class="w"> </span>hooks
+didsemver<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">"feat(billing): implement idempotent charge registry"</span>
+
+<span class="c1"># Run 3-role consensus swarm with isolated Git worktrees</span>
+didsemver<span class="w"> </span>swarm<span class="w"> </span>--worktree
+
+<span class="c1"># Validate and promote to 0x04-RCD</span>
+didsemver<span class="w"> </span>validate<span class="w"> </span>--stage<span class="w"> </span>0x04-RCD<span class="w"> </span>--strict
+didsemver<span class="w"> </span>promote<span class="w"> </span>0x04-RCD
+</code></pre></div>
+<p><em>(If you are orchestrating via MCP, <code>didsemver_check_tasks</code> marks checkboxes and <code>didsemver_promote_pipeline</code> with <code>dispatch_consensus: true</code> automates progressive promotion.)</em></p>
+<hr />
+<h2 id="step-7-seal-production-release-sovereign-git-tag-0x05-prd">Step 7: Seal Production Release &amp; Sovereign Git Tag (<code>0x05-PRD</code>)</h2>
+<p>At <code>0x05-PRD</code>, DID-SemVer verifies that <code>MANIFEST.lock</code> has a valid Ed25519 signature and <code>LEDGER.jsonl</code> has a non-empty, unbroken SHA-256 hash chain:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>promote<span class="w"> </span>0x05-PRD
+</code></pre></div>
+<p>Finally, generate <code>CHANGELOG.md</code>, <code>RELEASE_NOTES.md</code> (with NLG narrative header), and execute a governed Git release tag:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>changelog
+didsemver<span class="w"> </span>git<span class="w"> </span>release<span class="w"> </span>--stage<span class="w"> </span>0x05-PRD
+</code></pre></div>
+<p>Verify the final cryptographic state:</p>
+<div class="highlight"><pre><span></span><code>didsemver<span class="w"> </span>verify<span class="w"> </span>--json
+didsemver<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--output<span class="w"> </span>billing-audit.zip
+</code></pre></div>
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li>Have an existing codebase? Continue to <a href="../02-brownfield-adoption/">02. Brownfield Adoption</a>.</li>
+<li>Automate these gates in CI? Read <a href="../../02-guides/ci-cd-gates/">CI/CD Quality Gates</a>.</li>
+<li>Customize release prose? Read <a href="../../02-guides/narrator-and-lexicon/">Deterministic NLG Narrator &amp; Lexicon</a>.</li>
+</ul>
+<p>*[AST]: Abstract Syntax Tree
+*[DID]: Deterministic Identifier Digest
+*[DRF]: Draft Stage (0x00-DRF)
+*[PRT]: Prototype Stage (0x01-PRT)
+*[ALP]: Alpha Stage (0x02-ALP)
+*[BET]: Beta Stage (0x03-BET)
+*[RCD]: Release Candidate Stage (0x04-RCD)
+*[PRD]: Production Stage (0x05-PRD)
+*[MCP]: Model Context Protocol
+*[ADR]: Architecture Decision Record
+*[RFC]: Request for Comments
+*[SOP]: Standard Operating Procedure</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02-brownfield-adoption/" class="md-footer__link md-footer__link--next" aria-label="Next: 02. Brownfield Adoption">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                02. Brownfield Adoption
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2941 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete schema reference for lexicon.yaml, template placeholders, deterministic variant selection, and .agent-gov/lexicon.yaml deep-merge overrides.">
+      
+      
+      
+        <link rel="canonical" href="https://didsemver.dev/latest/03-reference/lexicon-schema/">
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../exit-codes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Lexicon Schema Reference - didsemver Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lexicon-schema-reference-lexiconyaml" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="didsemver Documentation" class="md-header__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            didsemver Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lexicon Schema Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-tutorials/01-greenfield-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-explanation/hexagonal-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Explanation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Governance
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="didsemver Documentation" class="md-nav__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    didsemver Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tutorials/01-greenfield-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Greenfield Setup
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tutorials/02-brownfield-adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Brownfield Adoption
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/ci-cd-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD Quality Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/custom-security-and-analysis-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Security & Analysis Rules
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/mcp-and-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP & Multi-CLI Plugins
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/narrator-and-lexicon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrator & Lexicon Customization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/swarm-and-worktrees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swarm, Leases & Watchdog
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/sovereign-git-releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sovereign Git & Conventional Releases
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle & Specs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/adopt-swarm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopt & Swarm
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/git-and-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & System
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Tools
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Profiles
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexicon Schema
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexicon Schema
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#top-level-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top-Level Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-block-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language Block Sections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Language Block Sections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-semantic_verbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. semantic_verbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-connectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. connectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-phrases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. phrases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template Placeholders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Template Placeholders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concise_template-placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        concise_template Placeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#narrative_template-placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        narrative_template Placeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deterministic-variant-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic Variant Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deep-merge-precedence-agent-govlexiconyaml-custom_lexicon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deep-Merge Precedence (.agent-gov/lexicon.yaml &amp; custom_lexicon)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deep-Merge Precedence (.agent-gov/lexicon.yaml &amp; custom_lexicon)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#merge-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-agent-govlexiconyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example .agent-gov/lexicon.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exit-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exit Codes & Violations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/hexagonal-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/dual-layer-semver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dual-Layer DID-SemVer
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/stage-lifecycle-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage Lifecycle & Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/universal-ast-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Universal AST & Configurable Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADRs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001 Hexagonal src/ Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-002-deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002 Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-003-extensible-config-and-j2-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003 Extensible Config & Jinja2 Templates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFCs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RFCs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/rfc/RFC-001-universal-language-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-001 Universal Language Detector
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-001-circuit-breaker-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-001 Circuit Breaker Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-002-key-rotation-and-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-002 Key Rotation & Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#top-level-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top-Level Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-block-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language Block Sections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Language Block Sections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-semantic_verbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. semantic_verbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-connectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. connectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-phrases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. phrases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template Placeholders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Template Placeholders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concise_template-placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        concise_template Placeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#narrative_template-placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        narrative_template Placeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deterministic-variant-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic Variant Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deep-merge-precedence-agent-govlexiconyaml-custom_lexicon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deep-Merge Precedence (.agent-gov/lexicon.yaml &amp; custom_lexicon)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deep-Merge Precedence (.agent-gov/lexicon.yaml &amp; custom_lexicon)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#merge-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-agent-govlexiconyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example .agent-gov/lexicon.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+  
+
+
+<h1 id="lexicon-schema-reference-lexiconyaml">Lexicon Schema Reference (<code>lexicon.yaml</code>)</h1>
+<p>The DID-SemVer Version Narrator (<code>didsemver.domain.narrator.narrate_version</code>) translates machine-verifiable Dual-Layer DID-SemVer vectors into deterministic, human-readable release prose for <code>MANIFEST.lock</code>, <code>VERSION_LEDGER.md</code>, <code>CHANGELOG.md</code>, <code>RELEASE_NOTES.md</code>, <code>didsemver_scan</code>, <code>didsemver_compile_bump</code>, <code>didsemver_resolve</code>, and <code>didsemver_narrate</code>.</p>
+<p>The built-in resource is <code>src/didsemver/resources/lexicon.yaml</code>, and projects can customize or extend it via <code>.agent-gov/lexicon.yaml</code> and <code>narrator.custom_lexicon</code> in <code>.agent-gov/config.yaml</code>.</p>
+<hr />
+<h2 id="top-level-structure">Top-Level Structure</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Key</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>version</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Lexicon schema version (currently <code>1</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>en</code></td>
+<td style="text-align: left;"><code>LanguageLexicon</code></td>
+<td style="text-align: left;">English lexicon block (default fallback language).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;"><code>LanguageLexicon</code></td>
+<td style="text-align: left;">Indonesian lexicon block.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;custom_lang&gt;</code></td>
+<td style="text-align: left;"><code>LanguageLexicon</code></td>
+<td style="text-align: left;">Any additional ISO language key (e.g., <code>ja</code>, <code>de</code>, <code>fr</code>) added via overrides. If a requested <code>lang</code> is not found, the narrator falls back to <code>en</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Each language block contains four required sections: <code>stages</code>, <code>semantic_verbs</code>, <code>connectors</code>, and <code>phrases</code>.</p>
+<hr />
+<h2 id="language-block-sections">Language Block Sections</h2>
+<h3 id="1-stages">1. <code>stages</code></h3>
+<p>Maps each canonical 6-stage governance code to a string or list of variant strings used as <code>{stage_intro}</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Stage Key</th>
+<th style="text-align: left;">Built-in <code>en</code> Variants</th>
+<th style="text-align: left;">Built-in <code>id</code> Variants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>0x00-DRF</code></td>
+<td style="text-align: left;"><code>"Initial architectural draft"</code>, <code>"Early specification baseline"</code>, <code>"Exploratory design draft"</code>, <code>"Foundational governance draft"</code></td>
+<td style="text-align: left;"><code>"Draf arsitektur awal"</code>, <code>"Baseline spesifikasi awal"</code>, <code>"Draf rancangan awal"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x01-PRT</code></td>
+<td style="text-align: left;"><code>"Functional prototype"</code>, <code>"Code-bound prototype"</code>, <code>"Initial working implementation"</code>, <code>"Early executable prototype"</code></td>
+<td style="text-align: left;"><code>"Prototipe fungsional"</code>, <code>"Implementasi awal terikat kode"</code>, <code>"Prototipe kerja awal"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x02-ALP</code></td>
+<td style="text-align: left;"><code>"Security-audited alpha build"</code>, <code>"Invariant-verified alpha milestone"</code>, <code>"Hardened alpha release"</code>, <code>"AST-audited alpha candidate"</code></td>
+<td style="text-align: left;"><code>"Rilis alpha teraudit keamanan"</code>, <code>"Milestone alpha terverifikasi invariant"</code>, <code>"Rilis alpha teruji AST"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x03-BET</code></td>
+<td style="text-align: left;"><code>"Test-verified beta candidate"</code>, <code>"Automated-suite verified beta release"</code>, <code>"Integration-hardened beta build"</code>, <code>"Gate-validated beta milestone"</code></td>
+<td style="text-align: left;"><code>"Kandidat beta terverifikasi pengujian"</code>, <code>"Rilis beta tervalidasi suite otomatis"</code>, <code>"Build beta teruji integrasi"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x04-RCD</code></td>
+<td style="text-align: left;"><code>"Consensus-approved release candidate"</code>, <code>"Multi-agent verified release candidate"</code>, <code>"Production-ready release candidate"</code>, <code>"Pre-release governance candidate"</code></td>
+<td style="text-align: left;"><code>"Kandidat rilis disetujui konsensus"</code>, <code>"Kandidat rilis terverifikasi multi-agen"</code>, <code>"Kandidat rilis siap produksi"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x05-PRD</code></td>
+<td style="text-align: left;"><code>"Production-immutable release"</code>, <code>"Cryptographically sealed production release"</code>, <code>"Production-locked governance release"</code>, <code>"Enterprise production release"</code></td>
+<td style="text-align: left;"><code>"Rilis produksi final yang terkunci"</code>, <code>"Rilis produksi tersegel kriptografi"</code>, <code>"Rilis produksi enterprise"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-semantic_verbs">2. <code>semantic_verbs</code></h3>
+<p>Maps each Conventional Commit / DID-SemVer semantic label (or <code>"breaking"</code> / <code>"default"</code>) to a string or list of variant strings used as <code>{semantic_verb}</code>. When <code>ver.breaking</code> is <code>true</code>, the <code>"breaking"</code> key takes precedence over <code>ver.semantic_label</code>. If a label is absent, <code>"default"</code> is used.</p>
+<p>Supported keys:</p>
+<ul>
+<li><code>feat</code></li>
+<li><code>fix</code></li>
+<li><code>sec</code></li>
+<li><code>perf</code></li>
+<li><code>refactor</code></li>
+<li><code>test</code></li>
+<li><code>docs</code></li>
+<li><code>build</code></li>
+<li><code>ci</code></li>
+<li><code>chore</code></li>
+<li><code>revert</code></li>
+<li><code>style</code></li>
+<li><code>release</code></li>
+<li><code>breaking</code></li>
+<li><code>default</code></li>
+</ul>
+<h3 id="3-connectors">3. <code>connectors</code></h3>
+<p>Controls natural-language list joining (<code>join_natural</code>) when formatting features, K3 specifications, K2 invariants, tickets, and branches.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Key</th>
+<th style="text-align: left;">Built-in <code>en</code></th>
+<th style="text-align: left;">Built-in <code>id</code></th>
+<th style="text-align: left;">Placeholders</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>and</code></td>
+<td style="text-align: left;"><code>"and"</code></td>
+<td style="text-align: left;"><code>"dan"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Conjunction placed before the final list item.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>additional_singular</code></td>
+<td style="text-align: left;"><code>"1 additional specification"</code></td>
+<td style="text-align: left;"><code>"1 spesifikasi tambahan"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Suffix when exactly 1 K3 specification exceeds <code>narrator.max_inline_items</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>additional_plural</code></td>
+<td style="text-align: left;"><code>"{count} additional specifications"</code></td>
+<td style="text-align: left;"><code>"{count} spesifikasi tambahan"</code></td>
+<td style="text-align: left;"><code>{count}</code></td>
+<td style="text-align: left;">Suffix when 2+ K3 specifications exceed <code>narrator.max_inline_items</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>additional_invariant_singular</code></td>
+<td style="text-align: left;"><code>"1 additional invariant"</code></td>
+<td style="text-align: left;"><code>"1 invariant tambahan"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Suffix when exactly 1 K2 invariant exceeds <code>narrator.max_inline_items</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>additional_invariant_plural</code></td>
+<td style="text-align: left;"><code>"{count} additional invariants"</code></td>
+<td style="text-align: left;"><code>"{count} invariant tambahan"</code></td>
+<td style="text-align: left;"><code>{count}</code></td>
+<td style="text-align: left;">Suffix when 2+ K2 invariants exceed <code>narrator.max_inline_items</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-phrases">4. <code>phrases</code></h3>
+<p>Clause templates and top-level <code>concise_template</code> / <code>narrative_template</code> strings.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Key</th>
+<th style="text-align: left;">Built-in <code>en</code></th>
+<th style="text-align: left;">Placeholders</th>
+<th style="text-align: left;">When Emitted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>breaking_clause</code></td>
+<td style="text-align: left;"><code>"with breaking API/contract changes superseding prior compatibility"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">When <code>ver.breaking</code> is <code>true</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compat_clause</code></td>
+<td style="text-align: left;"><code>"while maintaining backward compatibility"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">When <code>ver.breaking</code> is <code>false</code> and <code>ver.semantic_label == "feat"</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>across_features</code></td>
+<td style="text-align: left;"><code>"across {features}"</code></td>
+<td style="text-align: left;"><code>{features}</code></td>
+<td style="text-align: left;">When one or more <code>FEAT_*</code> modules are resolved from <code>k3_citations</code> or snapshot features.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>delivering_specs</code></td>
+<td style="text-align: left;"><code>"delivering {specs}"</code></td>
+<td style="text-align: left;"><code>{specs}</code></td>
+<td style="text-align: left;">When <code>k3_citations</code> contains non-<code>NONE</code> rule IDs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>enforcing_invariants</code></td>
+<td style="text-align: left;"><code>"while enforcing {invariants}"</code></td>
+<td style="text-align: left;"><code>{invariants}</code></td>
+<td style="text-align: left;">In <code>narrative</code> mode when <code>k2_citations</code> contains non-<code>NONE</code> rule IDs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>no_explicit_invariants</code></td>
+<td style="text-align: left;"><code>"without explicit K1/K2 overrides"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Reserved lexicon key for invariant-free phrasing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>provenance_prefix</code></td>
+<td style="text-align: left;"><code>"Developed"</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Prefix before ticket/branch/commit clauses in <code>narrative</code> mode.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ticket_clause</code></td>
+<td style="text-align: left;"><code>"under ticket {tickets}"</code></td>
+<td style="text-align: left;"><code>{tickets}</code></td>
+<td style="text-align: left;">In <code>narrative</code> mode when <code>iss_citations</code> is non-empty.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>branch_clause</code></td>
+<td style="text-align: left;"><code>"on branch {branches}"</code></td>
+<td style="text-align: left;"><code>{branches}</code></td>
+<td style="text-align: left;">In <code>narrative</code> mode when <code>tsk_citations</code> is non-empty.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>commit_clause</code></td>
+<td style="text-align: left;"><code>"(commit {commits})"</code></td>
+<td style="text-align: left;"><code>{commits}</code></td>
+<td style="text-align: left;">In <code>narrative</code> mode when <code>git_citations</code> is non-empty.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kernel_clause</code></td>
+<td style="text-align: left;"><code>"operating under Meta-Kernel v{k1} and Architectural Invariants v{k2}"</code></td>
+<td style="text-align: left;"><code>{k1}</code>, <code>{k2}</code></td>
+<td style="text-align: left;">Always in <code>narrative</code> mode.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>evidence_clause</code></td>
+<td style="text-align: left;"><code>"backed by {count} verified execution check(s)"</code></td>
+<td style="text-align: left;"><code>{count}</code></td>
+<td style="text-align: left;">In <code>narrative</code> mode when <code>snap.evidence</code> is non-empty.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>merkle_clause</code></td>
+<td style="text-align: left;"><code>"and cryptographically sealed via AST/Spec Merkle proof {proof}"</code></td>
+<td style="text-align: left;"><code>{proof}</code></td>
+<td style="text-align: left;">Always at the end of <code>governance_sentence</code> in <code>narrative</code> mode.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>concise_template</code></td>
+<td style="text-align: left;"><code>"{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}, sealed via Merkle proof {proof}."</code></td>
+<td style="text-align: left;">See below</td>
+<td style="text-align: left;">Used when <code>mode="concise"</code> (e.g., <code>human_summary</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>narrative_template</code></td>
+<td style="text-align: left;"><code>"{stage_intro} v{short_version} {semantic_verb}{scope_clause}{spec_clause}{breaking_suffix}. {provenance_sentence}{governance_sentence}"</code></td>
+<td style="text-align: left;">See below</td>
+<td style="text-align: left;">Used when <code>mode="narrative"</code> (e.g., <code>human_narrative</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="template-placeholders">Template Placeholders</h2>
+<h3 id="concise_template-placeholders"><code>concise_template</code> Placeholders</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Placeholder</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>{stage_intro}</code></td>
+<td style="text-align: left;">Selected variant from <code>stages[ver.stage.code]</code></td>
+<td style="text-align: left;"><code>"Test-verified beta candidate"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{short_version}</code></td>
+<td style="text-align: left;"><code>ver.short_format()</code></td>
+<td style="text-align: left;"><code>"1.2.0-bet.3+9a1b2c"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{semantic_verb}</code></td>
+<td style="text-align: left;">Selected variant from <code>semantic_verbs[key]</code></td>
+<td style="text-align: left;"><code>"delivers new functional capabilities"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{scope_clause}</code></td>
+<td style="text-align: left;"><code>""</code> or <code>" " + phrases.across_features</code></td>
+<td style="text-align: left;"><code>" across FEAT_AUTH and FEAT_BILLING"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{spec_clause}</code></td>
+<td style="text-align: left;"><code>""</code> or <code>" — " + phrases.delivering_specs</code></td>
+<td style="text-align: left;"><code>" — delivering Token Rotation (AUTH-01.1)"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{breaking_suffix}</code></td>
+<td style="text-align: left;"><code>""</code>, <code>" " + breaking_clause</code>, or <code>" " + compat_clause</code></td>
+<td style="text-align: left;"><code>" while maintaining backward compatibility"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{proof}</code></td>
+<td style="text-align: left;"><code>ver.ast_proof</code> (Merkle proof segment)</td>
+<td style="text-align: left;"><code>"9a1b2c3d"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="narrative_template-placeholders"><code>narrative_template</code> Placeholders</h3>
+<p>Includes all <code>concise_template</code> placeholders (except <code>{proof}</code>, which is embedded inside <code>{governance_sentence}</code>) plus:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Placeholder</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>{provenance_sentence}</code></td>
+<td style="text-align: left;">Empty string if no <code>iss_citations</code>, <code>tsk_citations</code>, or <code>git_citations</code>; otherwise <code>"{provenance_prefix} {ticket_clause} {branch_clause} {commit_clause}, "</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{governance_sentence}</code></td>
+<td style="text-align: left;">Combines <code>kernel_clause</code>, optional <code>enforcing_invariants</code>, optional <code>evidence_clause</code>, and <code>merkle_clause</code> prefixed with <code>"This build "</code> / <code>"this build "</code> (English) or <code>"Build ini "</code> / <code>"build ini "</code> (non-English).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deterministic-variant-selection">Deterministic Variant Selection</h2>
+<p>Whenever a <code>stages</code> or <code>semantic_verbs</code> entry is a YAML list, <code>narrate_version</code> selects an element deterministically (never randomly) using the first 8 hex characters of the SHA-256 hash of a seed string:</p>
+<ul>
+<li>Stage variant seed: <code>"{ver.format()}:{ver.ast_proof}:stage"</code></li>
+<li>Semantic verb seed: <code>"{ver.format()}:{ver.ast_proof}:verb"</code></li>
+</ul>
+<p>This guarantees identical prose across repeated runs, CI machines, and MCP calls for the same vector and AST proof, while varying phrasing naturally across different releases. Passing a single string instead of a list pins that exact phrase.</p>
+<hr />
+<h2 id="deep-merge-precedence-agent-govlexiconyaml-custom_lexicon">Deep-Merge Precedence (<code>.agent-gov/lexicon.yaml</code> &amp; <code>custom_lexicon</code>)</h2>
+<p><code>load_lexicon</code> resolves the active lexicon in three layers using recursive dictionary deep-merge (<code>_deep_merge</code>):</p>
+<ol>
+<li><strong>Built-in base</strong>: <code>didsemver/resources/lexicon.yaml</code></li>
+<li><strong>Project file override</strong>: <code>.agent-gov/lexicon.yaml</code> (or the path configured in <code>narrator.lexicon_override_path</code> in <code>.agent-gov/config.yaml</code>)</li>
+<li><strong>Inline config override</strong>: <code>narrator.custom_lexicon</code> inside <code>.agent-gov/config.yaml</code></li>
+</ol>
+<h3 id="merge-semantics">Merge Semantics</h3>
+<ul>
+<li><strong>Dictionaries (<code>dict</code>)</strong> are merged recursively by key: overriding <code>en.phrases.provenance_prefix</code> preserves all other <code>en.phrases</code>, <code>en.stages</code>, and <code>id</code> entries.</li>
+<li><strong>Lists (<code>list</code>) and scalars (<code>str</code>, <code>int</code>)</strong> replace the corresponding key wholesale: setting <code>en.stages.0x03-BET</code> to a 1-item list replaces the 4 built-in variants for <code>0x03-BET</code> without affecting <code>0x02-ALP</code> or <code>0x04-RCD</code>.</li>
+<li><strong>Invalid/unreadable override files</strong> are safely ignored so governance compilation never crashes on a malformed optional lexicon file.</li>
+</ul>
+<h3 id="example-agent-govlexiconyaml">Example <code>.agent-gov/lexicon.yaml</code></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">en</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">stages</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">0x05-PRD</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"Production-verified</span><span class="nv"> </span><span class="s">enterprise</span><span class="nv"> </span><span class="s">release"</span>
+<span class="w">  </span><span class="nt">semantic_verbs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">feat</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"ships</span><span class="nv"> </span><span class="s">governed</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">capabilities"</span>
+<span class="w">  </span><span class="nt">phrases</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">provenance_prefix</span><span class="p">:</span><span class="w"> </span><span class="s">"Engineered"</span>
+<span class="w">    </span><span class="nt">merkle_clause</span><span class="p">:</span><span class="w"> </span><span class="s">"and</span><span class="nv"> </span><span class="s">sealed</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">AST/Spec</span><span class="nv"> </span><span class="s">Merkle</span><span class="nv"> </span><span class="s">proof</span><span class="nv"> </span><span class="s">{proof}"</span>
+</code></pre></div>
+<p>*[AST]: Abstract Syntax Tree
+*[DID]: Deterministic Identifier Digest
+*[DRF]: Draft Stage (0x00-DRF)
+*[PRT]: Prototype Stage (0x01-PRT)
+*[ALP]: Alpha Stage (0x02-ALP)
+*[BET]: Beta Stage (0x03-BET)
+*[RCD]: Release Candidate Stage (0x04-RCD)
+*[PRD]: Production Stage (0x05-PRD)
+*[MCP]: Model Context Protocol
+*[ADR]: Architecture Decision Record
+*[RFC]: Request for Comments
+*[SOP]: Standard Operating Procedure</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" hidden>
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configuration &amp; Profiles">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Configuration & Profiles
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../exit-codes/" class="md-footer__link md-footer__link--next" aria-label="Next: Exit Codes &amp; Violations">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Exit Codes & Violations
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

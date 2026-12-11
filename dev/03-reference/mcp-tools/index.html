@@ -1,0 +1,3793 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete reference for all 30 JSON-RPC 2.0 MCP tools exposed by didsemver mcp, including parameters, aliases, payloads, and responses.">
+      
+      
+      
+        <link rel="canonical" href="https://didsemver.dev/latest/03-reference/mcp-tools/">
+      
+      
+        <link rel="prev" href="../cli/git-and-system/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>MCP Tools Reference - didsemver Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mcp-tools-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="didsemver Documentation" class="md-header__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            didsemver Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MCP Tools Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-tutorials/01-greenfield-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-explanation/hexagonal-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Explanation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Governance
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="didsemver Documentation" class="md-nav__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    didsemver Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tutorials/01-greenfield-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Greenfield Setup
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tutorials/02-brownfield-adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Brownfield Adoption
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/ci-cd-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD Quality Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/custom-security-and-analysis-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Security & Analysis Rules
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/mcp-and-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP & Multi-CLI Plugins
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/narrator-and-lexicon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrator & Lexicon Customization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/swarm-and-worktrees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swarm, Leases & Watchdog
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/sovereign-git-releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sovereign Git & Conventional Releases
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle & Specs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/adopt-swarm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopt & Swarm
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/git-and-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & System
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Tools
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Tools
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol &amp; Handshake
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-catalog-summary-30-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Catalog Summary (30 Tools)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-integrity-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance &amp; Integrity Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance &amp; Integrity Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-didsemver_scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. didsemver_scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-didsemver_resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. didsemver_resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-didsemver_validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. didsemver_validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-didsemver_compile_bump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. didsemver_compile_bump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-didsemver_demote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. didsemver_demote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-didsemver_verify_integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. didsemver_verify_integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-didsemver_diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. didsemver_diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-didsemver_doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. didsemver_doctor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-didsemver_blast_radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. didsemver_blast_radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-specification-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle &amp; Specification Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle &amp; Specification Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10-didsemver_list_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. didsemver_list_features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-didsemver_add_feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. didsemver_add_feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-didsemver_update_feature_spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. didsemver_update_feature_spec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-didsemver_add_rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. didsemver_add_rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-didsemver_check_tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. didsemver_check_tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-didsemver_deprecate_feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. didsemver_deprecate_feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-didsemver_remove_feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. didsemver_remove_feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-documents-narration-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance Documents &amp; Narration Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance Documents &amp; Narration Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#17-didsemver_add_prd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. didsemver_add_prd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-didsemver_add_rfc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. didsemver_add_rfc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-didsemver_add_sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. didsemver_add_sop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-didsemver_add_adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. didsemver_add_adr
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-didsemver_generate_docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. didsemver_generate_docs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-didsemver_narrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. didsemver_narrate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning-swarm-adoption-hook-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning, Swarm, Adoption &amp; Hook Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Learning, Swarm, Adoption &amp; Hook Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#23-didsemver_learn_invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. didsemver_learn_invariant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-didsemver_lease" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. didsemver_lease
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-didsemver_adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. didsemver_adopt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-didsemver_dispatch_subagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. didsemver_dispatch_subagent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-didsemver_promote_pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. didsemver_promote_pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-didsemver_capture_memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. didsemver_capture_memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-didsemver_telemetry_tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. didsemver_telemetry_tail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#30-didsemver_hook_gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. didsemver_hook_gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Profiles
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lexicon-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexicon Schema
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exit-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exit Codes & Violations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/hexagonal-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/dual-layer-semver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dual-Layer DID-SemVer
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/stage-lifecycle-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage Lifecycle & Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/universal-ast-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Universal AST & Configurable Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADRs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001 Hexagonal src/ Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-002-deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002 Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-003-extensible-config-and-j2-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003 Extensible Config & Jinja2 Templates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFCs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RFCs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/rfc/RFC-001-universal-language-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-001 Universal Language Detector
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-001-circuit-breaker-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-001 Circuit Breaker Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-002-key-rotation-and-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-002 Key Rotation & Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol &amp; Handshake
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-catalog-summary-30-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Catalog Summary (30 Tools)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-integrity-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance &amp; Integrity Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance &amp; Integrity Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-didsemver_scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. didsemver_scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-didsemver_resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. didsemver_resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-didsemver_validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. didsemver_validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-didsemver_compile_bump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. didsemver_compile_bump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-didsemver_demote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. didsemver_demote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-didsemver_verify_integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. didsemver_verify_integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-didsemver_diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. didsemver_diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-didsemver_doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. didsemver_doctor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-didsemver_blast_radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. didsemver_blast_radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-specification-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle &amp; Specification Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle &amp; Specification Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10-didsemver_list_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. didsemver_list_features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-didsemver_add_feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. didsemver_add_feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-didsemver_update_feature_spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. didsemver_update_feature_spec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-didsemver_add_rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. didsemver_add_rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-didsemver_check_tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. didsemver_check_tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-didsemver_deprecate_feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. didsemver_deprecate_feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-didsemver_remove_feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. didsemver_remove_feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-documents-narration-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance Documents &amp; Narration Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance Documents &amp; Narration Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#17-didsemver_add_prd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. didsemver_add_prd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-didsemver_add_rfc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. didsemver_add_rfc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-didsemver_add_sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. didsemver_add_sop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-didsemver_add_adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. didsemver_add_adr
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-didsemver_generate_docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. didsemver_generate_docs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-didsemver_narrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. didsemver_narrate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning-swarm-adoption-hook-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning, Swarm, Adoption &amp; Hook Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Learning, Swarm, Adoption &amp; Hook Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#23-didsemver_learn_invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. didsemver_learn_invariant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-didsemver_lease" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. didsemver_lease
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-didsemver_adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. didsemver_adopt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-didsemver_dispatch_subagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. didsemver_dispatch_subagent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-didsemver_promote_pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. didsemver_promote_pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-didsemver_capture_memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. didsemver_capture_memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-didsemver_telemetry_tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. didsemver_telemetry_tail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#30-didsemver_hook_gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. didsemver_hook_gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+  
+
+
+<h1 id="mcp-tools-reference">MCP Tools Reference</h1>
+<p>DID-SemVer v0.1.0 exposes <strong>30</strong> JSON-RPC 2.0 tools over newline-delimited stdio via <code>didsemver mcp</code>.</p>
+<h2 id="protocol-handshake">Protocol &amp; Handshake</h2>
+<ul>
+<li><strong>Protocol Version</strong>: <code>2024-11-05</code></li>
+<li><strong>Server Info</strong>: <code>{"name": "didsemver-mcp", "version": "0.1.0"}</code></li>
+<li><strong>Supported Methods</strong>: <code>initialize</code>, <code>notifications/initialized</code>, <code>tools/list</code>, <code>tools/call</code></li>
+<li><strong>Standard Error Codes</strong>: <code>-32600</code> (Invalid Request), <code>-32601</code> (Method not found), <code>-32000</code> (Tool execution error)</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"initialize"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{}}</span>
+</code></pre></div>
+<p>All <code>tools/call</code> requests accept an optional <code>root</code> (<code>string</code>) parameter that defaults to the working directory passed to <code>didsemver mcp --root &lt;path&gt;</code>. Tool responses are wrapped in MCP text content: <code>result.content[0].text</code> containing serialized JSON.</p>
+<hr />
+<h2 id="tool-catalog-summary-30-tools">Tool Catalog Summary (30 Tools)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Governance &amp; Integrity</strong></td>
+<td style="text-align: left;"><code>didsemver_scan</code>, <code>didsemver_resolve</code>, <code>didsemver_validate</code>, <code>didsemver_compile_bump</code>, <code>didsemver_demote</code>, <code>didsemver_verify_integrity</code>, <code>didsemver_diff</code>, <code>didsemver_doctor</code>, <code>didsemver_blast_radius</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lifecycle &amp; Specs</strong></td>
+<td style="text-align: left;"><code>didsemver_list_features</code>, <code>didsemver_add_feature</code>, <code>didsemver_update_feature_spec</code>, <code>didsemver_add_rule</code>, <code>didsemver_check_tasks</code>, <code>didsemver_deprecate_feature</code>, <code>didsemver_remove_feature</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Governance Docs &amp; Narration</strong></td>
+<td style="text-align: left;"><code>didsemver_add_prd</code>, <code>didsemver_add_rfc</code>, <code>didsemver_add_sop</code>, <code>didsemver_add_adr</code>, <code>didsemver_generate_docs</code>, <code>didsemver_narrate</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Learning, Swarm &amp; Hooks</strong></td>
+<td style="text-align: left;"><code>didsemver_learn_invariant</code>, <code>didsemver_lease</code>, <code>didsemver_adopt</code>, <code>didsemver_dispatch_subagent</code>, <code>didsemver_promote_pipeline</code>, <code>didsemver_capture_memory</code>, <code>didsemver_telemetry_tail</code>, <code>didsemver_hook_gate</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="governance-integrity-tools">Governance &amp; Integrity Tools</h2>
+<h3 id="1-didsemver_scan">1. <code>didsemver_scan</code></h3>
+<p>Scan <code>.agent-gov/</code> + source AST and return Dual-Layer DID-SemVer, violations, and Merkle root.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional): Project root directory.</li>
+<li><code>stage</code> (<code>string</code>, optional): Target stage code to evaluate (e.g., <code>"0x02-ALP"</code>).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_scan"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"root"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span><span class="w"> </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x02-ALP"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>short_version</code>, <code>gov_digest</code>, <code>version</code>, <code>human_summary</code> (concise narration), <code>profile</code>, <code>manifest_state</code>, <code>merkle_root</code>, <code>gatekeeper_passed</code>, <code>features</code>, <code>rules_count</code>, <code>violations</code>.</li>
+</ul>
+<h3 id="2-didsemver_resolve">2. <code>didsemver_resolve</code></h3>
+<p>Resolve a Layer-1 short SemVer, 6-char <code>gov_digest</code>, or full Layer-2 vector to its full metadata and prose narration.</p>
+<ul>
+<li><strong>Required</strong>: <code>query</code> (or alias <code>identifier</code> / <code>version</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional): Project root directory.</li>
+<li><code>query</code> (<code>string</code>): Short SemVer (e.g., <code>"1.2.0-bet.1"</code>), 6-char <code>gov_digest</code>, or full vector.</li>
+<li><code>identifier</code> (<code>string</code>, alias for <code>query</code>)</li>
+<li><code>version</code> (<code>string</code>, alias for <code>query</code>)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_resolve"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0-drf.1"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>found</code> (<code>bool</code>), <code>source</code> (<code>"MANIFEST.lock"</code> | <code>"VERSION_LEDGER.md"</code> | <code>"live_scan"</code>), <code>short_version</code>, <code>gov_digest</code>, <code>vector</code>, <code>merkle_root</code> (when from <code>MANIFEST.lock</code>), <code>human_summary</code>, <code>human_narrative</code> (or <code>error</code> when <code>found: false</code>).</li>
+</ul>
+<h3 id="3-didsemver_validate">3. <code>didsemver_validate</code></h3>
+<p>Read-only stage-gate evaluation (AST, stubs, K2 invariants, assertions) with zero mutation.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>stage</code> (<code>string</code>, optional): Target stage to evaluate.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_validate"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x03-BET"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>gatekeeper_passed</code>, <code>reason</code>, <code>violations</code>.</li>
+</ul>
+<h3 id="4-didsemver_compile_bump">4. <code>didsemver_compile_bump</code></h3>
+<p>Run gatekeeper compilation, sign <code>MANIFEST.lock</code> with Ed25519, and append hash-chained <code>LEDGER.jsonl</code>.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>stage</code> (<code>string</code>, optional): Target stage to promote to.</li>
+<li><code>bump_override</code> (<code>string</code>, optional, enum <code>["MAJOR", "MINOR", "PATCH"]</code>): Override SemVer bump.</li>
+<li><code>dry_run</code> (<code>boolean</code>, optional, default <code>false</code>): Compute next version without writing files.</li>
+<li><code>strict</code> (<code>boolean</code>, optional): Schema flag accepted for parity with CLI.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_compile_bump"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x02-ALP"</span><span class="p">,</span><span class="w"> </span><span class="nt">"bump_override"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MINOR"</span><span class="p">,</span><span class="w"> </span><span class="nt">"dry_run"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>short_version</code>, <code>gov_digest</code>, <code>version</code>, <code>human_summary</code>, <code>gatekeeper_passed</code>, <code>merkle_root</code>, <code>violations</code>.</li>
+</ul>
+<h3 id="5-didsemver_demote">5. <code>didsemver_demote</code></h3>
+<p>Demote governance stage to a lower stage (e.g., <code>0x03-BET</code>) with a mandatory audit reason in <code>LEDGER.jsonl</code>.</p>
+<ul>
+<li><strong>Required</strong>: <code>stage</code>, <code>reason</code></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>stage</code> (<code>string</code>, required): Target lower stage code.</li>
+<li><code>reason</code> (<code>string</code>, required): Audit reason recorded in <code>LEDGER.jsonl</code>.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_demote"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x02-ALP"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Regression found in checkout integration"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>short_version</code>, <code>gov_digest</code>, <code>stage</code>, <code>reason</code>.</li>
+</ul>
+<h3 id="6-didsemver_verify_integrity">6. <code>didsemver_verify_integrity</code></h3>
+<p>Verify Ed25519 <code>MANIFEST.lock</code> signature and <code>LEDGER.jsonl</code> hash-chain integrity.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_verify_integrity"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>manifest_state</code>, <code>ledger_chain_ok</code>, <code>ledger_problems</code>.</li>
+</ul>
+<h3 id="7-didsemver_diff">7. <code>didsemver_diff</code></h3>
+<p>Compare live governance rules and source Merkle against <code>MANIFEST.lock</code>.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_diff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>has_manifest</code>, <code>merkle_changed</code>, <code>manifest_merkle</code>, <code>live_merkle</code>, <code>added_rules</code>, <code>removed_rules</code>, <code>modified_rules</code>, <code>stage_delta</code>.</li>
+</ul>
+<h3 id="8-didsemver_doctor">8. <code>didsemver_doctor</code></h3>
+<p>Diagnose and optionally repair governance anomalies.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>fix</code> (<code>boolean</code>, optional, default <code>false</code>): Auto-repair safe anomalies (e.g., orphan <code>features.json</code> entries).</li>
+<li><code>reset_baseline_feature</code> (<code>string</code>, optional): Reset <code>baseline_source_merkle</code> for a specific feature.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_doctor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>healthy</code>, <code>issues</code>, <code>repairs</code>, <code>baseline_reset</code> (when <code>reset_baseline_feature</code> is set).</li>
+</ul>
+<h3 id="9-didsemver_blast_radius">9. <code>didsemver_blast_radius</code></h3>
+<p>Compute transitive reverse-dependency blast radius for a Rule-ID.</p>
+<ul>
+<li><strong>Required</strong>: <code>rule_id</code></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>rule_id</code> (<code>string</code>, required): Target Rule ID (e.g., <code>"CORE-01.1"</code>).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_blast_radius"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"rule_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CORE-01.1"</span><span class="p">}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>rule_id</code>, <code>direct_dependents</code>, <code>transitive_dependents</code>, <code>affected_features</code>, <code>affected_files</code>, <code>total_impacted_rules</code>.</li>
+</ul>
+<hr />
+<h2 id="lifecycle-specification-tools">Lifecycle &amp; Specification Tools</h2>
+<h3 id="10-didsemver_list_features">10. <code>didsemver_list_features</code></h3>
+<p>List all <code>FEAT_*</code> modules with lifecycle status, rule counts, and bound file metrics.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_list_features"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>features</code> (list of feature metadata dicts with <code>feature</code>, <code>status</code>, <code>rules_count</code>, <code>files_count</code>, <code>tests_count</code>).</li>
+</ul>
+<h3 id="11-didsemver_add_feature">11. <code>didsemver_add_feature</code></h3>
+<p>Scaffold a new <code>FEAT_*</code> module with optional full spec bindings so zero manual <code>SPECS.md</code> editing is needed.</p>
+<ul>
+<li><strong>Required</strong>: <code>feature_name</code> (or alias <code>name</code> / <code>feature</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>feature_name</code> (<code>string</code>, aliases: <code>name</code>, <code>feature</code>): Feature name (e.g., <code>"AUTH"</code> or <code>"FEAT_AUTH"</code>).</li>
+<li><code>files</code> (<code>string[]</code>, optional): Bound implementation file paths.</li>
+<li><code>tests</code> (<code>string[]</code>, optional): Bound test file paths.</li>
+<li><code>symbols</code> (<code>string[]</code>, optional): Required AST/Lexer symbol names.</li>
+<li><code>verify_cmd</code> (<code>string</code>, optional): Verification command.</li>
+<li><code>constraint</code> (<code>string</code>, optional): Rule constraint text.</li>
+<li><code>verification</code> (<code>string</code>, optional): Verification description.</li>
+<li><code>depends</code> (<code>string[]</code>, optional): Dependent Rule IDs.</li>
+<li><code>ears</code> (<code>string[]</code>, optional): EARS requirements (<code>WHEN ... THE SYSTEM SHALL ...</code>).</li>
+<li><code>branch</code> (<code>string</code>, optional): Associated git branch.</li>
+<li><code>issue</code> (<code>string</code>, optional): Associated issue/ticket ID.</li>
+<li><code>potential_risk</code> (<code>object</code>, optional): Risk object (<code>level</code>, <code>summary</code>, <code>mitigation</code>).</li>
+<li><code>force</code> (<code>boolean</code>, optional): Overwrite existing feature templates.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_add_feature"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILLING"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"src/billing/checkout.py"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"tests"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"tests/test_checkout.py"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"symbols"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"process_payment"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"verify_cmd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pytest tests/test_checkout.py"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>created_files</code> (list of created file paths).</li>
+</ul>
+<h3 id="12-didsemver_update_feature_spec">12. <code>didsemver_update_feature_spec</code></h3>
+<p>Update an existing <code>FEAT_*</code> <code>SPECS.md</code> YAML block (<code>impl.files</code>, <code>impl.tests</code>, <code>impl.symbols</code>, <code>verify.cmd</code>, <code>constraint</code>, <code>ears</code>, <code>potential_risk</code>, checkboxes) without manual file editing.</p>
+<ul>
+<li><strong>Required</strong>: <code>feature_name</code> (or alias <code>name</code> / <code>feature</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>feature_name</code> (<code>string</code>, aliases: <code>name</code>, <code>feature</code>)</li>
+<li><code>rule_id</code> (<code>string</code>, optional): Specific Rule ID to update (defaults to primary rule).</li>
+<li><code>files</code>, <code>tests</code>, <code>symbols</code>, <code>verify_cmd</code>, <code>constraint</code>, <code>verification</code>, <code>depends</code>, <code>ears</code>, <code>branch</code>, <code>issue</code>, <code>potential_risk</code> (all optional)</li>
+<li><code>check_specs</code> (<code>boolean</code>, optional, default <code>false</code>): Mark <code>[ ]</code> checkboxes as <code>[x]</code> in <code>spec_file</code>.</li>
+<li><code>spec_file</code> (<code>string</code>, optional, default <code>"SPECS.md"</code>): Target spec filename inside the feature directory.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_update_feature_spec"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILLING"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"verify_cmd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pytest -q tests/test_checkout.py"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"check_specs"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>feature</code>, <code>spec_file</code>, <code>rule_id</code>, <code>updated_fields</code>.</li>
+</ul>
+<h3 id="13-didsemver_add_rule">13. <code>didsemver_add_rule</code></h3>
+<p>Append a structured <code>[RULE: ...]</code> YAML block to an existing <code>FEAT_*</code> spec file without manual markdown editing.</p>
+<ul>
+<li><strong>Required</strong>: <code>feature_name</code> (or alias <code>name</code> / <code>feature</code>), <code>rule_id</code>, <code>title</code></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>feature_name</code> (<code>string</code>, aliases: <code>name</code>, <code>feature</code>)</li>
+<li><code>rule_id</code> (<code>string</code>, required): Unique Rule ID (e.g., <code>"BILL-02.1"</code>).</li>
+<li><code>title</code> (<code>string</code>, required): Rule title.</li>
+<li><code>target</code> (<code>string</code>, optional): Target description.</li>
+<li><code>files</code>, <code>tests</code>, <code>symbols</code> (<code>string[]</code>, optional)</li>
+<li><code>verify_cmd</code> (<code>string</code>, optional)</li>
+<li><code>potential_risk</code> (<code>object</code>, optional)</li>
+<li><code>spec_file</code> (<code>string</code>, optional, default <code>"SPECS.md"</code>)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_add_rule"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILLING"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"rule_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILL-02.1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Idempotent webhook handler"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"src/billing/webhooks.py"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>feature</code>, <code>rule_id</code>, <code>spec_file</code>.</li>
+</ul>
+<h3 id="14-didsemver_check_tasks">14. <code>didsemver_check_tasks</code></h3>
+<p>Mark <code>[ ]</code> -&gt; <code>[x]</code> in <code>FEAT_*/TASKS.md</code> and <code>SPECS.md</code> cleanly via MCP before <code>0x04-RCD</code> promotion.</p>
+<ul>
+<li><strong>Required</strong>: <code>feature_name</code> (or alias <code>name</code> / <code>feature</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>feature_name</code> (<code>string</code>, aliases: <code>name</code>, <code>feature</code>)</li>
+<li><code>tasks</code> (<code>string[]</code>, optional): Specific task substrings to check.</li>
+<li><code>all_tasks</code> (<code>boolean</code>, optional, default <code>true</code>): Check all open tasks when <code>tasks</code> is omitted.</li>
+<li><code>check_specs</code> (<code>boolean</code>, optional, default <code>true</code>): Also check checkboxes in <code>SPECS.md</code>.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_check_tasks"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILLING"</span><span class="p">,</span><span class="w"> </span><span class="nt">"all_tasks"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"check_specs"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>feature</code>, <code>checked_count</code>, <code>files_updated</code>.</li>
+</ul>
+<h3 id="15-didsemver_deprecate_feature">15. <code>didsemver_deprecate_feature</code></h3>
+<p>Mark a <code>FEAT_*</code> module as deprecated without breaking historical ledger records.</p>
+<ul>
+<li><strong>Required</strong>: <code>feature_name</code> (or alias <code>name</code> / <code>feature</code>)</li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional), <code>feature_name</code> (<code>string</code>, aliases: <code>name</code>, <code>feature</code>)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_deprecate_feature"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LEGACY_API"</span><span class="p">}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>feature</code>, <code>status</code>.</li>
+</ul>
+<h3 id="16-didsemver_remove_feature">16. <code>didsemver_remove_feature</code></h3>
+<p>Archive or purge a <code>FEAT_*</code> module after checking reverse dependencies.</p>
+<ul>
+<li><strong>Required</strong>: <code>feature_name</code> (or alias <code>name</code> / <code>feature</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>feature_name</code> (<code>string</code>, aliases: <code>name</code>, <code>feature</code>)</li>
+<li><code>archive</code> (<code>boolean</code>, optional, default <code>true</code>): Move to <code>.agent-gov/archive/</code> instead of deleting permanently.</li>
+<li><code>force</code> (<code>boolean</code>, optional, default <code>false</code>): Remove even if other rules depend on it.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_remove_feature"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LEGACY_API"</span><span class="p">,</span><span class="w"> </span><span class="nt">"archive"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>feature</code>, <code>action</code>, <code>path</code> (or <code>blocked_by</code> if reverse dependencies exist).</li>
+</ul>
+<hr />
+<h2 id="governance-documents-narration-tools">Governance Documents &amp; Narration Tools</h2>
+<h3 id="17-didsemver_add_prd">17. <code>didsemver_add_prd</code></h3>
+<p>Create a Product Requirements Document (<code>PRD.md</code>).</p>
+<ul>
+<li><strong>Required</strong>: <code>title</code></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional), <code>title</code> (<code>string</code>), <code>feature_name</code> (<code>string</code>, optional), <code>problem</code> (<code>string</code>, optional), <code>users</code> (<code>string</code>, optional).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_add_prd"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Checkout V2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"feature_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILLING"</span><span class="p">,</span><span class="w"> </span><span class="nt">"problem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"High cart drop-off"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>path</code>, <code>title</code>.</li>
+</ul>
+<h3 id="18-didsemver_add_rfc">18. <code>didsemver_add_rfc</code></h3>
+<p>Create a numbered RFC proposal (<code>RFC-NNN</code>).</p>
+<ul>
+<li><strong>Required</strong>: <code>title</code></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional), <code>title</code> (<code>string</code>), <code>summary</code> (<code>string</code>, optional), <code>proposal</code> (<code>string</code>, optional), <code>status</code> (<code>string</code>, optional, default <code>"draft"</code>).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_add_rfc"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Async Webhook Queue"</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"draft"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>path</code>, <code>rfc_number</code>, <code>title</code>.</li>
+</ul>
+<h3 id="19-didsemver_add_sop">19. <code>didsemver_add_sop</code></h3>
+<p>Create a numbered SOP/Runbook (<code>SOP-NNN</code>).</p>
+<ul>
+<li><strong>Required</strong>: <code>title</code></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional), <code>title</code> (<code>string</code>), <code>trigger</code> (<code>string</code>, optional), <code>rollback</code> (<code>string</code>, optional).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_add_sop"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Key Rotation Procedure"</span><span class="p">,</span><span class="w"> </span><span class="nt">"trigger"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Quarterly rotation"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>path</code>, <code>sop_number</code>, <code>title</code>.</li>
+</ul>
+<h3 id="20-didsemver_add_adr">20. <code>didsemver_add_adr</code></h3>
+<p>Create a version-bound Architecture Decision Record (<code>ADR-NNN</code>).</p>
+<ul>
+<li><strong>Required</strong>: <code>title</code></li>
+<li><strong>Parameters</strong>: <code>root</code> (<code>string</code>, optional), <code>title</code> (<code>string</code>), <code>context</code> (<code>string</code>, optional), <code>decision</code> (<code>string</code>, optional), <code>consequences</code> (<code>string</code>, optional).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_add_adr"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Use Ed25519 Signatures"</span><span class="p">,</span><span class="w"> </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sign MANIFEST.lock with Ed25519"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>path</code>, <code>adr_number</code>, <code>title</code>.</li>
+</ul>
+<h3 id="21-didsemver_generate_docs">21. <code>didsemver_generate_docs</code></h3>
+<p>Generate <code>docs/</code> (<code>ARCHITECTURE</code>, <code>INTERFACE_REFERENCE</code>, <code>ARCH_INVARIANTS</code>, <code>SUBAGENT_CATALOG</code>), <code>llms.txt</code>, <code>llms-full.txt</code>, <code>.well-known/agent.json</code>, <code>CHANGELOG.md</code>, and <code>.agent-gov/LEAN_INDEX.md</code>.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>include_changelog</code> (<code>boolean</code>, optional, default <code>true</code>)</li>
+<li><code>include_index</code> (<code>boolean</code>, optional, default <code>true</code>)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_generate_docs"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"include_changelog"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"include_index"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>docs_files</code>, <code>changelog</code> (when <code>include_changelog: true</code>), <code>lean_index</code> (when <code>include_index: true</code>).</li>
+</ul>
+<h3 id="22-didsemver_narrate">22. <code>didsemver_narrate</code></h3>
+<p>Translate any Dual-Layer DID-SemVer vector (or the current project version) into polished human-readable release prose using the configurable lexicon (<code>lexicon.yaml</code>).</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional): Project root directory (used to load <code>GovConfig</code>, <code>.agent-gov/lexicon.yaml</code>, and <code>GovernanceSnapshot</code> rule titles).</li>
+<li><code>vector</code> (<code>string</code>, optional): Explicit Dual-Layer DID-SemVer vector string to narrate. Defaults to the current project version from <code>scan_governance(root)</code>.</li>
+<li><code>lang</code> (<code>string</code>, optional, enum <code>["en", "id"]</code>): Target language. Defaults to <code>narrator.default_lang</code> (<code>"en"</code>).</li>
+<li><code>mode</code> (<code>string</code>, optional, enum <code>["concise", "narrative"]</code>): Accepted in schema; the tool returns <strong>both</strong> <code>concise</code> and <code>narrative</code> fields simultaneously.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_narrate"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>short_version</code>, <code>gov_digest</code>, <code>vector</code>, <code>concise</code>, <code>narrative</code>.</li>
+</ul>
+<hr />
+<h2 id="learning-swarm-adoption-hook-tools">Learning, Swarm, Adoption &amp; Hook Tools</h2>
+<h3 id="23-didsemver_learn_invariant">23. <code>didsemver_learn_invariant</code></h3>
+<p>Record a recurring agent mistake as a permanent K2 invariant rule.</p>
+<ul>
+<li><strong>Required</strong>: <code>rule_id</code>, <code>title</code>, <code>pattern</code>, <code>message</code></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>rule_id</code> (<code>string</code>, required)</li>
+<li><code>title</code> (<code>string</code>, required)</li>
+<li><code>pattern</code> (<code>string</code>, required)</li>
+<li><code>message</code> (<code>string</code>, required)</li>
+<li><code>kind</code> (<code>string</code>, optional, default <code>"pattern"</code>): <code>"pattern"</code> or <code>"call"</code>.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_learn_invariant"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"rule_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LRN-01"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forbid eval calls"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"pattern"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eval"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dynamic eval() is forbidden"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>learned_file</code>, <code>rule_id</code>.</li>
+</ul>
+<h3 id="24-didsemver_lease">24. <code>didsemver_lease</code></h3>
+<p>Manage multi-session file leases (<code>acquire</code>, <code>release</code>, <code>list</code>) with stale-lock auto-sweep.</p>
+<ul>
+<li><strong>Required</strong>: <code>action</code> (<code>file_path</code> and <code>session_id</code> are required when <code>action</code> is <code>"acquire"</code> or <code>"release"</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>action</code> (<code>string</code>, required, enum <code>["list", "acquire", "release"]</code>)</li>
+<li><code>file_path</code> (<code>string</code>, optional)</li>
+<li><code>session_id</code> (<code>string</code>, optional)</li>
+<li><code>ttl_s</code> (<code>integer</code>, optional, default <code>300</code>)</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_lease"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acquire"</span><span class="p">,</span><span class="w"> </span><span class="nt">"file_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/app.py"</span><span class="p">,</span><span class="w"> </span><span class="nt">"session_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"agent-1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ttl_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>:</li>
+<li><code>action: "list"</code> -&gt; <code>leases</code></li>
+<li><code>action: "acquire"</code> -&gt; <code>ok</code>, <code>message</code></li>
+<li><code>action: "release"</code> -&gt; <code>released</code></li>
+</ul>
+<h3 id="25-didsemver_adopt">25. <code>didsemver_adopt</code></h3>
+<p>Retroactively adopt an existing brownfield codebase into <code>.agent-gov/</code> with AST discovery, baseline Merkle reset, legacy debt quarantine, and optional isolated subagents.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>profile</code> (<code>string</code>, optional): Override auto-detected governance profile.</li>
+<li><code>dry_run</code> (<code>boolean</code>, optional, default <code>false</code>): Preview without writing files.</li>
+<li><code>use_subagents</code> (<code>boolean</code>, optional, default <code>false</code>): Dispatch isolated adopter subagents.</li>
+<li><code>runner_cmd</code> (<code>string</code>, optional): Allowed runner CLI binary.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">26</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_adopt"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"web-api"</span><span class="p">,</span><span class="w"> </span><span class="nt">"dry_run"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>profile</code>, <code>short_version</code>, <code>gov_digest</code>, <code>adopted_features</code>, <code>legacy_debt_count</code>, <code>receipts_count</code>.</li>
+</ul>
+<h3 id="26-didsemver_dispatch_subagent">26. <code>didsemver_dispatch_subagent</code></h3>
+<p>Dispatch isolated ephemeral subagent(s) with watchdog circuit breaker and Ed25519 receipts.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>feature</code> (<code>string</code>, optional, aliases: <code>feature_name</code>, <code>name</code>): Target feature; if omitted, dispatches across all active features.</li>
+<li><code>role</code> (<code>string</code>, optional, alias: <code>agent_role</code>, default <code>"feature-implementer"</code>): Canonical roles are <code>feature-implementer</code>, <code>verifier</code>, <code>security-auditor</code>.<ul>
+<li><strong>Role Aliases</strong>: <code>"feature-worker"</code>, <code>"worker"</code>, <code>"implementer"</code> -&gt; <code>"feature-implementer"</code>; <code>"auditor"</code>, <code>"security"</code> -&gt; <code>"security-auditor"</code>; <code>"verify"</code> -&gt; <code>"verifier"</code>.</li>
+</ul>
+</li>
+<li><code>runner_cmd</code> (<code>string</code>, optional): Allowed runner CLI binary.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_dispatch_subagent"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"feature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BILLING"</span><span class="p">,</span><span class="w"> </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auditor"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>receipts</code> (list of signed <code>SubagentReceipt</code> objects).</li>
+</ul>
+<h3 id="27-didsemver_promote_pipeline">27. <code>didsemver_promote_pipeline</code></h3>
+<p>Run progressive stage-gate compilation from the current stage up to <code>target_stage</code> (<code>0x01-PRT</code>..<code>0x05-PRD</code>), optionally checking tasks and dispatching the 3-role consensus swarm before <code>0x04-RCD</code>.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>target_stage</code> (<code>string</code>, optional, alias: <code>stage</code>, default <code>"0x03-BET"</code>)</li>
+<li><code>check_tasks</code> (<code>boolean</code>, optional, default <code>false</code>): Mark active feature tasks <code>[x]</code> before running pipeline.</li>
+<li><code>dispatch_consensus</code> (<code>boolean</code>, optional, default <code>false</code>): Dispatch all 3 consensus roles before <code>0x04-RCD</code>.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_promote_pipeline"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"target_stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x03-BET"</span><span class="p">,</span><span class="w"> </span><span class="nt">"check_tasks"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>ok</code>, <code>reached_stage</code> (or <code>stopped_at</code> when blocked), <code>steps</code> (list of <code>{stage, passed, short_version, violations}</code>).</li>
+</ul>
+<h3 id="28-didsemver_capture_memory">28. <code>didsemver_capture_memory</code></h3>
+<p>Capture a secret-scrubbed memory snapshot and refresh <code>.agent-gov/LEAN_INDEX.md</code>.</p>
+<ul>
+<li><strong>Required</strong>: <code>scope</code>, <code>summary</code></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>scope</code> (<code>string</code>, required): Memory scope label (e.g., <code>"architecture"</code>).</li>
+<li><code>summary</code> (<code>string</code>, required): Concise memory summary.</li>
+<li><code>payload</code> (<code>object</code>, optional): Structured metadata (scrubbed against <code>security.secret_patterns</code>).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_capture_memory"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth"</span><span class="p">,</span><span class="w"> </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Switched JWT signing to Ed25519"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: Memory snapshot metadata (<code>ok</code>, <code>path</code>, <code>scope</code>, <code>summary</code>, <code>semver</code>).</li>
+</ul>
+<h3 id="29-didsemver_telemetry_tail">29. <code>didsemver_telemetry_tail</code></h3>
+<p>Read recent <code>TELEMETRY_LEDGER.jsonl</code> events.</p>
+<ul>
+<li><strong>Required</strong>: <em>none</em></li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>limit</code> (<code>integer</code>, optional, default <code>20</code>): Maximum number of recent events to return.</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_telemetry_tail"</span><span class="p">,</span><span class="w"> </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">}}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>events</code> (list of telemetry event objects).</li>
+</ul>
+<h3 id="30-didsemver_hook_gate">30. <code>didsemver_hook_gate</code></h3>
+<p>Evaluate an official CLI or Git hook against anti-tamper, file-lease, Conventional Commit, secret, and K2 invariant gates.</p>
+<ul>
+<li><strong>Required</strong>: <code>hook_name</code> (or alias <code>event</code> / <code>hook</code>)</li>
+<li><strong>Parameters</strong>:</li>
+<li><code>root</code> (<code>string</code>, optional)</li>
+<li><code>hook_name</code> (<code>string</code>, aliases: <code>event</code>, <code>hook</code>): Hook name (e.g., <code>"PreToolUse"</code>, <code>"GitCommitMsg"</code>, <code>"Stop"</code>).</li>
+<li><code>cli</code> (<code>string</code>, optional): Host CLI format hint.</li>
+<li><code>payload</code> (<code>object</code>, optional): Hook event payload (<code>tool_input</code>, <code>file_path</code>, <code>command</code>, <code>content</code>, <code>message</code>, <code>session_id</code>, etc.).</li>
+<li><strong>Example Payload</strong>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tools/call"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"didsemver_hook_gate"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"hook_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PreToolUse"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"file_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">".agent-gov/MANIFEST.lock"</span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Response Fields</strong>: <code>allowed</code> (<code>bool</code>), <code>hook</code> (<code>string</code>), <code>reason</code> (<code>string</code>).</li>
+</ul>
+<p>*[AST]: Abstract Syntax Tree
+*[DID]: Deterministic Identifier Digest
+*[DRF]: Draft Stage (0x00-DRF)
+*[PRT]: Prototype Stage (0x01-PRT)
+*[ALP]: Alpha Stage (0x02-ALP)
+*[BET]: Beta Stage (0x03-BET)
+*[RCD]: Release Candidate Stage (0x04-RCD)
+*[PRD]: Production Stage (0x05-PRD)
+*[MCP]: Model Context Protocol
+*[ADR]: Architecture Decision Record
+*[RFC]: Request for Comments
+*[SOP]: Standard Operating Procedure</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" hidden>
+        
+          
+          <a href="../cli/git-and-system/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Git &amp; System">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Git & System
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--next" aria-label="Next: Configuration &amp; Profiles">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Configuration & Profiles
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

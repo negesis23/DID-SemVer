@@ -1,0 +1,2961 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete reference for CLI and hook POSIX exit codes, PreToolUse veto behavior, domain exceptions, and all governance violation codes.">
+      
+      
+      
+        <link rel="canonical" href="https://didsemver.dev/latest/03-reference/exit-codes/">
+      
+      
+        <link rel="prev" href="../lexicon-schema/">
+      
+      
+        <link rel="next" href="../../04-explanation/hexagonal-architecture/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Exit Codes & Gatekeeper Catalog - didsemver Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exit-codes-gatekeeper-violation-catalog" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="didsemver Documentation" class="md-header__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            didsemver Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Exit Codes & Gatekeeper Catalog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-tutorials/01-greenfield-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-explanation/hexagonal-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Explanation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Governance
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="didsemver Documentation" class="md-nav__button md-logo" aria-label="didsemver Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    didsemver Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/didsemver/didsemver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tutorials/01-greenfield-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Greenfield Setup
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tutorials/02-brownfield-adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Brownfield Adoption
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/ci-cd-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD Quality Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/custom-security-and-analysis-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Security & Analysis Rules
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/mcp-and-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP & Multi-CLI Plugins
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/narrator-and-lexicon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrator & Lexicon Customization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/swarm-and-worktrees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swarm, Leases & Watchdog
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-guides/sovereign-git-releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sovereign Git & Conventional Releases
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle & Specs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/adopt-swarm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopt & Swarm
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/git-and-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & System
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Tools
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Profiles
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lexicon-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexicon Schema
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exit Codes & Violations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exit Codes & Violations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#posix-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POSIX Exit Codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hook-exit-code-2-pretooluse-gatekeeper-vetoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hook Exit Code 2 (PreToolUse &amp; Gatekeeper Vetoes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domain-exceptions-didsemverdomainerrors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain Exceptions (didsemver.domain.errors)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#violation-record-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Violation Record Schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-ast-violation-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance &amp; AST Violation Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance &amp; AST Violation Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-parsing-topology-0x00-drf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spec Parsing &amp; Topology (0x00-DRF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-binding-ast-checks-0x01-prt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Binding &amp; AST Checks (0x01-PRT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-invariants-test-quality-0x02-alp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security, Invariants &amp; Test Quality (0x02-ALP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-execution-0x03-bet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Execution (0x03-BET)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-candidate-consensus-0x04-rcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Candidate Consensus (0x04-RCD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production-seal-0x05-prd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production Seal (0x05-PRD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/hexagonal-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/dual-layer-semver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dual-Layer DID-SemVer
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/stage-lifecycle-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage Lifecycle & Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/universal-ast-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Universal AST & Configurable Gates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-explanation/deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADRs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADRs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-001-hexagonal-src-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001 Hexagonal src/ Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-002-deterministic-nlg-narrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002 Deterministic NLG Narrator
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/adr/ADR-003-extensible-config-and-j2-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003 Extensible Config & Jinja2 Templates
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFCs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RFCs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/rfc/RFC-001-universal-language-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-001 Universal Language Detector
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-001-circuit-breaker-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-001 Circuit Breaker Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-governance/runbooks/SOP-002-key-rotation-and-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOP-002 Key Rotation & Recovery
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#posix-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POSIX Exit Codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hook-exit-code-2-pretooluse-gatekeeper-vetoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hook Exit Code 2 (PreToolUse &amp; Gatekeeper Vetoes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domain-exceptions-didsemverdomainerrors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain Exceptions (didsemver.domain.errors)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#violation-record-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Violation Record Schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-ast-violation-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance &amp; AST Violation Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance &amp; AST Violation Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spec-parsing-topology-0x00-drf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spec Parsing &amp; Topology (0x00-DRF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-binding-ast-checks-0x01-prt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Binding &amp; AST Checks (0x01-PRT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-invariants-test-quality-0x02-alp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security, Invariants &amp; Test Quality (0x02-ALP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-execution-0x03-bet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Execution (0x03-BET)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-candidate-consensus-0x04-rcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Candidate Consensus (0x04-RCD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production-seal-0x05-prd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production Seal (0x05-PRD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+  
+
+
+<h1 id="exit-codes-gatekeeper-violation-catalog">Exit Codes &amp; Gatekeeper Violation Catalog</h1>
+<h2 id="posix-exit-codes">POSIX Exit Codes</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Exit Code</th>
+<th style="text-align: left;">Context</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">All CLI commands &amp; hooks</td>
+<td style="text-align: left;">Operation succeeded, validation/gatekeeper passed, or hook allowed the action.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">CLI commands</td>
+<td style="text-align: left;">General runtime error, unhandled <code>DidSemVerError</code>, missing required CLI arguments (e.g., <code>lease acquire</code> without <code>--file</code>), failed <code>verify</code>/<code>doctor</code>/<code>resolve</code>/<code>promote</code>/<code>demote</code>/<code>dispatch</code>/<code>swarm</code>/<code>git</code>, or <code>validate</code>/<code>status</code>/<code>compile</code> invoked with <code>--strict</code> when BLOCKER violations exist.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>2</code></td>
+<td style="text-align: left;"><code>didsemver hook</code></td>
+<td style="text-align: left;"><strong>Hook Gatekeeper active veto.</strong> The evaluated hook (<code>PreToolUse</code>, <code>BeforeTool</code>, <code>GitCommitMsg</code>, <code>Stop</code>, <code>SubagentStop</code>, <code>AfterAgent</code>) blocked the operation. The formatted host-CLI JSON response is written to <code>stdout</code> and the veto reason is written to <code>stderr</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>130</code></td>
+<td style="text-align: left;">All CLI commands</td>
+<td style="text-align: left;">Process interrupted by <code>SIGINT</code> (<code>Ctrl+C</code>) or <code>SIGTERM</code> via <code>_install_signal_handlers</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="hook-exit-code-2-pretooluse-gatekeeper-vetoes">Hook Exit Code <code>2</code> (<code>PreToolUse</code> &amp; Gatekeeper Vetoes)</h2>
+<p>When <code>didsemver hook &lt;hook_name&gt;</code> returns exit code <code>2</code>, the host AI CLI or Git hook <strong>must abort</strong> the pending action. In <code>PreToolUse</code> / <code>BeforeTool</code>, gates are evaluated in the following order:</p>
+<ol>
+<li><strong>Malformed Hook Payload</strong>: Payload fails <code>HOOK_PAYLOAD_SCHEMA</code> validation.</li>
+<li><strong>Anti-Tamper Protection (<code>HOOK_VETO_TAMPER</code>)</strong>: Target file matches <code>protected_gov_paths</code> (e.g., <code>.agent-gov/MANIFEST.lock</code>, <code>LEDGER.jsonl</code>, <code>trust/</code>, <code>.keys/</code>, <code>FILE_LEASES.json</code>, <code>WATCHDOG_STATE.json</code>, <code>SUBAGENT_RECEIPTS/</code>).</li>
+<li><strong>Dangerous Bash Command (<code>HOOK_VETO_BASH</code>)</strong>: Shell command matches <code>security.dangerous_bash_patterns</code> or <code>security.extra_dangerous_bash_patterns</code> (e.g., <code>rm -rf</code>, <code>git push --force</code>, <code>git commit --no-verify</code>, <code>curl | sh</code>, shell edits to signed trust files).</li>
+<li><strong>Git Commit / Push Governance Gate (<code>HOOK_VETO_COMMIT_MSG</code>, <code>HOOK_VETO_GIT_GOV</code>, <code>HOOK_VETO_GIT_PUSH</code>)</strong>:</li>
+<li><code>git commit -m "..."</code> with an invalid Conventional Commit header is vetoed.</li>
+<li><code>git commit</code> or <code>git push</code> in a governed repo (<code>.agent-gov/</code> present) runs <code>validate_governance()</code> and vetoes if <code>gatekeeper_passed</code> is <code>false</code>.</li>
+<li><strong>Multi-Session File Lease Conflict (<code>HOOK_VETO_LEASE</code>)</strong>: Target file is actively leased by a different live <code>session_id</code> in <code>FILE_LEASES.json</code>.</li>
+<li><strong>Secret Leak Detection (<code>HOOK_VETO_SECRET</code>)</strong>: Written buffer matches any active <code>scan: true</code> rule in <code>security.secret_patterns</code> or <code>extra_secret_patterns</code>.</li>
+<li><strong>K2 Architectural Invariant Violation</strong>: Written buffer (after stripping comments) matches a K2 <code>forbid</code> clause (<code>kind: call | pattern | term</code>) scoped to the target file glob.</li>
+</ol>
+<p>Other hooks that return exit code <code>2</code> on failure:
+- <code>GitCommitMsg</code> (<code>HOOK_COMMIT_MSG</code>): Invalid Conventional Commit message.
+- <code>Stop</code> / <code>SubagentStop</code> / <code>AfterAgent</code> (<code>HOOK_GATE_STOP</code>): Project fails <code>scan_governance()</code> gatekeeper checks.</p>
+<hr />
+<h2 id="domain-exceptions-didsemverdomainerrors">Domain Exceptions (<code>didsemver.domain.errors</code>)</h2>
+<p>When an unhandled exception reaches the CLI entrypoint (<code>didsemver.entrypoints.cli.app.main</code>), it emits an error payload (JSON to <code>stdout</code> when <code>--json</code> is set, or formatted <code>Error [&lt;code&gt;]: &lt;message&gt;</code> to <code>stderr</code>) and exits with <code>getattr(exc, "exit_code", 1)</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Exception</th>
+<th style="text-align: left;">Inherits From</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>DidSemVerError</code></td>
+<td style="text-align: left;"><code>Exception</code></td>
+<td style="text-align: left;">Base exception class for all DID-SemVer domain errors.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GateBlockedError</code></td>
+<td style="text-align: left;"><code>DidSemVerError</code></td>
+<td style="text-align: left;">Raised when a strict stage-gate evaluation fails.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SecurityVeto</code></td>
+<td style="text-align: left;"><code>DidSemVerError</code></td>
+<td style="text-align: left;">Raised on path traversal, untrusted subagent runner binary, or disallowed verification command.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SigningError</code></td>
+<td style="text-align: left;"><code>DidSemVerError</code></td>
+<td style="text-align: left;">Raised on missing or invalid Ed25519 signing keys, key IDs, or cryptographic signatures.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SpecParseError</code></td>
+<td style="text-align: left;"><code>DidSemVerError</code></td>
+<td style="text-align: left;">Raised on malformed YAML frontmatter or <code>[RULE: ...]</code> governance blocks.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="violation-record-schema"><code>Violation</code> Record Schema</h2>
+<p>Every gatekeeper finding is returned as a <code>Violation</code> object (<code>didsemver.domain.models.violation.Violation</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>code</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><em>required</em></td>
+<td style="text-align: left;">Machine-readable violation identifier (see catalog below).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>severity</code></td>
+<td style="text-align: left;"><code>Severity</code></td>
+<td style="text-align: left;"><code>"BLOCKER"</code></td>
+<td style="text-align: left;"><code>"BLOCKER"</code> or <code>"WARNING"</code>. Only <code>BLOCKER</code> violations fail <code>gatekeeper_passed</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rule_id</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>""</code></td>
+<td style="text-align: left;">Associated governance Rule ID (e.g., <code>CORE-01.1</code>, <code>SEC-01.1</code>), if applicable.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>source_file</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>""</code></td>
+<td style="text-align: left;">Path to the spec or source file where the violation occurred.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>line_no</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">1-based line number of the finding.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>message</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><em>required</em></td>
+<td style="text-align: left;">Human-readable explanation of the violation and remediation context.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gate</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>"0x00-DRF"</code></td>
+<td style="text-align: left;">Stage gate that emitted the violation (<code>0x00-DRF</code> through <code>0x05-PRD</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="governance-ast-violation-codes">Governance &amp; AST Violation Codes</h2>
+<h3 id="spec-parsing-topology-0x00-drf">Spec Parsing &amp; Topology (<code>0x00-DRF</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Violation Code</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Emitted By</th>
+<th style="text-align: left;">Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>SPEC_YAML_ERROR</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>parse_governance_markdown</code></td>
+<td style="text-align: left;">Invalid YAML in file frontmatter or inside a <code>[RULE: ...]</code> fenced YAML block.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SPEC_SCHEMA_INVALID</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>parse_governance_markdown</code></td>
+<td style="text-align: left;"><code>[RULE: ...]</code> YAML block is not a mapping or fails Pydantic <code>RuleSpec</code> schema validation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SPEC_DUPLICATE_ID</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>parse_governance_markdown</code></td>
+<td style="text-align: left;">Duplicate <code>rule_id</code> declared within the same governance Markdown file.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RULE_ID_COLLISION</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>merge_rules</code></td>
+<td style="text-align: left;">Same <code>rule_id</code> declared across multiple governance files.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EARS_SYNTAX_INVALID</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;"><code>ears</code> requirement does not start with <code>WHEN ... THE SYSTEM SHALL ...</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RISK_INVALID_LEVEL</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;"><code>potential_risk.level</code> is not one of <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>, or <code>CRITICAL</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REF_DANGLING</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;">Rule <code>depends</code> references an unknown <code>rule_id</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REF_DEPRECATED</code></td>
+<td style="text-align: left;"><code>WARNING</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;">Rule <code>depends</code> references an inactive or deprecated <code>rule_id</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DEP_CYCLE</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>detect_dep_cycles</code></td>
+<td style="text-align: left;">Circular dependency detected in the rule <code>depends</code> graph.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FEATURE_FILE_MISSING</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;">Active <code>FEAT_*</code> directory is missing a contract file required by the active <code>profile</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MANIFEST_TAMPERED</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;"><code>.agent-gov/MANIFEST.lock</code> Ed25519 signature verification failed (file was modified outside <code>didsemver</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_BROKEN</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_drf</code></td>
+<td style="text-align: left;"><code>.agent-gov/LEDGER.jsonl</code> hash-chain or entry signature verification failed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-binding-ast-checks-0x01-prt">Implementation Binding &amp; AST Checks (<code>0x01-PRT</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Violation Code</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Emitted By</th>
+<th style="text-align: left;">Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>IMPL_UNBOUND</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prt</code></td>
+<td style="text-align: left;">Active rule at stage <code>&gt;= 0x01-PRT</code> does not declare any <code>impl.files</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PATH_TRAVERSAL</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prt</code></td>
+<td style="text-align: left;">Bound file path escapes the project root directory.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FILE_TOO_LARGE</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prt</code></td>
+<td style="text-align: left;">Bound file size exceeds <code>GovConfig.max_file_bytes</code> (default <code>512000</code> bytes).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IMPL_MISSING</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prt</code></td>
+<td style="text-align: left;">Bound <code>impl.files</code> path does not exist on disk.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IMPL_STUB</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>analyze_python</code> / <code>analyze_pygments</code> / <code>analyze_gherkin</code> / <code>analyze_source_file</code></td>
+<td style="text-align: left;">Empty source file, empty function body (<code>pass</code>, <code>...</code>, <code>{}</code>), unimplemented stub marker (<code>NotImplementedError</code>, <code>todo!</code>, <code>unimplemented!</code>), or Gherkin <code>.feature</code> with 0 <code>Scenario:</code> blocks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IMPL_MARKER</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>analyze_python</code> / <code>analyze_pygments</code></td>
+<td style="text-align: left;">Unresolved marker (<code>TODO</code>, <code>FIXME</code>, <code>XXX</code>, <code>HACK</code>, or <code>analysis.extra_todo_markers</code>) found in source comments.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IMPL_SYNTAX</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>analyze_python</code> / <code>analyze_gherkin</code></td>
+<td style="text-align: left;">Python <code>SyntaxError</code> or Gherkin <code>.feature</code> missing <code>Feature:</code> header.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SYMBOL_MISSING</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prt</code></td>
+<td style="text-align: left;">Required <code>impl.symbols</code> entry not found in AST/Lexer symbol extraction across bound implementation files.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NO_CODE_DELTA</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prt</code></td>
+<td style="text-align: left;">Feature's <code>source_merkle</code> is identical to <code>baseline_source_merkle</code> recorded at <code>add-feature</code> time (no implementation code written yet).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="security-invariants-test-quality-0x02-alp">Security, Invariants &amp; Test Quality (<code>0x02-ALP</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Violation Code</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Emitted By</th>
+<th style="text-align: left;">Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>SECRET_LEAK</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>scan_secrets</code> (surfaced in <code>check_alp</code> / <code>check_prt</code>)</td>
+<td style="text-align: left;">Hardcoded secret matching <code>security.secret_patterns</code> or <code>extra_secret_patterns</code> detected in bound source or test files.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>INV_SECRET</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code></td>
+<td style="text-align: left;">K2 invariant secret scan (<code>scan_secrets</code>) matched in files covered by a K2 rule.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TEST_SKIPPED</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code> / <code>analyze_python</code> / <code>analyze_pygments</code></td>
+<td style="text-align: left;">Skipped test decorator (<code>@pytest.mark.skip</code>, <code>@unittest.skip</code>, <code>xfail</code>) or skip call (<code>pytest.skip</code>, <code>it.skip</code>, <code>t.Skip</code>, etc.) detected.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TEST_TAUTOLOGY</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>analyze_python</code></td>
+<td style="text-align: left;">Tautological assertion detected in a bound test file (e.g., <code>assert True</code>, <code>assert x == x</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TEST_NO_ASSERTIONS</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code></td>
+<td style="text-align: left;">Bound test file has <code>0</code> real assertions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REGEX_INVALID</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code></td>
+<td style="text-align: left;">A K2 invariant <code>forbid</code> clause contains an invalid regular expression.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>INV_FORBID</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code></td>
+<td style="text-align: left;">Source file matched a K2 architectural invariant <code>forbid</code> clause (<code>call</code>, <code>pattern</code>, or <code>term</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>INV_REQUIRE</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code></td>
+<td style="text-align: left;">Source file failed a K2 architectural invariant <code>require</code> clause.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RISK_UNMITIGATED</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_alp</code></td>
+<td style="text-align: left;">Rule declares a <code>HIGH</code> or <code>CRITICAL</code> <code>potential_risk</code> without an explicit <code>mitigation</code> or <code>verification</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verification-execution-0x03-bet">Verification Execution (<code>0x03-BET</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Violation Code</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Emitted By</th>
+<th style="text-align: left;">Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>VERIFY_CMD_MISSING</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_bet</code></td>
+<td style="text-align: left;">Stage <code>&gt;= 0x03-BET</code> requires <code>verify.cmd</code> on every active K3 rule.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VERIFY_CMD_DISALLOWED</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_bet</code></td>
+<td style="text-align: left;"><code>verify.cmd</code> contains shell metacharacters, cannot be parsed, uses a binary not in <code>allow_verify_cmds</code>, or passes a flag in <code>security.disallowed_inline_flags</code> (<code>-c</code>, <code>-e</code>, <code>--eval</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VERIFY_FAILED</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_bet</code></td>
+<td style="text-align: left;"><code>verify.cmd</code> exited non-zero, timed out, or failed to execute.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="release-candidate-consensus-0x04-rcd">Release Candidate Consensus (<code>0x04-RCD</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Violation Code</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Emitted By</th>
+<th style="text-align: left;">Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CHECKBOX_INCOMPLETE</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_rcd</code></td>
+<td style="text-align: left;">Rule has unchecked <code>- [ ]</code> task checkboxes (<code>checkboxes_done &lt; checkboxes_total</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CONSENSUS_MISSING</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_rcd</code></td>
+<td style="text-align: left;">Active feature lacks <code>3/3</code> Ed25519-signed <code>COMPLETED</code> subagent receipts (<code>feature-implementer</code>, <code>verifier</code>, <code>security-auditor</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="production-seal-0x05-prd">Production Seal (<code>0x05-PRD</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Violation Code</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Emitted By</th>
+<th style="text-align: left;">Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>MANIFEST_REQUIRED</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prd</code></td>
+<td style="text-align: left;"><code>0x05-PRD</code> requires an existing, valid Ed25519-signed <code>.agent-gov/MANIFEST.lock</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_EMPTY</code></td>
+<td style="text-align: left;"><code>BLOCKER</code></td>
+<td style="text-align: left;"><code>check_prd</code></td>
+<td style="text-align: left;"><code>0x05-PRD</code> requires a non-empty, hash-chained <code>.agent-gov/LEDGER.jsonl</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>*[AST]: Abstract Syntax Tree
+*[DID]: Deterministic Identifier Digest
+*[DRF]: Draft Stage (0x00-DRF)
+*[PRT]: Prototype Stage (0x01-PRT)
+*[ALP]: Alpha Stage (0x02-ALP)
+*[BET]: Beta Stage (0x03-BET)
+*[RCD]: Release Candidate Stage (0x04-RCD)
+*[PRD]: Production Stage (0x05-PRD)
+*[MCP]: Model Context Protocol
+*[ADR]: Architecture Decision Record
+*[RFC]: Request for Comments
+*[SOP]: Standard Operating Procedure</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" hidden>
+        
+          
+          <a href="../lexicon-schema/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lexicon Schema">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lexicon Schema
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../04-explanation/hexagonal-architecture/" class="md-footer__link md-footer__link--next" aria-label="Next: Hexagonal Architecture">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Hexagonal Architecture
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
