@@ -195,3 +195,13 @@
 - **Profile**: `generic`
 - **Merkle**: `2669ceb81e89fc774eedc9a7052bccd299c4f9401ab280379044860b10d94483`
 - **KeyID**: `6af3d19d5ee2f216`
+
+## `1.0.23-draft.37f56b` (`37f56b`)
+> Foundational governance draft v1.0.23-draft.37f56b introduces new feature capabilities while maintaining backward compatibility, sealed via Merkle proof 2669ceb8.
+
+- **Vector**: `0x00-DRF.1-1.1.1.0.23+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~2669ceb8`
+- **Bump**: `PATCH`
+- **Timestamp**: `2026-12-11T09:05:35.356386+00:00`
+- **Profile**: `generic`
+- **Merkle**: `2669ceb81e89fc774eedc9a7052bccd299c4f9401ab280379044860b10d94483`
+- **KeyID**: `6af3d19d5ee2f216`

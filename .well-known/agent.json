@@ -1,9 +1,9 @@
 {
   "schema": "https://didsemver.dev/schemas/agent-card/v1",
   "name": "didsemver_project",
-  "short_version": "1.0.22-draft.5a1e4c",
-  "gov_digest": "5a1e4c",
-  "vector_version": "0x00-DRF.1-1.1.1.0.22+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~2669ceb8",
+  "short_version": "1.0.23-draft.37f56b",
+  "gov_digest": "37f56b",
+  "vector_version": "0x00-DRF.1-1.1.1.0.23+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~2669ceb8",
   "profile": "generic",
   "stage": "0x00-DRF",
   "merkle_root": "2669ceb81e89fc774eedc9a7052bccd299c4f9401ab280379044860b10d94483",

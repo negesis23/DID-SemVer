@@ -1,17 +1,17 @@
 {
-  "short_version": "1.0.22-draft.5a1e4c",
-  "gov_digest": "5a1e4c",
-  "version": "0x00-DRF.1-1.1.1.0.22+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~2669ceb8",
-  "human_summary": "Initial architectural draft v1.0.22-draft.5a1e4c adds new governed capabilities while maintaining backward compatibility, sealed via Merkle proof 2669ceb8.",
+  "short_version": "1.0.23-draft.37f56b",
+  "gov_digest": "37f56b",
+  "version": "0x00-DRF.1-1.1.1.0.23+feat@[K1:NONE|K2:NONE|K3:NONE|TSK:NONE|ISS:NONE|GIT:NONE]~2669ceb8",
+  "human_summary": "Foundational governance draft v1.0.23-draft.37f56b introduces new feature capabilities while maintaining backward compatibility, sealed via Merkle proof 2669ceb8.",
   "profile": "generic",
   "stage": "0x00-DRF",
   "merkle_root": "2669ceb81e89fc774eedc9a7052bccd299c4f9401ab280379044860b10d94483",
   "source_merkle": "809b3c3175a4eac3e15ff7575dd8f7698ed16d500474e88cee4865f69429896b",
-  "updated_at": "2026-12-11T08:47:56.317023+00:00",
+  "updated_at": "2026-12-11T09:05:35.356386+00:00",
   "rules_count": 0,
   "features": [],
   "rule_hashes": {},
   "evidence": [],
   "key_id": "6af3d19d5ee2f216",
-  "signature": "ZXOFiFApEVNXdxF5kdASA+lCkAxO+xRhA5ylq14hmvBjaXwF8wozcD3qtRGQbUaF9460L8iEUsRQi8vT2qu9Ag=="
+  "signature": "vsZ+1fpX/4ZyHyf8Z/fPA8HkDS2MLMaW+Es/vkp3rElJWH8uBeb79c3+d/nWjhT6r5MJ9iLj4HngXoldzO37Bg=="
 }
