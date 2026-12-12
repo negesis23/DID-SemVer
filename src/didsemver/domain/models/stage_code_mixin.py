@@ -10,5 +10,5 @@ class StageCodeMixin:
     """Behaviour mixin: `Stage.code`."""
 
     @property
-    def code(self: Stage) -> str:
+    def code(self: Stage) -> str:  # type: ignore[misc]
         return self.value

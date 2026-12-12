@@ -29,12 +29,12 @@ def compute_blast_radius(project_root: Path, rule_id: str) -> dict[str, Any]:
         if cur in visited or cur == tid:
             continue
         visited.add(cur)
-        node: RuleNode | None = snap.rules.get(cur)
-        risks = [r.model_dump() for r in node.spec.normalized_risks()] if node else []
+        cur_node: RuleNode | None = snap.rules.get(cur)
+        risks = [r.model_dump() for r in cur_node.spec.normalized_risks()] if cur_node else []
         impacted.append({
             "rule_id": cur,
-            "module": node.module if node else "",
-            "feature": node.feature if node else "",
+            "module": cur_node.module if cur_node else "",
+            "feature": cur_node.feature if cur_node else "",
             "direct": cur in direct,
             "potential_risks": risks,
         })

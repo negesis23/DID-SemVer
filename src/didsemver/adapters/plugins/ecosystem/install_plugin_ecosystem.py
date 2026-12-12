@@ -21,10 +21,6 @@ from didsemver.adapters.plugins.ecosystem.mcp_payload import _mcp_payload
 from didsemver.domain.models import Category
 from didsemver.resources.template_renderer import render_template
 
-_PLUGIN_DESC = (
-    "Universal Dual-Layer DID-SemVer governance, official hooks, MCP, and isolated subagent swarm."
-)
-
 
 def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[str]:
     target = target.lower().strip()
@@ -41,28 +37,13 @@ def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[st
         for ref_name in REFERENCE_FILES:
             _write(f"{base_dir}/references/{ref_name}", ref_contents[ref_name])
 
-    def _install_all_skills(skills_root: str) -> None:
-        _install_skill_bundle(f"{skills_root}/didsemver-orchestrator")
-        for name, desc, _, _, _ in AGENT_SPECS:
-            if name != "didsemver-orchestrator":
-                _write(
-                    f"{skills_root}/{name}/SKILL.md",
-                    render_agent_markdown(name, desc, include_tools=False),
-                )
-
-    mcp_data = _mcp_payload()
-    mcp_json = json.dumps(mcp_data, indent=2) + "\n"
+    mcp_json = json.dumps(_mcp_payload(), indent=2) + "\n"
     skill_md = render_skill_markdown()
     playbook_md = render_playbook_markdown()
     ref_contents = {ref_name: render_reference_markdown(ref_name) for ref_name in REFERENCE_FILES}
-    plugin_readme = (
-        "# DID-SemVer Plugin\n\n"
-        "Universal Dual-Layer DID-SemVer governance plugin bundling 9 specialized skills/agents, "
-        "lifecycle hooks, and the `didsemver` MCP server (30 tools).\n"
-    )
 
     if target in ("antigravity", "all"):
-        _install_all_skills(".agents/skills")
+        _install_skill_bundle(".agents/skills/didsemver-orchestrator")
         _write("AGENTS.md", playbook_md)
         _write("GEMINI.md", playbook_md)
         _write(".antigravity/mcp.json", mcp_json)
@@ -70,13 +51,20 @@ def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[st
         _write(".agents/plugins/didsemver/plugin.json", json.dumps({
             "name": "didsemver",
             "version": "0.1.0",
-            "description": _PLUGIN_DESC,
+            "description": (
+                "Universal Dual-Layer DID-SemVer governance, official hooks, MCP, and isolated "
+                "subagent swarm."
+            ),
             "skills": "../../skills/",
             "workflows": "../../workflows/",
             "mcpConfig": "../../mcp_config.json",
             "hooks": "../../hooks.json",
         }, indent=2) + "\n")
         for name, desc, _, _, _ in AGENT_SPECS:
+            if name != "didsemver-orchestrator":
+                _write(
+                    f".agents/skills/{name}/SKILL.md", render_agent_markdown(name, desc, include_tools=False),
+                )
             _write(f".agents/workflows/{name}.md", render_workflow_markdown(name, desc))
         agy_hooks = {
             "hooks": {
@@ -104,25 +92,15 @@ def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[st
 
     if target in ("claude", "plugin", "all"):
         _write(".claude-plugin/plugin.json", json.dumps({
-            "name": "didsemver",
-            "version": "0.1.0",
-            "description": _PLUGIN_DESC,
-            "author": {"name": "DID-SemVer Sovereign"},
-            "license": "MIT",
+            "name": "didsemver", "version": "0.1.0",
+            "description": (
+                "Universal Dual-Layer DID-SemVer governance, official hooks, MCP, and isolated "
+                "subagent swarm."
+            ),
             "skills": "./.claude/skills/",
             "agents": "./.claude/agents/",
             "hooks": "./hooks/hooks.json",
             "mcpServers": "./.mcp.json",
-        }, indent=2) + "\n")
-        _write(".claude-plugin/marketplace.json", json.dumps({
-            "name": "didsemver",
-            "owner": {"name": "DID-SemVer Sovereign"},
-            "description": "DID-SemVer governance plugin marketplace (local).",
-            "plugins": [{
-                "name": "didsemver",
-                "source": "./plugins/didsemver-claude",
-                "description": _PLUGIN_DESC,
-            }],
         }, indent=2) + "\n")
         claude_root = '"${CLAUDE_PROJECT_DIR}"'
         claude_hooks = {
@@ -136,8 +114,7 @@ def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[st
                     "hooks": [{"type": "command", "command": _hook_cmd("PreToolUse", "claude", claude_root)}],
                 },
                 {
-                    "matcher": "Bash",
-                    "if": "Bash",
+                    "matcher": "Bash", "if": "Bash",
                     "hooks": [{"type": "command", "command": _hook_cmd("PreToolUse", "claude", claude_root)}],
                 },
             ],
@@ -155,40 +132,23 @@ def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[st
             }]}],
             "Stop": [{"hooks": [{"type": "command", "command": _hook_cmd("Stop", "claude", claude_root)}]}],
         }
-        claude_hooks_json = json.dumps({"hooks": claude_hooks}, indent=2) + "\n"
         claude_settings = {
             "enableAllProjectMcpServers": True,
             "enabledMcpjsonServers": ["didsemver"],
             "hooks": claude_hooks,
         }
         _write(".claude/settings.json", json.dumps(claude_settings, indent=2) + "\n")
-        _write("hooks/hooks.json", claude_hooks_json)
-        _install_all_skills(".claude/skills")
+        _write("hooks/hooks.json", json.dumps({"hooks": claude_hooks}, indent=2) + "\n")
+        _install_skill_bundle(".claude/skills/didsemver-orchestrator")
         _write("CLAUDE.md", playbook_md)
         for name, desc, tools, disallowed, _ in AGENT_SPECS:
-            agent_md = render_agent_markdown(
-                name, desc, tools=tools, disallowed=disallowed, include_tools=True,
+            _write(
+                f".claude/agents/{name}.md",
+                render_agent_markdown(name, desc, tools=tools, disallowed=disallowed, include_tools=True),
             )
-            _write(f".claude/agents/{name}.md", agent_md)
-            _write(f"plugins/didsemver-claude/agents/{name}.md", agent_md)
-
-        _install_all_skills("plugins/didsemver-claude/skills")
-        _write("plugins/didsemver-claude/hooks/hooks.json", claude_hooks_json)
-        _write("plugins/didsemver-claude/README.md", plugin_readme)
-        _write("plugins/didsemver-claude/.claude-plugin/plugin.json", json.dumps({
-            "name": "didsemver",
-            "version": "0.1.0",
-            "description": _PLUGIN_DESC,
-            "author": {"name": "DID-SemVer Sovereign"},
-            "license": "MIT",
-            "skills": "./skills/",
-            "agents": "./agents/",
-            "hooks": "./hooks/hooks.json",
-            "mcpServers": mcp_data["mcpServers"],
-        }, indent=2) + "\n")
 
     if target in ("codex", "all"):
-        _install_all_skills(".codex/skills")
+        _install_skill_bundle(".codex/skills/didsemver-orchestrator")
         _write(".codex/config.toml", render_codex_toml())
         codex_hooks = {"hooks": {
             "SessionStart": [{"hooks": [{"type": "command", "command": _hook_cmd("SessionStart", "codex")}]}],
@@ -199,37 +159,7 @@ def install_plugin_ecosystem(project_root: Path, target: str = "all") -> list[st
             "PreCompact": [{"hooks": [{"type": "command", "command": _hook_cmd("PreCompact", "codex")}]}],
             "SubagentStop": [{"hooks": [{"type": "command", "command": _hook_cmd("SubagentStop", "codex")}]}],
         }}
-        codex_hooks_json = json.dumps(codex_hooks, indent=2) + "\n"
-        _write(".codex/hooks.json", codex_hooks_json)
-        _write(".agents/plugins/marketplace.json", json.dumps({
-            "name": "didsemver",
-            "interface": {"displayName": "DID-SemVer"},
-            "plugins": [{
-                "name": "didsemver",
-                "source": {"source": "local", "path": "./plugins/didsemver-codex"},
-                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
-                "category": "Developer Tools",
-            }],
-        }, indent=2) + "\n")
-        _install_all_skills("plugins/didsemver-codex/skills")
-        _write("plugins/didsemver-codex/.mcp.json", mcp_json)
-        _write("plugins/didsemver-codex/hooks/hooks.json", codex_hooks_json)
-        _write("plugins/didsemver-codex/README.md", plugin_readme)
-        _write("plugins/didsemver-codex/.codex-plugin/plugin.json", json.dumps({
-            "name": "didsemver",
-            "version": "0.1.0",
-            "description": _PLUGIN_DESC,
-            "author": {"name": "DID-SemVer Sovereign"},
-            "license": "MIT",
-            "keywords": ["didsemver", "governance", "mcp", "hooks", "semver"],
-            "skills": "./skills/",
-            "mcpServers": "./.mcp.json",
-            "interface": {
-                "displayName": "DID-SemVer",
-                "shortDescription": "Dual-Layer DID-SemVer governance, MCP, hooks & swarm",
-                "category": "Developer Tools",
-            },
-        }, indent=2) + "\n")
+        _write(".codex/hooks.json", json.dumps(codex_hooks, indent=2) + "\n")
 
     if target in ("cursor", "all"):
         _write(

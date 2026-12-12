@@ -10,7 +10,7 @@ class StageFromCodeMixin:
     """Behaviour mixin: `Stage.from_code`."""
 
     @classmethod
-    def from_code(cls: type[Stage], code: str) -> Stage:
+    def from_code(cls: type[Stage], code: str) -> Stage:  # type: ignore[misc]
         for s in cls:
             if s.value == code:
                 return s

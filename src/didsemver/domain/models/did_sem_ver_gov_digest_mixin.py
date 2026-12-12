@@ -10,5 +10,5 @@ if TYPE_CHECKING:
 class DidSemVerGovDigestMixin:
     """Behaviour mixin: `DidSemVer.gov_digest`."""
 
-    def gov_digest(self: DidSemVer) -> str:
+    def gov_digest(self: DidSemVer) -> str:  # type: ignore[misc]
         return hashlib.sha256(self.format().encode("utf-8")).hexdigest()[:6]

@@ -25,7 +25,6 @@ from didsemver.entrypoints.tui.views import (
     render_semver,
 )
 
-
 if TYPE_CHECKING:
     from didsemver.entrypoints.tui.canvas_tui.did_sem_ver_canvas_tui import DidSemVerCanvasTUI
 
@@ -33,7 +32,7 @@ if TYPE_CHECKING:
 class DidSemVerCanvasTUIRenderFrameMixin:
     """Behaviour mixin: `DidSemVerCanvasTUI.render_frame`."""
 
-    def render_frame(
+    def render_frame(  # type: ignore[misc]
         self: DidSemVerCanvasTUI, width: int | None = None, height: int | None = None,
     ) -> tuple[str, list[HitBox]]:
         if width is None or height is None:

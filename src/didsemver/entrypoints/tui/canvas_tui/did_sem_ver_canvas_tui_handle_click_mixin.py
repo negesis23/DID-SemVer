@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class DidSemVerCanvasTUIHandleClickMixin:
     """Behaviour mixin: `DidSemVerCanvasTUI._handle_click`."""
 
-    def _handle_click(self: DidSemVerCanvasTUI, sx: int, sy: int, hitboxes: list[HitBox]) -> bool:
+    def _handle_click(self: DidSemVerCanvasTUI, sx: int, sy: int, hitboxes: list[HitBox]) -> bool:  # type: ignore[misc]
         for hb in reversed(hitboxes):
             if hb.x <= sx < hb.x + hb.w and hb.y <= sy < hb.y + hb.h:
                 if hb.kind == "tab":
@@ -28,7 +28,7 @@ class DidSemVerCanvasTUIHandleClickMixin:
                         self.status_msg = f"Compiled -> v{self.snap.version.short_format()}"
                     return True
                 if hb.kind == "node":
-                    self.selected_id = hb.id
+                    self.selected_id: str | None = hb.id
                     return True
         self.selected_id = None
         return True

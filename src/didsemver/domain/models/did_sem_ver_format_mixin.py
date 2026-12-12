@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 class DidSemVerFormatMixin:
     """Behaviour mixin: `DidSemVer.format`."""
 
-    def format(self: DidSemVer) -> str:
+    def format(self: DidSemVer) -> str:  # type: ignore[misc]
         def c(xs: list[str]) -> str:
             return ",".join(xs) or "NONE"
         bang = "!" if self.breaking else ""

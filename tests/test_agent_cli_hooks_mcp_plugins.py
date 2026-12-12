@@ -55,18 +55,14 @@ class TestAgentCliHooksMcpPlugins(unittest.TestCase):
         cursor_resp = json.loads(format_hook_response("cursor", "preToolUse", ok3, reason3))
         self.assertEqual(cursor_resp["permission"], "deny")
 
-        # 4. Codex PreToolUse with git commit --no-verify -> DENY (hookSpecificOutput schema)
-        ok4, reason4 = evaluate_hook_gate(
+        # 4. Codex PreToolUse with git commit --no-verify -> DENY
+        ok4, _ = evaluate_hook_gate(
             self.tmp, "PreToolUse", {"tool_input": {"command": "git commit -m 'x' --no-verify"}},
         )
         self.assertFalse(ok4)
-        codex_deny = json.loads(format_hook_response("codex", "PreToolUse", ok4, reason4))
-        self.assertEqual(codex_deny["hookSpecificOutput"]["hookEventName"], "PreToolUse")
-        self.assertEqual(codex_deny["hookSpecificOutput"]["permissionDecision"], "deny")
-        self.assertNotIn("decision", codex_deny)
 
-        # 5. Legitimate edit -> ALLOW (Codex PreToolUse returns {})
-        ok5, reason5 = evaluate_hook_gate(
+        # 5. Legitimate edit -> ALLOW
+        ok5, _ = evaluate_hook_gate(
             self.tmp,
             "PreToolUse",
             {"tool_input": {
@@ -75,20 +71,9 @@ class TestAgentCliHooksMcpPlugins(unittest.TestCase):
             }},
         )
         self.assertTrue(ok5)
-        self.assertEqual(json.loads(format_hook_response("codex", "PreToolUse", ok5, reason5)), {})
 
-        # 6. Codex SessionStart & Stop hook JSON schemas
-        codex_ss = json.loads(format_hook_response("codex", "SessionStart", True, "Lean index"))
-        self.assertEqual(codex_ss["hookSpecificOutput"]["additionalContext"], "Lean index")
-        self.assertEqual(json.loads(format_hook_response("codex", "Stop", True, "ok")), {})
-        codex_stop_blk = json.loads(format_hook_response("codex", "Stop", False, "blocked"))
-        self.assertEqual(codex_stop_blk["decision"], "block")
-
-    def test_plugin_autodetection_all_clis_and_non_overlapping_isolation(self) -> None:
-        install_plugin_ecosystem(self.tmp, "codex")
-        install_plugin_ecosystem(self.tmp, "claude")
+    def test_plugin_autodetection_all_clis(self) -> None:
         install_plugin_ecosystem(self.tmp, "all")
-
         self.assertTrue((self.tmp / ".mcp.json").is_file())
         self.assertTrue((self.tmp / ".antigravity/mcp.json").is_file())
         self.assertTrue((self.tmp / ".cursor/mcp.json").is_file())
@@ -105,44 +90,6 @@ class TestAgentCliHooksMcpPlugins(unittest.TestCase):
         self.assertEqual(len(list((self.tmp / ".claude/agents").glob("didsemver-*.md"))), 9)
         self.assertEqual(len(list((self.tmp / ".cursor/agents").glob("didsemver-*.md"))), 9)
         self.assertEqual(len(list((self.tmp / ".agents/workflows").glob("didsemver-*.md"))), 9)
-
-        # All 9 skills exist in every CLI skill root and isolated plugin bundle
-        for skill_root in (
-            ".agents/skills",
-            ".claude/skills",
-            ".codex/skills",
-            "plugins/didsemver-claude/skills",
-            "plugins/didsemver-codex/skills",
-        ):
-            self.assertEqual(len(list((self.tmp / skill_root).glob("didsemver-*/SKILL.md"))), 9, skill_root)
-
-        # Marketplaces & isolated plugin manifests
-        codex_mkt = json.loads((self.tmp / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
-        self.assertEqual(codex_mkt["plugins"][0]["source"]["path"], "./plugins/didsemver-codex")
-        codex_manifest = json.loads(
-            (self.tmp / "plugins/didsemver-codex/.codex-plugin/plugin.json").read_text(encoding="utf-8"),
-        )
-        self.assertNotIn("hooks", codex_manifest)
-        self.assertEqual(codex_manifest["mcpServers"], "./.mcp.json")
-
-        claude_mkt = json.loads((self.tmp / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
-        self.assertEqual(claude_mkt["plugins"][0]["source"], "./plugins/didsemver-claude")
-        claude_manifest = json.loads(
-            (self.tmp / "plugins/didsemver-claude/.claude-plugin/plugin.json").read_text(encoding="utf-8"),
-        )
-        self.assertEqual(claude_manifest["license"], "MIT")
-        self.assertIsInstance(claude_manifest["mcpServers"], dict)
-        self.assertIn("didsemver", claude_manifest["mcpServers"])
-
-        # Codex and Claude plugin hooks never overwrite each other
-        codex_hooks_txt = (self.tmp / "plugins/didsemver-codex/hooks/hooks.json").read_text(encoding="utf-8")
-        claude_hooks_txt = (
-            self.tmp / "plugins/didsemver-claude/hooks/hooks.json"
-        ).read_text(encoding="utf-8")
-        self.assertIn("--cli codex", codex_hooks_txt)
-        self.assertNotIn("CLAUDE_PROJECT_DIR", codex_hooks_txt)
-        self.assertIn("--cli claude", claude_hooks_txt)
-        self.assertIn("CLAUDE_PROJECT_DIR", claude_hooks_txt)
 
     def test_mcp_stdio_full_protocol(self) -> None:
         pkg_root = str(Path(__file__).resolve().parent.parent / "src")

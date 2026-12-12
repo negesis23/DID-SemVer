@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 from didsemver.entrypoints.tui.framebuffer.ansi_palette import FG_MUTED, RGB
 
-
 if TYPE_CHECKING:
     from didsemver.entrypoints.tui.framebuffer.canvas2_d import Canvas2D
 
@@ -12,7 +11,7 @@ if TYPE_CHECKING:
 class Canvas2DBoxMixin:
     """Behaviour mixin: `Canvas2D.box`."""
 
-    def box(
+    def box(  # type: ignore[misc]
         self: Canvas2D,
         wx: int,
         wy: int,

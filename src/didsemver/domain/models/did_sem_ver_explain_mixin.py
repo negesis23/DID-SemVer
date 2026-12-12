@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class DidSemVerExplainMixin:
-    def explain(
+    def explain(  # type: ignore[misc]
         self: DidSemVer,
         snap: GovernanceSnapshot | None = None,
         project_root: Path | None = None,

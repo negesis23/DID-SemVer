@@ -9,6 +9,6 @@ if TYPE_CHECKING:
 class ServiceContainerLoadConfigMixin:
     """Behaviour mixin: `ServiceContainer.load_config`."""
 
-    def load_config(self: ServiceContainer) -> Any:
+    def load_config(self: ServiceContainer) -> Any:  # type: ignore[misc]
         from didsemver.adapters.config import load_config
         return load_config(self.project_root)

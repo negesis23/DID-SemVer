@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 class DidSemVerShortFormatMixin:
     """Behaviour mixin: `DidSemVer.short_format`."""
 
-    def short_format(self: DidSemVer) -> str:
+    def short_format(self: DidSemVer) -> str:  # type: ignore[misc]
         smap = {
             Stage.DRF: "draft", Stage.PRT: "proto", Stage.ALP: "alpha", Stage.BET: "beta", Stage.RCD: "rc",
             Stage.PRD: "",
